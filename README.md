@@ -12,10 +12,11 @@ It runs on Netlify as one static page plus one small serverless function. Data i
 | `public/runtime.js` | Connects the page to the API: shared data, passcode sign-in, downloads, backup and restore |
 | `public/404.html`, `favicon.svg`, `robots.txt` | Supporting files (the site asks search engines not to index it) |
 | `netlify/functions/api.mjs` | The data API, stored in Netlify Blobs |
+| `netlify/functions/seed-data.json` | Starting data: 26 surveys and 7 MPD action entries, loaded automatically the first time the site runs |
 | `netlify.toml` | Netlify settings: publish folder, Node version, security headers |
 | `package.json`, `package-lock.json`, `.nvmrc` | Dependencies for the API (`@netlify/blobs`, Node 22) |
 
-Survey data is **not** stored in the repository. It contains crew names and delivery details, and `.gitignore` blocks backup files from being committed.
+The starting data in `seed-data.json` includes vessel names, crew names (Chief Cook and Master), delivery note numbers and comments. Anyone who can see the repository can read it, so make the repository private if that should stay within HLM.
 
 ## Who can do what
 
@@ -26,7 +27,7 @@ Survey data is **not** stored in the repository. It contains crew names and deli
 | Record MPD actions and supplier responses | No | Yes |
 | Clear all data, download or restore a backup | No | Yes |
 
-To stop people without a passcode from **viewing** the dashboard, also set `VIEW_PASSCODE` (see step 3). Anyone with the edit passcode can always view.
+Viewing is open to anyone with the link. To require a passcode for viewing as well, set `VIEW_PASSCODE` (see step 3).
 
 Signing in asks for a name, which is shown on MPD action entries as "Entered by …". The passcode and name are remembered in that browser until **Sign out**.
 
@@ -34,7 +35,7 @@ Signing in asks for a name, which is shown on MPD action entries as "Entered by 
 
 ### 1. Put the files on GitHub
 
-1. Create a new **private** repository on GitHub, for example `hlm-provision-dashboard`.
+1. Create a repository on GitHub, for example `hlm-provision-dashboard` (private if the data should stay within HLM; see above).
 2. Upload the contents of this folder (everything except `node_modules`, if present). On github.com you can drag the files and folders into **Add file → Upload files**, or with Git:
 
    ```bash
@@ -65,22 +66,18 @@ In Netlify go to **Project configuration → Environment variables** and add:
 
 Use long passcodes (at least 12 characters) and share them only with MPD staff. After adding or changing a variable, go to **Deploys → Trigger deploy → Deploy site** so it takes effect.
 
-### 4. Load the existing data
+### 4. Data
 
-The data from the Claude version of the dashboard is in the separate backup file `HLM_dashboard_backup_2026-12-09.json` (26 surveys and 7 MPD action entries). It is not in the repository.
+The first time the site runs, it loads the 26 surveys and 7 MPD action entries from `netlify/functions/seed-data.json`. There is nothing to import.
 
-1. Open the Netlify site and click **Sign in to edit**. Enter your name and the edit passcode.
-2. Click your name at the top right, then **Restore from backup…**, and choose the backup file.
-3. The page reloads with all records.
-
-Restoring adds the records in the file and overwrites any with the same ID. Records already on the site that are not in the file are kept.
+This happens once per site. Records you later edit or delete are not put back, and redeploying does not reload them. To load a later backup, sign in, click your name, then **Restore from backup…**.
 
 ## Day-to-day use
 
 - **Upload surveys:** **Upload survey PDFs**, then drop the PDFs (or a zip) from the vessel emails. Surveys already uploaded are skipped.
 - **Monthly report:** **Executive summary** (button at the top or the last tab). Pick the month, optionally filter by supplier, vessel or port, then **Export PowerPoint** or **Copy summary text**.
 - **Record follow-up:** **MPD actions** tab. Use **Record action** next to a flagged delivery, then **Add supplier response** on the action when the supplier replies.
-- **Back up:** click your name, then **Download backup (.json)**. Do this regularly, and before **Clear all data**. Store backups somewhere access-controlled, not in GitHub.
+- **Back up:** click your name, then **Download backup (.json)**. Do this regularly, and before **Clear all data**. Backup files are blocked from being committed by `.gitignore`.
 - **Other people's changes** appear within 30 seconds, or straight away on reload.
 
 ## Updating the dashboard
@@ -89,7 +86,7 @@ Edit the files in GitHub (or push changes). Netlify redeploys automatically, and
 
 ## Relationship to the Claude version
 
-This is a separate copy of the dashboard that started from the Claude artifact. The two do **not** sync. After you restore the backup here, choose one as the working copy, so surveys and MPD actions are only entered in one place.
+This is a separate copy of the dashboard that started from the Claude artifact, with its data as of 9 December 2026. The two do **not** sync. Choose one as the working copy, so surveys and MPD actions are only entered in one place.
 
 ## Technical notes
 
