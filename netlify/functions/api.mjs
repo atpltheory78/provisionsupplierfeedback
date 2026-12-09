@@ -1,0 +1,143 @@
+// HLM Provision Delivery Dashboard — data API (Netlify Function + Netlify Blobs)
+//
+// Routes (all under /api):
+//   GET    /api/auth                    -> { viewRequired, view, edit }  (checks passcode headers)
+//   GET    /api/data/:collection        -> { docs: [{ id, data }] }      (view passcode if set)
+//   PUT    /api/data/:collection/:id    -> replace a record              (edit passcode)
+//   PATCH  /api/data/:collection/:id    -> merge fields into a record    (edit passcode)
+//   DELETE /api/data/:collection/:id    -> delete a record               (edit passcode)
+//   GET    /api/backup                  -> every record, as one JSON     (edit passcode)
+//   POST   /api/restore                 -> load a backup file            (edit passcode)
+//
+// Environment variables (Netlify > Site configuration > Environment variables):
+//   EDIT_PASSCODE  required. Needed to upload surveys, record MPD actions or clear data.
+//   VIEW_PASSCODE  optional. If set, the dashboard can only be opened with this passcode.
+
+import { getStore } from "@netlify/blobs";
+import { createHash, timingSafeEqual } from "node:crypto";
+
+const COLLECTIONS = new Set(["responses", "actions"]);
+const ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
+const MAX_DOC_BYTES = 200_000;
+const MAX_RESTORE_DOCS = 5000;
+
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+
+function same(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || !b) return false;
+  const x = createHash("sha256").update(a).digest();
+  const y = createHash("sha256").update(b).digest();
+  return timingSafeEqual(x, y);
+}
+
+function access(req) {
+  const edit = same(req.headers.get("x-edit-passcode") || "", process.env.EDIT_PASSCODE || "");
+  const viewRequired = !!process.env.VIEW_PASSCODE;
+  const view = edit || !viewRequired || same(req.headers.get("x-view-passcode") || "", process.env.VIEW_PASSCODE || "");
+  return { viewRequired, view, edit, editConfigured: !!process.env.EDIT_PASSCODE };
+}
+
+async function readBody(req) {
+  const text = await req.text();
+  if (text.length > MAX_DOC_BYTES * 50) throw Object.assign(new Error("Request too large"), { status: 413 });
+  try { return JSON.parse(text || "null"); }
+  catch { throw Object.assign(new Error("Invalid JSON"), { status: 400 }); }
+}
+
+function checkDoc(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw Object.assign(new Error("Record must be a JSON object"), { status: 400 });
+  if (JSON.stringify(data).length > MAX_DOC_BYTES) throw Object.assign(new Error("Record too large"), { status: 413 });
+}
+
+async function listCollection(store, collection) {
+  const { blobs } = await store.list({ prefix: collection + "/" });
+  const docs = [];
+  for (let i = 0; i < blobs.length; i += 50) {
+    const chunk = blobs.slice(i, i + 50);
+    const got = await Promise.all(chunk.map((b) => store.get(b.key, { type: "json" })));
+    got.forEach((data, j) => { if (data) docs.push({ id: chunk[j].key.slice(collection.length + 1), data }); });
+  }
+  return docs;
+}
+
+// Core handler, separated from Netlify wiring so it can be tested with any store.
+export async function handle(req, store) {
+  const url = new URL(req.url);
+  const parts = url.pathname.replace(/^\/(\.netlify\/functions\/)?api\/?/, "").split("/").filter(Boolean);
+  const a = access(req);
+
+  try {
+    if (parts[0] === "auth" && req.method === "GET") return json(a);
+
+    if (!a.editConfigured && req.method !== "GET")
+      return json({ error: "EDIT_PASSCODE is not set on this site, so editing is switched off." }, 503);
+
+    if (parts[0] === "data") {
+      const [, collection, id] = parts;
+      if (!COLLECTIONS.has(collection)) return json({ error: "Unknown collection" }, 404);
+
+      if (req.method === "GET" && !id) {
+        if (!a.view) return json({ error: "View passcode required" }, 401);
+        return json({ docs: await listCollection(store, collection) });
+      }
+      if (!id || !ID_RE.test(id)) return json({ error: "Invalid record id" }, 400);
+      if (!a.edit) return json({ error: "Edit passcode required" }, 401);
+      const key = `${collection}/${id}`;
+
+      if (req.method === "PUT") {
+        const data = await readBody(req); checkDoc(data);
+        await store.setJSON(key, data);
+        return json({ ok: true, id });
+      }
+      if (req.method === "PATCH") {
+        const patch = await readBody(req); checkDoc(patch);
+        const cur = await store.get(key, { type: "json" });
+        if (!cur) return json({ error: "Record not found" }, 404);
+        const next = { ...cur, ...patch }; checkDoc(next);
+        await store.setJSON(key, next);
+        return json({ ok: true, id });
+      }
+      if (req.method === "DELETE") {
+        await store.delete(key);
+        return json({ ok: true, id });
+      }
+      return json({ error: "Method not allowed" }, 405);
+    }
+
+    if (parts[0] === "backup" && req.method === "GET") {
+      if (!a.edit) return json({ error: "Edit passcode required" }, 401);
+      const out = { format: "hlm-dashboard-backup", version: 1, exportedAt: new Date().toISOString() };
+      for (const c of COLLECTIONS) out[c] = Object.fromEntries((await listCollection(store, c)).map((d) => [d.id, d.data]));
+      return json(out);
+    }
+
+    if (parts[0] === "restore" && req.method === "POST") {
+      if (!a.edit) return json({ error: "Edit passcode required" }, 401);
+      const body = await readBody(req);
+      if (!body || body.format !== "hlm-dashboard-backup") return json({ error: "Not a dashboard backup file" }, 400);
+      let n = 0, skipped = 0;
+      for (const c of COLLECTIONS) {
+        const entries = Object.entries(body[c] || {});
+        if (n + entries.length > MAX_RESTORE_DOCS) return json({ error: "Backup has too many records" }, 413);
+        for (const [id, data] of entries) {
+          if (!ID_RE.test(id)) { skipped++; continue; }
+          try { checkDoc(data); } catch { skipped++; continue; }
+          await store.setJSON(`${c}/${id}`, data); n++;
+        }
+      }
+      return json({ ok: true, restored: n, skipped });
+    }
+
+    return json({ error: "Not found" }, 404);
+  } catch (e) {
+    return json({ error: e.message || "Server error" }, e.status || 500);
+  }
+}
+
+export default async (req) => handle(req, getStore({ name: "hlm-dashboard", consistency: "strong" }));
+
+export const config = { path: ["/api", "/api/*"] };

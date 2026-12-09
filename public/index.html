@@ -1,0 +1,1509 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>HLM Provision Delivery Dashboard</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head><body>
+<script src="/runtime.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.8/jspdf.plugin.autotable.min.js"></script>
+<style>
+/* Layout: navy masthead matching the HLM forms, one filter row, then summary → suppliers → criteria → rejections → comments → deliveries. */
+:root{
+  --navy:#1F3864; --steel:#2E75B6; --bg:#F2F5FA; --surface:#FFFFFF; --text:#1A1F29; --muted:#5B6472;
+  --line:#D8DEE9; --soft:#E9EEF6; --grid:#E4E8EF;
+  --series:#2a78d6; --series-wash:rgba(42,120,214,.10); --context:#A3ABB8;
+  --good:#2E7D32; --fair:#2E75B6; --warn:#B4690E; --bad:#C62828;
+  --good-bg:#E6F2E7; --fair-bg:#E5EFF9; --warn-bg:#FBF0E1; --bad-bg:#FBE9E9;
+  --on-navy:#FFFFFF; --go:#25A55F; --go-hover:#1f8f52;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#17294A; --steel:#8DB9E8; --bg:#12161F; --surface:#1B212C; --text:#EAEDF3; --muted:#9AA4B5;
+  --line:#333B4A; --soft:#232B38; --grid:#2A3240;
+  --series:#3987e5; --series-wash:rgba(57,135,229,.14); --context:#6B7486;
+  --good:#6FCF7A; --fair:#8DB9E8; --warn:#E0A455; --bad:#F08080;
+  --good-bg:#1E2E22; --fair-bg:#1C2A3B; --warn-bg:#33291A; --bad-bg:#361F22; --go:#1f8f52; --go-hover:#25A55F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#17294A; --steel:#8DB9E8; --bg:#12161F; --surface:#1B212C; --text:#EAEDF3; --muted:#9AA4B5;
+  --line:#333B4A; --soft:#232B38; --grid:#2A3240;
+  --series:#3987e5; --series-wash:rgba(57,135,229,.14); --context:#6B7486;
+  --good:#6FCF7A; --fair:#8DB9E8; --warn:#E0A455; --bad:#F08080;
+  --good-bg:#1E2E22; --fair-bg:#1C2A3B; --warn-bg:#33291A; --bad-bg:#361F22; --go:#1f8f52; --go-hover:#25A55F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+
+header.top{background:var(--navy);color:var(--on-navy);padding-block:16px 14px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.titleblock{flex:1 1 260px;min-width:0}
+header.top h1{font-size:19px;font-weight:700;letter-spacing:.2px}
+header.top .sub{font-size:12px;opacity:.85;margin-top:2px}
+.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:var(--on-navy);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.hbtn:hover{background:rgba(255,255,255,.24)}
+.hbtn.primary{background:var(--go);border-color:var(--go)}
+.hbtn.primary:hover{background:var(--go-hover)}
+
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding-block:14px}
+.filters label{display:grid;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.2px;min-width:0}
+.filters select{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0;max-width:260px}
+.filters .spacer{flex:1}
+.fmeta{font-size:12px;color:var(--muted)}
+.clearf{background:none;border:0;color:var(--steel);cursor:pointer;font-weight:600;padding:7px 4px}
+
+main{display:grid;gap:18px;padding-block:4px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.card-head h2{font-size:14.5px;font-weight:700;color:var(--text)}
+.card-head .hint{font-size:12px;color:var(--muted)}
+.card-body{padding:14px 16px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+
+.kpis{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.hero{grid-column:1/-1}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px;align-content:start;min-width:0}
+.kpi .lbl{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .val{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi.hero .val{font-size:48px;color:var(--navy)}
+:root[data-theme="dark"] .kpi.hero .val{color:var(--steel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpi.hero .val{color:var(--steel)}}
+.kpi .note{font-size:12px;color:var(--muted)}
+.kpi.alert .val{color:var(--bad)}
+
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--good);background:var(--good-bg)} .pill.fair{color:var(--fair);background:var(--fair-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)} .pill.bad{color:var(--bad);background:var(--bad-bg)}
+.pill.none{color:var(--muted);background:var(--soft)}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:600px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.band{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px}
+.band b{font-size:22px}
+.band small{color:var(--muted);font-size:11.5px}
+
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;color:var(--muted);font-weight:700;white-space:nowrap;background:var(--surface)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--soft)}
+tbody tr.sel td{background:var(--fair-bg)}
+td .action{color:var(--muted);font-size:12px;display:block;max-width:34ch}
+td .wrapcell{display:block;max-width:40ch}
+.league td:first-child{min-width:150px}
+.sortbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
+
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,38%) 3.6em;gap:10px;align-items:center;padding-block:6px;border-bottom:1px solid var(--line)}
+.hbar:last-child{border-bottom:0}
+.hbar .t{min-width:0;font-size:13px}
+.hbar .t small{display:block;color:var(--muted);font-size:11.5px}
+.track{position:relative;height:12px;background:var(--soft);border-radius:0 4px 4px 0}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--series);border-radius:0 4px 4px 0;max-width:100%}
+.fill.low{background:var(--bad)}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:2px;border-radius:1px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.15);padding:8px 10px;font-size:12px;min-width:160px;z-index:5}
+.tip .h{color:var(--muted);margin-bottom:4px}
+.tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .r i{display:inline-block;width:12px;height:2px}
+.tip .r b{font-variant-numeric:tabular-nums}
+
+.empty{padding:28px 16px;display:grid;gap:10px;justify-items:start}
+.empty h3{font-size:16px}
+.empty p{margin:0;color:var(--muted);max-width:66ch}
+
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface);display:block}
+.drop.over{border-color:var(--steel);background:var(--fair-bg)}
+.drop b{color:var(--text)}
+.report{font-size:13px;display:grid;gap:6px}
+.report ul{margin:4px 0 0;padding-left:18px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--steel)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.comment{border-bottom:1px solid var(--line);padding-block:10px;display:grid;gap:4px}
+.comment:last-child{border-bottom:0}
+.comment .meta{font-size:12px;color:var(--muted)}
+.comment .q{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.comment p{margin:0;white-space:pre-wrap}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:min(100%,320px)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--on-navy);padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1}
+.hbtn.danger{background:transparent;border-color:rgba(255,255,255,.45)}
+.hbtn.danger:hover{background:var(--bad);border-color:var(--bad)}
+.modal-bd[hidden],[hidden]{display:none!important}
+.modal-bd{position:fixed;inset:0;background:rgba(10,16,28,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal{background:var(--surface);color:var(--text);border-radius:12px;border:1px solid var(--line);border-top:4px solid var(--bad);max-width:460px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.35);max-height:calc(100vh - 32px);overflow:auto}
+.modal-head{display:flex;gap:10px;align-items:center;padding:16px 18px 6px}
+.modal-head h2{font-size:16px}
+.warn-ico{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--bad-bg);color:var(--bad);display:grid;place-items:center;font-weight:800}
+.modal-body{padding:4px 18px 8px;font-size:13.5px;display:grid;gap:8px}
+.modal-body p{margin:0}
+.modal-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.tip-line{color:var(--muted);font-size:12.5px}
+.cm-label{font-size:12.5px;color:var(--muted);margin-top:4px}
+#cm-input{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;letter-spacing:.5px}
+.cm-progress{font-size:13px;color:var(--warn);font-weight:600}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;padding:10px 18px 16px;flex-wrap:wrap}
+.btn.solid-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.solid-danger:hover{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs{display:flex;gap:4px;padding-top:14px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--steel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:var(--text)}}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{color:var(--text)}
+.cmp-intro p{margin:0 0 6px;max-width:110ch}.cmp-intro p:last-child{margin:0}
+.muted{color:var(--muted)}.small{font-size:12px;margin:10px 0 0}
+.findings{margin:0;padding-left:20px;display:grid;gap:6px;max-width:110ch}
+.pairgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+@media (max-width:860px){.pairgrid{grid-template-columns:1fr}}
+.subhead{font-size:12px;text-transform:uppercase;letter-spacing:.35px;color:var(--muted);margin:4px 0 2px}
+.pair{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
+.pair .pt{display:grid;gap:1px;min-width:0;font-size:13px}.pair .pt small{color:var(--muted);font-size:11.5px}
+.pbars{display:grid;gap:5px;min-width:0}
+.prow{display:grid;grid-template-columns:6.4em minmax(0,1fr) 2.8em;gap:6px;align-items:center}
+.ptag{font-size:11px;font-weight:600;color:var(--muted)}
+.pv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:12.5px}
+.fill.prev{background:var(--context)}
+.pgap{display:grid;justify-items:end;font-weight:700;font-variant-numeric:tabular-nums}
+.pgap small{font-size:10.5px;color:var(--muted);font-weight:600}
+.pgap.up,.chg.up{color:var(--good)}.pgap.down,.chg.down{color:var(--bad)}
+@media (max-width:600px){.pair{grid-template-columns:minmax(0,1fr) 3.2em}.pair .pbars{grid-column:1/-1;grid-row:2}}
+td small.sub{display:block;color:var(--muted);font-size:11px;font-weight:400}
+tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--muted)}
+.vcmp td:first-child{min-width:110px}.vcmp td .wrapcell{max-width:34ch}
+.icmp td .wrapcell{max-width:50ch}.icmp td:first-child{min-width:150px}
+.flags{margin:0;padding-left:16px;display:grid;gap:2px}
+.theme{padding-block:8px;border-bottom:1px solid var(--line)}.theme:last-child{border-bottom:0}.theme-h{display:flex;justify-content:space-between;gap:8px;align-items:center}.theme p{margin:4px 0 2px;font-size:12.5px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
+.fld{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}.fld.wide{margin-top:10px}
+.fld select,.fld input,.fld textarea{font:inherit;font-size:13.5px;font-weight:400;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box}
+.fld textarea{resize:vertical;min-height:72px}
+.factions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.factions .muted{flex:1;font-size:12px}
+.okmsg{color:var(--good);font-weight:600;font-size:13px}.errmsg{color:var(--bad);font-weight:600;font-size:13px}
+.vlog{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}.vlog-h{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.entry{border-top:1px solid var(--line);padding:8px 0}.entry.closed>.entry-h,.entry.closed>.entry-t{opacity:.72}
+.entry-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}.entry-t{margin:6px 0;white-space:pre-wrap;font-size:13.5px}
+.entry-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}.entry-b{display:flex;gap:6px;flex-wrap:wrap}
+.btn.small{padding:4px 10px;font-size:12px}
+.btn.solid{background:var(--steel);border-color:var(--steel);color:#fff;font-weight:600}.btn.solid[disabled]{opacity:.6}
+.replies{margin:8px 0 0 18px;border-left:3px solid var(--line);padding-left:12px;display:grid;gap:6px}
+.reply{padding:4px 0}.reply .entry-t{font-size:13px}
+.rform{margin:10px 0 0 18px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}
+.rform-h{font-weight:700;font-size:13px;margin-bottom:8px}
+.chk{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:8px}
+.insights{display:grid;gap:6px;margin:0;padding-left:20px;max-width:100ch}
+.delta{display:inline-block;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.delta.up{color:var(--good);background:var(--good-bg)}.delta.down{color:var(--bad);background:var(--bad-bg)}.delta.flat{color:var(--muted);background:var(--soft)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="titleblock">
+      <h1>HLM Provision Delivery Dashboard</h1>
+      <div class="sub">Marine Personnel Department · Provision Delivery Feedback Survey results by supplier, vessel and port</div>
+    </div>
+    <button class="hbtn primary" id="upload-btn" type="button" hidden>Upload survey PDFs</button>
+    <button class="hbtn" id="exec-btn" type="button" hidden title="Open the executive summary for a month, with PowerPoint export">Executive summary</button>
+    <button class="hbtn" id="export-btn" type="button" hidden>Export CSV</button>
+    <button class="hbtn" id="pdf-btn" type="button" hidden>Export PDF</button>
+    <button class="hbtn danger" id="clear-btn" type="button" hidden>Clear all data</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="upload-panel" class="card" hidden style="margin-top:16px">
+    <div class="card-head"><h2>Upload survey PDFs</h2><span class="hint">The PDFs attached to vessel emails, or a zip of them</span></div>
+    <div class="card-body" style="display:grid;gap:12px">
+      <label class="drop" id="drop" for="file-in"><b>Drop PDF or zip files here</b><br>or click to choose files. Surveys already uploaded are skipped automatically.</label>
+      <input type="file" id="file-in" multiple accept=".zip,.pdf,application/pdf,application/zip" hidden>
+      <div id="report" class="report"></div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard view">
+    <button type="button" role="tab" data-view="delivery" aria-selected="true">Delivery surveys</button>
+    <button type="button" role="tab" data-view="analysis" aria-selected="false" tabindex="-1">Analysis</button>
+    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">MPD actions</button>
+    <button type="button" role="tab" data-view="compare" aria-selected="false" tabindex="-1">Comparison with Jun–Aug evaluation</button>
+    <button type="button" role="tab" data-view="exec" aria-selected="false" tabindex="-1">Executive summary</button>
+  </nav>
+  <div class="filters" id="filters">
+    <label for="e-month" id="e-month-l" hidden>Month
+      <select id="e-month"></select></label>
+    <label for="f-period" id="f-period-l">Delivery date
+      <select id="f-period">
+        <option value="all" selected>All time</option>
+        <option value="3">Last 3 months</option>
+        <option value="6">Last 6 months</option>
+        <option value="12">Last 12 months</option>
+      </select></label>
+    <label for="f-supplier">Supplier
+      <select id="f-supplier"><option value="">All suppliers</option></select></label>
+    <label for="f-vessel">Vessel
+      <select id="f-vessel"><option value="">All vessels</option></select></label>
+    <label for="f-port">Port
+      <select id="f-port"><option value="">All ports</option></select></label>
+    <button class="clearf" id="f-clear" type="button" hidden>Clear filters</button>
+    <span class="spacer"></span>
+    <span class="fmeta" id="fmeta"></span>
+  </div>
+
+  <main id="main">
+    <div class="card"><div class="empty">
+      <h3>Loading survey results…</h3>
+      <p>Supplier scores, criteria averages, trends, rejected items and crew comments appear here once survey PDFs are uploaded.</p>
+    </div></div>
+  </main>
+</div>
+<div class="modal-bd" id="clear-modal" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="cm-title" aria-describedby="cm-text">
+    <div class="modal-head"><span class="warn-ico" aria-hidden="true">!</span><h2 id="cm-title">Clear all survey data?</h2></div>
+    <div class="modal-body" id="cm-body">
+      <p id="cm-text"></p>
+      <ul>
+        <li>All supplier scores, trends, rejections and crew comments on this dashboard will be emptied.</li>
+        <li>Everyone who has access to this dashboard will see it emptied.</li>
+        <li><b>This cannot be undone.</b> The survey PDFs in your email are not affected, so you can upload them again later.</li>
+      </ul>
+      <p class="tip-line">Tip: use <b>Export CSV</b> first to keep a copy of the current results.</p>
+      <label for="cm-input" class="cm-label">Type <b>DELETE</b> to confirm</label>
+      <input id="cm-input" type="text" autocomplete="off" spellcheck="false">
+      <div class="cm-progress" id="cm-progress" hidden></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="cm-cancel" type="button">Cancel</button>
+      <button class="btn solid-danger" id="cm-confirm" type="button" disabled>Clear all data</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- constants ---------- */
+const FORM_ID='hlm-provision-delivery-feedback';
+const BANDS=[
+  {min:85,rating:'Satisfactory',cls:'ok',range:'85% and above',action:'Supplier retained on the approved list. No action required.'},
+  {min:70,rating:'Acceptable',cls:'fair',range:'70% – 84%',action:'Retained. Written feedback issued to supplier on weak criteria.'},
+  {min:55,rating:'Below standard',cls:'warn',range:'55% – 69%',action:'Formal feedback plus review at the next MPD supplier meeting.'},
+  {min:-1,rating:'Unsatisfactory',cls:'bad',range:'Below 55%',action:'Supplier performance review; consider suspension from approved list.'}];
+const NOT_STATED='NOT STATED';
+/* Fleet names and common misspellings seen in crew entries. Add a line when a new vessel joins or a new misspelling appears. */
+const VESSEL_ALIASES={BLOSOOM:'BLOSSOM',DEMIRE:'DEMURE',CAPELA:'CAPELLA',MJAESTY:'MAJESTY',EMISARRY:'EMISSARY',EMMISRY:'EMISSARY',EMISARY:'EMISSARY',
+  CASSIOPIEA:'CASSIOPEIA',CASSIOPEIAE:'CASSIOPEIA',STARGIZER:'STARGAZE',STARGAZER:'STARGAZE'};
+/* Supplier spellings to merge, e.g. 'ABC MARINE':'ABC MARINE PROVISIONS'. Company suffixes (Pte Ltd, Sdn Bhd …) are ignored automatically. */
+const SUPPLIER_ALIASES={};
+/* Companies that appear under several names or branches. Any supplier name starting with one of these words is counted as that company.
+   Add a line here for other suppliers, e.g. {starts:'ABC MARINE',key:'ABC MARINE',name:'ABC Marine Provisions'}. */
+const SUPPLIER_GROUPS=[
+  {starts:'WRIST',key:'WRIST',name:'Wrist Ship Supply'}   // Wrist, Wrist Ship Supply, Wrist Far East, Wrist Singapore …
+];
+function clean(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9 &]+/g,' ').replace(/\s+/g,' ').trim()}
+function vesselKey(v){let k=clean(v).replace(/^(M ?T|M ?V|MT|MV)\s+/,'').trim();return VESSEL_ALIASES[k]||k||NOT_STATED}
+function supplierKey(v){let k=clean(v).replace(/\b(PTE|PVT|PRIVATE|LTD|LIMITED|SDN|BHD|CO|INC|LLC|CORP|COMPANY)\b/g,' ').replace(/\s+/g,' ').trim();k=k.replace(/^(M S|MESSRS|THE)\s+/,'');if(SUPPLIER_ALIASES[k])k=SUPPLIER_ALIASES[k];const g=SUPPLIER_GROUPS.find(x=>k===x.starts||k.startsWith(x.starts+' '));return g?g.key:(k||NOT_STATED)}
+const groupDisplay=k=>{const g=SUPPLIER_GROUPS.find(x=>x.key===k);return g?g.name:null};
+function portKey(v){return clean(v)||NOT_STATED}
+
+/* ---------- state ---------- */
+let db=null,user=null,canEdit=false,dl=null;
+let all=[],loaded=false;
+let sortKey='score',sortDir=1,commentQuery='',lastBatch=null;
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+function h(t,a,...kids){const e=document.createElement(t);
+  if(a)for(const[k,v]of Object.entries(a)){if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='style')e.setAttribute('style',v);
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
+  for(const c of kids.flat(3)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
+  return e}
+const SVGNS='http://www.w3.org/2000/svg';
+function s(t,a){const e=document.createElementNS(SVGNS,t);for(const[k,v]of Object.entries(a||{}))e.setAttribute(k,v);return e}
+function band(p){if(p==null||isNaN(p))return null;return BANDS.find(b=>p>=b.min)}
+function pillFor(p){const b=band(p);return h('span',{class:'pill '+(b?b.cls:'none')},b?b.rating:'No data')}
+const fmt1=x=>x==null||isNaN(x)?'—':(Math.round(x*10)/10).toFixed(1);
+const fmt2=x=>x==null||isNaN(x)?'—':x.toFixed(2);
+const pct=x=>x==null||isNaN(x)?'—':fmt1(x)+'%';
+const dfmt=iso=>{if(!iso)return '—';try{const d=/^\d{4}-\d{2}-\d{2}$/.test(iso)?new Date(iso+'T00:00:00'):new Date(iso);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){return iso}};
+const mkey=d=>String(d).slice(0,7);
+const mlabel=k=>{const[y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString(undefined,{month:'short',year:'2-digit'})};
+const groupName=g=>{const t=String(g||'').split(' — ').pop().trim().toLowerCase();return t?t.charAt(0).toUpperCase()+t.slice(1):'Other'};
+const plural=(n,w)=>n+' '+(n===1?w:/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3500)}
+function hash(str){let h1=0x811c9dc5,h2=0x1b873593;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}return (h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0')}
+
+/* Entries such as "nil", "N/A", "none", "no", "-" or "no rejections" mean nothing was rejected: they are not counted. */
+const NIL_WORDS=new Set(['nil','na','n a','none','no','nope','nothing','null','zero','0','not applicable','not available','no rejection','no rejections','no shortage','no shortages',
+  'no issue','no issues','no problem','no problems','no non conformity','no non conformities','no nonconformity','no nonconformities','no ncr','no item','no items',
+  'none rejected','nil rejection','nil rejections','none reported','nil reported','nothing rejected','nothing to report','all ok','all okay','all good','ok','okay','good',
+  'all received','all items received','all in order','everything ok','everything okay','everything in order','satisfactory','no remarks','nil remarks','no comment','no comments','nil comment','nil comments','tbc','not any']);
+function isNil(v){const t=String(v==null?'':v).toLowerCase().replace(/[‐-―]/g,'-').replace(/[^a-z0-9]+/g,' ').trim();return !t||NIL_WORDS.has(t)||/^(no|nil|none|nothing|zero|not any)\b.*\b(reject\w*|short\w*|issue\w*|problem\w*|damage\w*|discrepanc\w*|non ?conform\w*|nonconform\w*|ncr\w*|item\w*|remark\w*|comment\w*|defect\w*|complaint\w*|report\w*|observ\w*|finding\w*)$/.test(t)||/^(all|everything)\b.*\b(received|order|condition|good|ok|okay|fine|satisfactory|correct|complete|accepted|delivered)$/.test(t)}
+function realLine(n){if(!n)return false;const f=[n.item,n.issue,n.qty,n.action];if(f.every(isNil))return false;
+  // an item name of "nil"/"none" with only a zero/blank quantity is also a nil entry
+  if(isNil(n.item)&&isNil(n.issue)&&isNil(n.action))return false;return true}
+/* ---------- aggregation ---------- */
+function points(rs){let t=0,m=0;rs.forEach(r=>(r.items||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5){t+=v;m+=5}}));return m?t/m*100:null}
+function avgOf(rs,pred){let t=0,n=0;rs.forEach(r=>(r.items||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5&&pred(i)){t+=v;n++}}));return n?t/n:null}
+function groupsIn(rs){const seen=[];rs.forEach(r=>(r.items||[]).forEach(i=>{const g=groupName(i.g);if(!seen.includes(g))seen.push(g)}));return seen}
+const ncCount=rs=>rs.reduce((a,r)=>a+(r.nc||[]).length,0);
+function periodFrom(){const per=$('#f-period').value;if(per==='all')return null;const d=new Date();d.setMonth(d.getMonth()-(+per));return d.toISOString().slice(0,10)}
+function inPeriod(){const from=periodFrom();return all.filter(r=>!from||r.date>=from)}
+function applyFilters(rs,skip){const f={supplier:$('#f-supplier').value,vessel:$('#f-vessel').value,port:$('#f-port').value};
+  return rs.filter(r=>(skip==='supplier'||!f.supplier||r.supplierKey===f.supplier)&&(skip==='vessel'||!f.vessel||r.vesselKey===f.vessel)&&(skip==='port'||!f.port||r.portKey===f.port))}
+function byKey(rs,key,nameKey){const m=new Map();rs.forEach(r=>{const k=r[key];if(!m.has(k))m.set(k,{key:k,name:r[nameKey],rs:[]});m.get(k).rs.push(r)});
+  return [...m.values()].map(o=>{o.rs.sort((a,b)=>b.date.localeCompare(a.date));o.last=o.rs[0].date;o.score=points(o.rs);
+    o.grp={};groupsIn(o.rs).forEach(g=>o.grp[g]=avgOf(o.rs,i=>groupName(i.g)===g));o.nc=ncCount(o.rs);
+    o.vessels=new Set(o.rs.map(r=>r.vesselKey).filter(k=>k!==NOT_STATED)).size;
+    const st=criteriaStats(o.rs);o.lowest=st.length?st[0]:null;return o})}
+function criteriaStats(rs){const m=new Map();
+  rs.forEach(r=>(r.items||[]).forEach(i=>{const v=+i.v;if(!(v>=1&&v<=5))return;const k=i.t;
+    if(!m.has(k))m.set(k,{n:i.n,g:groupName(i.g),t:i.t,sum:0,cnt:0,low:0});const o=m.get(k);o.sum+=v;o.cnt++;if(v<=2)o.low++}));
+  return [...m.values()].map(o=>({...o,avg:o.sum/o.cnt,lowPct:o.low/o.cnt*100})).sort((a,b)=>a.avg-b.avg||a.n-b.n)}
+
+/* ---------- Section C additional feedback (unscored; from form surveys submitted after the Section C update) ---------- */
+const EXTRA_Q=[[15,'Price versus quality — value for money'],[16,'Range and availability (catalogue items, national / dietary preferences)'],[17,'Pack sizes and minimum order quantities'],
+  [18,'Labelling and separation of orders and frozen / non-frozen items'],[19,'Fresh / chilled meat, poultry and fish — quality and cuts'],[20,'Overall satisfaction with the delivery']];
+const EXTRA_CHOICES=[['prevResolved','Problems from the previous delivery resolved?',['Yes','No','No previous problem']],['photos','Photos of rejected items attached?',['Yes','No','No rejections this delivery']]];
+const hasExtra=r=>(r.extra||[]).some(i=>+i.v>=1&&+i.v<=5)||!!r.prevResolved||!!r.photos;
+function eAvg(rs,n){let t=0,c=0;rs.forEach(r=>(r.extra||[]).forEach(i=>{const v=+i.v;if(+i.n===n&&v>=1&&v<=5){t+=v;c++}}));return c?t/c:null}
+function eCnt(rs,n){return rs.filter(r=>(r.extra||[]).some(i=>+i.n===n&&+i.v>=1&&+i.v<=5)).length}
+function tally(rs,key){const m={};rs.forEach(r=>{const v=r[key];if(v)m[v]=(m[v]||0)+1});return m}
+function extraCard(scope,label){
+  const ex=scope.filter(hasExtra);
+  const c=card('Additional feedback (Section C · not included in the score)',ex.length?`${label} · ${plural(ex.length,'survey')} with Section C answers`:'No Section C answers yet');
+  if(!ex.length){c.body.append(h('p',{class:'muted',style:'margin:0',text:'These questions were added to the form in October 2026. Results appear here once surveys from the updated form are uploaded.'}));return c.el}
+  EXTRA_Q.forEach(([n,t])=>{const a=eAvg(ex,n),k=eCnt(ex,n);c.body.append(hbar(n+'. '+t,plural(k,'answer')+(a!=null?' · '+ex.filter(r=>(r.extra||[]).some(i=>+i.n===n&&+i.v>=1&&+i.v<=2)).length+' rated 1–2':''),a,5,fmt2(a),a!=null&&a<3))});
+  EXTRA_CHOICES.forEach(([key,q,opts])=>{const t=tally(ex,key),tot=opts.reduce((a,o)=>a+(t[o]||0),0);
+    c.body.append(h('div',{class:'hbar',style:'grid-template-columns:minmax(0,1fr) auto'},h('div',{class:'t'},q,h('small',{text:plural(tot,'answer')})),
+      h('div',{style:'display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end'},opts.map((o,i)=>h('span',{class:'pill '+(i===1&&(t[o]||0)?'warn':i===0?'ok':'none'),text:`${o}: ${t[o]||0}`})))))});
+  return c.el}
+
+/* ---------- rendering ---------- */
+function emptyCard(title,text,extra){return h('div',{class:'card'},h('div',{class:'empty'},h('h3',{text:title}),h('p',{text:text}),extra||null))}
+function card(title,hint){const body=h('div',{class:'card-body'});const el=h('div',{class:'card'},h('div',{class:'card-head'},h('h2',{text:title}),hint?h('span',{class:'hint',text:hint}):null),body);return{el,body}}
+function hbar(label,sub,val,max,txt,low){
+  const w=val==null?0:Math.max(0,Math.min(100,val/max*100));
+  return h('div',{class:'hbar',title:label+': '+txt},h('div',{class:'t'},label,sub?h('small',{text:sub}):null),
+    h('div',{class:'track'},h('div',{class:'fill'+(low?' low':''),style:'width:'+w+'%'})),h('div',{class:'v',text:txt}))}
+
+/* ---------- Comparison with the Jun–Aug 2026 Wrist Far East supplier evaluation (FRM-MPD-VIC-011, report dated 11 Aug 2026) ---------- */
+let view='delivery';
+const PREV={label:'Jun–Aug 2026',form:'FRM-MPD-VIC-011',reportDate:'2026-08-11',responses:28,vesselCount:24,score:82.0,
+  /* current criterion number -> earlier criterion number, title and fleet average */
+  map:{1:[1,'Fresh fruit & vegetables',3.86],2:[3,'Frozen provisions',4.11],3:[4,'Dairy & eggs',4.14],4:[5,'Dry & canned goods',4.21],5:[6,'Shelf life / expiry adequacy',4.07],
+    6:[7,'Consistency of brand/grade',3.93],7:[8,'On-time delivery',4.39],8:[9,'Order accuracy',4.07],9:[10,'Substitutions advised in advance',3.89],10:[11,'Quantities/weights correct',4.14],
+    11:[12,'Cold chain maintained',4.07],12:[13,'Packaging suitable for launch/stowage',4.25],13:[14,'Hygiene of delivery vehicle/personnel',4.25],14:[15,'Documentation complete',4.25]},
+  groups:[['Product quality',4.04],['Delivery performance',4.17],['Suitability for the crew',4.18],['Service & commercial',3.91]],
+  /* criteria on the earlier form with no equivalent on the current form */
+  dropped:[[2,'Fresh/chilled meat, poultry, fish','Product quality',3.93],[16,'Suited to nationality/dietary habits','Suitability for the crew',4.11],[17,'Religious/cultural requirements (halal)','Suitability for the crew',4.32],
+    [18,'Variety/range sufficient','Suitability for the crew',4.04],[19,'Quantity/nutritional value adequate','Suitability for the crew',4.25],[20,'Responsiveness to queries/complaints','Service & commercial',4.07],
+    [21,'Credit notes/replacements handled','Service & commercial',3.93],[22,'Ordering platform (Source2Sea)','Service & commercial',4.14],[23,'Price versus quality (value for money)','Service & commercial',3.36],[24,'Overall satisfaction','Service & commercial',4.04]],
+  /* vessel, score %, latest delivery, responses, rejections logged, short note */
+  vessels:[['Lotus',98.3,'2026-08-04',1,'','More snack and seafood variety; some items no longer offered.'],['Artizen',95.8,'2026-07-30',1,'','Wants Indonesian spices and brand consistency between deliveries.'],
+    ['Capella',90,'2026-08-04',1,'','Supplied items must match the approved order; check frozen fish quality before dispatch.'],['Essence',87.5,'2026-07-12',1,'','Price creeping up; longan 11 kg pack too large; wants Indonesian brands.'],
+    ['Mentor',87.5,'2026-08-07',1,'','Label packages to separate ship crew, Navy and personal orders.'],['Endear',87,'2026-07-29',1,'Rotten eggs (raised in comments, not logged)','Other crew reported forgotten items and minimum order quantities too high.'],
+    ['Demure',86,'2026-08-00',1,'','Asks for the order list 2 days before delivery instead of 5.'],['Castor',85.8,'2026-08-04',2,'','More fresh vegetables and Myanmar items; produce packaging shifted in box.'],
+    ['Capriole',85,'2026-06-22',1,'','No issues reported.'],['Beyond',81.7,'2026-07-30',1,'','Clearer halal labels; more Indonesian spices.'],['Stargaze',81,'2026-07-17',1,'','No issues reported.'],
+    ['Maestro',80.4,'2026-07-28',2,'','Separate frozen and non-frozen boxes, more ice; no minimum order quantity.'],['Constancy',80,'2026-07-07',2,'','Fruit sometimes undersized.'],
+    ['Cassiopeia',80,'2026-07-05',1,'4 lines: rotten grapes/longan, raw watermelon, withered vegetables, unfresh whole fish','Oxtail delivered mixed with other cuts; recommends continuing with conditions.'],
+    ['Cygnet',80,'2026-07-19',1,'1 line: tomatoes not supplied (resolved same day)','Wants longer remaining shelf life on some items.'],['Canopus',80,'2026-07-26',1,'','No issues reported.'],
+    ['Enthral',79.2,'2026-07-30',1,'','No issues reported.'],['Debonair',78.3,'2026-07-27',1,'','Items shown on Source2Sea not actually available.'],['Majesty',78,'2026-08-06',2,'','No issues reported.'],
+    ['Emissary',76,'2026-08-00',1,'','Wants itemised cost breakdown and discounts applied to totals.'],['Epitome',75,'2026-08-08',1,'','Slow responses to enquiries.'],
+    ['Isanda',74.2,'2026-07-31',1,'','Asks for a small bonus item with each supply given rising costs.'],['Verity',73,'2026-06-25',1,'','Wants a way to request items not in the catalogue.'],
+    ['Blossom',72.5,'2026-08-06',1,'','Normal banana sometimes supplied when saba ordered; watch expiry dates; leaner beef cuts.']]};
+function prevMatchedScore(){const v=Object.values(PREV.map).map(x=>x[2]);return v.reduce((a,b)=>a+b,0)/v.length/5*100}
+function cAvg(rs,n){return avgOf(rs,i=>+i.n===n)}
+function cLow(rs,n){return rs.filter(r=>(r.items||[]).some(i=>+i.n===n&&+i.v>=1&&+i.v<=3)).length}
+function chg(d,dp){if(d==null||isNaN(d))return '—';const f=dp==null?2:dp,v=+d.toFixed(f);return (v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(f)}
+function chgCls(d,th){return d==null||isNaN(d)?'':d>=th?'up':d<=-th?'down':''}
+function cmpRow(label,sub,a,b,max,txt){
+  const bar=(cls,v)=>h('div',{class:'track'},h('div',{class:'fill '+cls,style:'width:'+(v==null?0:Math.max(0,Math.min(100,v/max*100)))+'%'}));
+  const d=a!=null&&b!=null?b-a:null;
+  return h('div',{class:'pair'},h('div',{class:'pt'},h('b',{text:label}),sub?h('small',{text:sub}):null),
+    h('div',{class:'pbars'},h('div',{class:'prow'},h('span',{class:'ptag',text:PREV.label}),bar('prev',a),h('span',{class:'pv',text:txt(a)})),
+      h('div',{class:'prow'},h('span',{class:'ptag',text:'Current'}),bar('',b),h('span',{class:'pv',text:txt(b)}))),
+    h('div',{class:'pgap '+chgCls(d,max===5?0.15:3),title:'Current minus '+PREV.label},h('span',{text:max===5?chg(d):chg(d,1)}),h('small',{text:'change'})))}
+function firstNote(rs){for(const r of rs)for(const n of (r.nc||[]))return 'Rejected/short: '+[n.item,n.qty,n.issue].filter(x=>x&&!isNil(x)).join(', ');
+  for(const r of rs)for(const i of (r.items||[]).slice().sort((a,b)=>(+a.v)-(+b.v)))if(i.c&&+i.v<=3)return i.n+'. '+i.c;
+  for(const r of rs)for(const i of (r.items||[]))if(i.c)return i.n+'. '+i.c;return ''}
+function pillTxt(cls,t){return h('span',{class:'pill '+cls},t)}
+
+/* ---------- Analysis tab: written analysis of the current surveys, recalculated on every data change ---------- */
+const THEMES=[
+  {key:'wrong',name:'Wrong items or substitutions',rx:/instead|substitut|different|wrong|not as ordered|shore stock|not match|mislabel/i},
+  {key:'fresh',name:'Freshness and ripeness',rx:/fresh|ripe|rotten|spoil|wither|season|stale|old stock|not sweet/i},
+  {key:'grade',name:'Meat grade, brand or consistency',rx:/grade|brand|quality|consisten|chop|ribeye|steak|fat/i},
+  {key:'pack',name:'Packaging, labelling and separation',rx:/pack|label|separat|box|carton|rsn|navy|handl/i},
+  {key:'qty',name:'Shortages and quantities',rx:/short|missing|quantit|qty|forgot|not supplied|weight/i},
+  {key:'time',name:'Timing and communication',rx:/\blate\b|delay|\btime\b|on time|\bwait|respon|communicat|inform/i}];
+function daysBetween(a,b){const x=new Date(a+'T00:00:00'),y=new Date(b+'T00:00:00');return Math.round((y-x)/86400000)}
+function itemScore(r){let t=0,m=0;(r.items||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5){t+=v;m+=5}});return m?t/m*100:null}
+function critShort(t){return String(t||'').split(' — ')[0]}
+function weekStart(d){const x=new Date(d+'T00:00:00');const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return x.toISOString().slice(0,10)}
+function flagsFor(r){const f=[];const sc=itemScore(r);const low=(r.items||[]).filter(i=>+i.v>=1&&+i.v<=3);const vlow=(r.items||[]).filter(i=>+i.v>=1&&+i.v<=2);
+  const noAct=!hasAct(r);
+  if((r.nc||[]).length&&noAct)f.push({p:3,t:`${plural(r.nc.length,'rejection/shortage line')} with no MPD action`});
+  if(vlow.length)f.push({p:3,t:`${vlow.length} criteria rated 1–2 (${vlow.map(i=>i.n).join(', ')})`});
+  if(sc!=null&&sc<70)f.push({p:3,t:`Score ${pct(sc)}, below the Acceptable band`});
+  else if(sc!=null&&sc<75)f.push({p:2,t:`Score ${pct(sc)}, near the bottom of the Acceptable band`});
+  if(low.length>=5)f.push({p:2,t:`${low.length} of 14 criteria rated 3 or below`});
+  const silent=low.filter(i=>!i.c).length;if(silent>=3)f.push({p:2,t:`${silent} low ratings with no comment`});
+  const lag=r.at?daysBetween(r.date,String(r.at).slice(0,10)):null;if(lag!=null&&lag>7)f.push({p:1,t:`Survey completed ${lag} days after delivery`});
+  if(lag!=null&&lag<-1)f.push({p:1,t:`Delivery date is after the survey date; check it`});
+  if(r.prevResolved==='No')f.push({p:2,t:'Problems from the previous delivery not resolved (Q21)'});
+  if((r.nc||[]).length&&r.photos==='No')f.push({p:2,t:'Rejections logged but no photos attached (Q22)'});
+  const xlow=(r.extra||[]).filter(i=>+i.v>=1&&+i.v<=2);if(xlow.length)f.push({p:2,t:`Section C rated 1–2 on ${xlow.length===1?'question':'questions'} ${xlow.map(i=>i.n).join(', ')}`});
+  return f}
+/* ---------- MPD actions log: entries stored in the 'actions' collection, separate from survey records.
+   MPD actions are top-level; supplier responses are recorded BY MPD as replies to one MPD action (parentId),
+   since the supplier has no access to this dashboard. ---------- */
+let actions=[],names={},af={vessel:'',ddate:'',date:'',status:'open',text:'',editId:null},rf=null,actBusy=false,actMsg='',canWrite=null,myId=null;
+const VIA=['Email','Phone','WhatsApp / message','Meeting','Other'];
+function todayIso(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function actsFor(r,type){return actions.filter(a=>a.vessel===r.vesselKey&&a.ddate===r.date&&(!type||a.type===type))}
+function hasAct(r){return actsFor(r,'mpd').length>0}
+function hasResp(r){return actsFor(r,'supplier').length>0}
+function repliesTo(a){return actions.filter(x=>x.type==='supplier'&&x.parentId===a._id).sort((x,y)=>String(x.date).localeCompare(String(y.date))||String(x.at).localeCompare(String(y.at)))}
+async function resolveNames(){if(!user||!user.profiles)return;const ids=[...new Set(actions.map(a=>a.by).filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;
+  try{const ps=await user.profiles(ids);ids.forEach(i=>{names[i]=(ps[i]&&ps[i].name)||'Someone'});if(view==='actions')render()}catch(e){}}
+function whoName(id){return id?(names[id]||'…'):'Unknown'}
+function errText(e){return (e&&e.message)||'the change was refused. Sign in with the edit passcode and try again.'}
+async function saveAction(){if(actBusy)return;const t=af.text.trim();
+  if(!af.vessel){actMsg='Choose a vessel.';render();return}if(!t){actMsg='Enter what MPD did.';render();return}
+  actBusy=true;actMsg='';render();
+  const rec={type:'mpd',vessel:af.vessel,ddate:af.ddate||'',date:af.date||todayIso(),status:af.status,text:t.slice(0,2000),updatedAt:new Date().toISOString()};
+  try{if(af.editId){await db.collection('actions').doc(af.editId).update(rec);
+      // keep replies attached to the same vessel and delivery
+      for(const x of actions.filter(x=>x.parentId===af.editId&&(x.vessel!==rec.vessel||x.ddate!==rec.ddate)))await db.collection('actions').doc(x._id).update({vessel:rec.vessel,ddate:rec.ddate})}
+    else{await db.collection('actions').doc().set({...rec,by:myId||'',at:new Date().toISOString()})}
+    af={...af,text:'',editId:null,ddate:'',status:'open'};actMsg='Saved.'}
+  catch(e){actMsg='Could not save: '+errText(e)}
+  actBusy=false;render()}
+async function saveReply(parent){if(actBusy||!rf)return;const t=rf.text.trim();if(!t){rf.msg='Enter what the supplier said or did.';render();return}
+  actBusy=true;rf.msg='';render();
+  const rec={type:'supplier',parentId:parent._id,vessel:parent.vessel,ddate:parent.ddate||'',date:rf.date||todayIso(),via:rf.via,text:t.slice(0,2000),updatedAt:new Date().toISOString()};
+  try{if(rf.editId)await db.collection('actions').doc(rf.editId).update(rec);else await db.collection('actions').doc().set({...rec,by:myId||'',at:new Date().toISOString()});
+    if(rf.closeParent&&parent.status!=='closed')await db.collection('actions').doc(parent._id).update({status:'closed',updatedAt:new Date().toISOString()});
+    rf=null}
+  catch(e){rf.msg='Could not save: '+errText(e)}
+  actBusy=false;render()}
+async function setActStatus(a,st){try{await db.collection('actions').doc(a._id).update({status:st,updatedAt:new Date().toISOString()})}catch(e){actMsg='Could not update: '+errText(e);render()}}
+async function deleteAction(a){const kids=a.type==='mpd'?repliesTo(a):[];
+  if(!confirm(kids.length?`Delete this MPD action and its ${kids.length} supplier response${kids.length>1?'s':''}? This cannot be undone.`:'Delete this entry? This cannot be undone.'))return;
+  try{for(const k of kids)await db.collection('actions').doc(k._id).delete();await db.collection('actions').doc(a._id).delete()}catch(e){actMsg='Could not delete: '+errText(e);render()}}
+function focusSoon(id){setTimeout(()=>{const el=$('#'+id);if(el){el.scrollIntoView({block:'center'});el.focus()}},0)}
+function startEdit(a){if(a.type==='supplier'&&a.parentId){rf={parentId:a.parentId,editId:a._id,date:a.date||todayIso(),via:a.via||'Email',text:a.text||'',closeParent:false,msg:''};render();focusSoon('rf-text');return}
+  af={vessel:a.vessel,ddate:a.ddate||'',date:a.date||todayIso(),status:a.status||'open',text:a.text||'',editId:a._id};actMsg='';render();focusSoon('af-text')}
+function startReply(a){rf={parentId:a._id,editId:null,date:todayIso(),via:'Email',text:'',closeParent:a.status!=='closed',msg:''};render();focusSoon('rf-text')}
+function prefill(r){af={vessel:r.vesselKey,ddate:r.date,date:todayIso(),status:'open',text:'',editId:null};actMsg='';render();focusSoon('af-text')}
+function exportActions(list){const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=[['Vessel','Linked delivery','Entry','Date','Status','Details','Responding to MPD action','Received via','Entered by','Entered at']];
+  const line=(a,parent)=>[a.vessel,a.ddate||'General',a.type==='supplier'?'Supplier response (recorded by MPD)':'MPD action',a.date,a.type==='mpd'?(a.status==='closed'?'Closed':'Open'):'',a.text,parent?parent.text:'',a.via||'',whoName(a.by),String(a.at||'').slice(0,16).replace('T',' ')];
+  list.filter(a=>a.type==='mpd').forEach(a=>{rows.push(line(a));repliesTo(a).forEach(x=>rows.push(line(x,a)))});
+  list.filter(a=>a.type==='supplier'&&!actions.some(p=>p._id===a.parentId)).forEach(a=>rows.push(line(a)));
+  const csv=rows.map(r=>r.map(esc).join(',')).join('\r\n');
+  if(dl&&dl.save){dl.save({filename:'HLM_MPD_actions_log_'+todayIso()+'.csv',data:new Blob([csv],{type:'text/csv'})}).catch(()=>{})}}
+function replyForm(parent){const can=canWrite!==false;if(!can||!rf||rf.parentId!==parent._id)return null;
+  const ta=h('textarea',{id:'rf-text',rows:'2',maxlength:'2000',placeholder:'What the supplier said or did, e.g. Credit note issued for 10 kg saba bananas; replacement on next delivery.',oninput:e=>{rf.text=e.target.value}});ta.value=rf.text;
+  return h('div',{class:'rform'},h('div',{class:'rform-h',text:rf.editId?'Edit supplier response':'Record the supplier’s response to this action'}),
+    h('div',{class:'fgrid'},h('label',{class:'fld'},h('span',{text:'Date received'}),h('input',{id:'rf-date',type:'date',value:rf.date,oninput:e=>{rf.date=e.target.value}})),
+      h('label',{class:'fld'},h('span',{text:'Received via'}),h('select',{id:'rf-via',onchange:e=>{rf.via=e.target.value}},VIA.map(v=>h('option',{value:v,selected:v===rf.via?true:null,text:v}))))),
+    h('label',{class:'fld wide'},h('span',{text:'Supplier’s response'}),ta),
+    !rf.editId&&parent.status!=='closed'?h('label',{class:'chk'},h('input',{type:'checkbox',id:'rf-close',checked:rf.closeParent?true:null,onchange:e=>{rf.closeParent=e.target.checked}}),' Mark the MPD action as closed'):null,
+    h('div',{class:'factions'},h('button',{class:'btn solid',type:'button',disabled:actBusy?true:null,onclick:()=>saveReply(parent)},actBusy?'Saving…':rf.editId?'Save changes':'Save supplier response'),
+      h('button',{class:'btn',type:'button',onclick:()=>{rf=null;render()}},'Cancel'),rf.msg?h('span',{class:'errmsg',role:'status',text:rf.msg}):null))}
+function entryView(a,can){const mine=a.by&&a.by===myId;const reps=repliesTo(a);
+  const tools=can?h('span',{class:'entry-b'},
+    h('button',{class:'btn small',type:'button',onclick:()=>startReply(a)},'Add supplier response'),
+    h('button',{class:'btn small',type:'button',onclick:()=>setActStatus(a,a.status==='closed'?'open':'closed')},a.status==='closed'?'Reopen':'Mark closed'),
+    h('button',{class:'btn small',type:'button',onclick:()=>startEdit(a)},'Edit'),(mine||canEdit)?h('button',{class:'btn small danger',type:'button',onclick:()=>deleteAction(a)},'Delete'):null):null;
+  return h('div',{class:'entry'+(a.status==='closed'?' closed':'')},
+    h('div',{class:'entry-h'},h('span',{class:'pill ok',text:'MPD action'}),h('span',{class:'pill '+(a.status==='closed'?'none':'warn'),text:a.status==='closed'?'Closed':'Open'}),
+      h('span',{class:'pill '+(reps.length?'fair':'none'),text:reps.length?plural(reps.length,'supplier response'):'No supplier response recorded'}),
+      h('span',{class:'muted',text:`${dfmt(a.date)} · ${a.ddate?'delivery '+dfmt(a.ddate):'general'}`})),
+    h('p',{class:'entry-t',text:a.text}),
+    h('div',{class:'entry-f'},h('small',{class:'muted',text:`Entered by ${whoName(a.by)} · ${a.at?dfmt(String(a.at).slice(0,10)):''}`}),tools),
+    reps.length?h('div',{class:'replies'},reps.map(x=>h('div',{class:'reply'},
+      h('div',{class:'entry-h'},h('span',{class:'pill fair',text:'Supplier response'}),h('span',{class:'muted',text:`${dfmt(x.date)}${x.via?' · via '+x.via:''} · recorded by MPD`})),
+      h('p',{class:'entry-t',text:x.text}),
+      h('div',{class:'entry-f'},h('small',{class:'muted',text:`Recorded by ${whoName(x.by)} · ${x.at?dfmt(String(x.at).slice(0,10)):''}`}),
+        can?h('span',{class:'entry-b'},h('button',{class:'btn small',type:'button',onclick:()=>startEdit(x)},'Edit'),((x.by&&x.by===myId)||canEdit)?h('button',{class:'btn small danger',type:'button',onclick:()=>deleteAction(x)},'Delete'):null):null)))):null,
+    replyForm(a))}
+function renderActions(main,scope,label){
+  const vf=$('#f-vessel')?$('#f-vessel').value:'';
+  const inV=a=>!vf||vf==='all'||a.vessel===vf;
+  const vesselsAll=[...new Set(all.map(r=>r.vesselKey).filter(k=>k!==NOT_STATED).concat(actions.map(a=>a.vessel)))].sort();
+  const mpd=actions.filter(a=>a.type==='mpd'&&inV(a));const open=mpd.filter(a=>a.status!=='closed');
+  const withResp=mpd.filter(a=>repliesTo(a).length).length;
+  const orphans=actions.filter(a=>a.type==='supplier'&&inV(a)&&!actions.some(p=>p._id===a.parentId));
+  const pending=scope.filter(r=>((r.nc||[]).length||flagsFor(r).some(f=>f.p>=2))&&!hasAct(r));
+  const ncNoAct=scope.filter(r=>(r.nc||[]).length&&!hasAct(r)).length;
+  const can=canWrite!==false&&!!db;
+
+  main.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi hero'+(open.length?' alert':'')},h('span',{class:'lbl',text:'Open MPD actions'}),h('span',{class:'val',text:open.length}),h('span',{class:'note',text:`${mpd.length-open.length} closed · ${mpd.length} in total`})),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Supplier responses recorded'}),h('span',{class:'val',text:`${withResp}/${mpd.length}`}),h('span',{class:'note',text:'MPD actions with a supplier response'})),
+    h('div',{class:'kpi'+(pending.length?' alert':'')},h('span',{class:'lbl',text:'Deliveries awaiting MPD action'}),h('span',{class:'val',text:pending.length}),h('span',{class:'note',text:'flagged High/Medium or with rejections'})),
+    h('div',{class:'kpi'+(ncNoAct?' alert':'')},h('span',{class:'lbl',text:'Rejections without action'}),h('span',{class:'val',text:ncNoAct}),h('span',{class:'note',text:'deliveries with rejection or shortage lines'}))));
+
+  const wc=card('Deliveries awaiting MPD action',pending.length?'An MPD action linked to the delivery clears it from this list':'All flagged deliveries have an MPD action');
+  if(pending.length){const tb=h('tbody');pending.sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const fl=flagsFor(r).filter(f=>f.p>=2).map(f=>f.t);if((r.nc||[]).length&&!fl.some(t=>/rejection/.test(t)))fl.unshift(plural(r.nc.length,'rejection/shortage line'));
+      tb.append(h('tr',null,h('td',null,h('b',{text:r.vessel}),h('small',{class:'sub',text:dfmt(r.date)})),h('td',{class:'num',text:pct(itemScore(r))}),h('td',null,h('ul',{class:'flags'},fl.map(t=>h('li',{text:t})))),
+        h('td',null,can?h('button',{class:'btn small',type:'button',onclick:()=>prefill(r)},'Record action'):'—')))});
+    wc.body.style.padding='0';wc.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'icmp'},h('thead',null,h('tr',null,['Delivery','Score','Why',''].map((l,i)=>h('th',{class:i===1?'num':null,text:l})))),tb)))}
+  else wc.body.append(h('p',{class:'muted',text:'Nothing is waiting. New flagged deliveries will appear here as surveys are uploaded.'}));
+  main.append(wc.el);
+
+  const fc=card(af.editId?'Edit MPD action':'Record an MPD action','Supplier responses are added to an action in the log below');
+  if(!db)fc.body.append(h('p',{class:'muted',text:'Entries cannot be saved in this view.'}));
+  else if(!can)fc.body.append(h('p',{class:'muted',text:'You are viewing only. Use “Sign in to edit” at the top, with the MPD edit passcode, to add entries.'}));
+  else{const vD=all.filter(r=>r.vesselKey===af.vessel).sort((a,b)=>b.date.localeCompare(a.date));
+    const sel=(id,lbl,opts,val,on)=>h('label',{class:'fld'},h('span',{text:lbl}),h('select',{id,onchange:e=>on(e.target.value)},opts.map(([v,t])=>h('option',{value:v,selected:v===val?true:null,text:t}))));
+    const ta=h('textarea',{id:'af-text',rows:'3',maxlength:'2000',placeholder:'What MPD did, e.g. Emailed Wrist about the overripe saba bananas and requested a credit note.',oninput:e=>{af.text=e.target.value}});ta.value=af.text;
+    fc.body.append(h('div',{class:'fgrid'},
+      sel('af-vessel','Vessel',[['','Choose a vessel…'],...vesselsAll.map(v=>[v,v])],af.vessel,v=>{af.vessel=v;af.ddate='';render()}),
+      sel('af-ddate','Linked delivery',[['','General (not linked to one delivery)'],...vD.map(r=>[r.date,dfmt(r.date)+(r.dn?' · DN '+r.dn:'')])],af.ddate,v=>{af.ddate=v}),
+      h('label',{class:'fld'},h('span',{text:'Date of action'}),h('input',{id:'af-date',type:'date',value:af.date||todayIso(),oninput:e=>{af.date=e.target.value}})),
+      sel('af-status','Status',[['open','Open: awaiting supplier or follow-up'],['closed','Closed: resolved']],af.status,v=>{af.status=v})),
+      h('label',{class:'fld wide'},h('span',{text:'Action taken by MPD'}),ta),
+      h('div',{class:'factions'},h('button',{class:'btn solid',type:'button',disabled:actBusy?true:null,onclick:saveAction},actBusy?'Saving…':af.editId?'Save changes':'Add MPD action'),
+        af.editId?h('button',{class:'btn',type:'button',onclick:()=>{af={...af,editId:null,text:'',ddate:'',status:'open'};actMsg='';render()}},'Cancel edit'):null,
+        actMsg?h('span',{class:/^Saved/.test(actMsg)?'okmsg':'errmsg',role:'status',text:actMsg}):null))}
+  main.append(fc.el);
+
+  const lc=card('Action log by vessel',(vf&&vf!=='all'?vf+' · ':'')+'open actions first, then newest');
+  if(mpd.length||orphans.length){
+    lc.body.append(h('div',{class:'factions',style:'margin:0 0 4px'},h('span',{class:'muted',text:'The supplier has no access to this dashboard, so MPD records each supplier response against the MPD action it answers. Use “Add supplier response” on an action.'}),
+      dl&&dl.save?h('button',{class:'btn small',type:'button',onclick:()=>exportActions(actions.filter(inV))},'Export log (CSV)'):null));
+    const byV=new Map();mpd.forEach(a=>{if(!byV.has(a.vessel))byV.set(a.vessel,[]);byV.get(a.vessel).push(a)});orphans.forEach(a=>{if(!byV.has(a.vessel))byV.set(a.vessel,[])});
+    [...byV.entries()].sort((a,b)=>b[1].filter(x=>x.status!=='closed').length-a[1].filter(x=>x.status!=='closed').length||a[0].localeCompare(b[0])).forEach(([v,as])=>{
+      const box=h('div',{class:'vlog'},h('div',{class:'vlog-h'},h('b',{text:v}),h('span',{class:'muted',text:`${as.filter(x=>x.status!=='closed').length} open · ${plural(as.length,'MPD action')}`})));
+      as.sort((a,b)=>(a.status==='closed')-(b.status==='closed')||String(b.date).localeCompare(String(a.date))||String(b.at).localeCompare(String(a.at))).forEach(a=>box.append(entryView(a,can)));
+      orphans.filter(x=>x.vessel===v).forEach(x=>box.append(h('div',{class:'entry'},h('div',{class:'entry-h'},h('span',{class:'pill fair',text:'Supplier response'}),h('span',{class:'muted',text:`${dfmt(x.date)} · not linked to an MPD action`})),h('p',{class:'entry-t',text:x.text}),
+        can&&((x.by&&x.by===myId)||canEdit)?h('div',{class:'entry-f'},h('small',{class:'muted',text:`Recorded by ${whoName(x.by)}`}),h('button',{class:'btn small danger',type:'button',onclick:()=>deleteAction(x)},'Delete')):null)));
+      lc.body.append(box)})}
+  else lc.body.append(h('p',{class:'muted',text:'No MPD actions yet. Use the form above, or “Record action” next to a delivery awaiting action.'}));
+  main.append(lc.el);
+}
+
+function renderAnalysis(main,scope,label){
+  const n=scope.length,dates=scope.map(r=>r.date).sort();const sc=points(scope),b=band(sc);
+  const vess=byKey(scope,'vesselKey','vessel').filter(o=>o.key!==NOT_STATED).map(o=>({...o,score:points(o.rs)}));
+  const scores=scope.map(itemScore).filter(x=>x!=null);
+  const bandCount=k=>scores.filter(s=>{const bb=band(s);return bb&&bb.cls===k}).length;
+  const sorted=[...scope].sort((a,b)=>a.date.localeCompare(b.date));const half=Math.floor(sorted.length/2);
+  const early=points(sorted.slice(0,half)),late=points(sorted.slice(half));
+  const st=criteriaStats(scope);const lo=st[0],hi=st[st.length-1];
+  const crit=Object.values(st.reduce((m,c)=>(m[c.n]=c,m),{}));
+  const lowShare=c=>scope.filter(r=>(r.items||[]).some(i=>+i.n===c.n&&+i.v>=1&&+i.v<=3)).length;
+  const watch=st.filter(c=>lowShare(c)/n>=0.2).sort((a,b)=>lowShare(b)-lowShare(a));
+  const ncR=scope.filter(r=>(r.nc||[]).length),ncLines=ncR.reduce((a,r)=>a+r.nc.length,0);
+  const acted=scope.filter(r=>hasAct(r)).length,resp=scope.filter(r=>hasResp(r)).length;
+  const allLow=scope.flatMap(r=>(r.items||[]).concat(r.extra||[]).filter(i=>+i.v>=1&&+i.v<=3).map(i=>({r,i})));const lowNoC=allLow.filter(x=>!x.i.c).length;
+  const lags=scope.map(r=>r.at?daysBetween(r.date,String(r.at).slice(0,10)):null).filter(x=>x!=null&&x>=0);
+  const late7=lags.filter(x=>x>7).length;const medLag=lags.length?[...lags].sort((a,b)=>a-b)[Math.floor(lags.length/2)]:null;
+  const repeatV=vess.filter(o=>o.rs.length>1);
+
+  // Summary
+  const sum=[`${plural(n,'survey')} from ${plural(vess.length,'vessel')} cover deliveries from ${dfmt(dates[0])} to ${dfmt(dates[n-1])}. The overall score is ${pct(sc)}, rated ${b?b.rating:'—'}.`,
+    `${bandCount('ok')} deliveries were Satisfactory, ${bandCount('fair')} Acceptable, ${bandCount('warn')} Below standard and ${bandCount('bad')} Unsatisfactory.`,
+    n>=4?`Comparing the earlier and later half of deliveries, the score ${Math.abs(late-early)<2?'is steady':late>early?'has risen':'has fallen'} (${pct(early)} → ${pct(late)}).`:'Too few surveys yet to judge a trend.'];
+  main.append(h('div',{class:'cmp-intro card'},h('div',{class:'card-body'},h('p',null,h('b',{text:'Summary. '}),sum.join(' ')),
+    h('p',{class:'muted',text:`${label}. This tab is recalculated automatically whenever surveys are uploaded, edited or removed, and follows the filters above.`}))));
+
+  // KPIs
+  main.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi hero'},h('span',{class:'lbl',text:'Overall score'}),h('span',{class:'val',text:pct(sc)}),h('span',null,pillFor(sc))),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Trend, earlier → later half'}),h('span',{class:'val',text:n>=4?chg(late-early,1)+' pts':'—'}),h('span',{class:'note',text:n>=4?`${pct(early)} → ${pct(late)}`:'needs 4+ surveys'})),
+    h('div',{class:'kpi'+(watch.length?' alert':'')},h('span',{class:'lbl',text:'Criteria on watch'}),h('span',{class:'val',text:watch.length}),h('span',{class:'note',text:'rated 3 or below on 20%+ of deliveries'})),
+    h('div',{class:'kpi'+(ncLines?' alert':'')},h('span',{class:'lbl',text:'Rejection/shortage lines'}),h('span',{class:'val',text:ncLines}),h('span',{class:'note',text:`on ${plural(ncR.length,'delivery')}`})),
+    h('div',{class:'kpi'+(acted<n?' alert':'')},h('span',{class:'lbl',text:'MPD action recorded'}),h('span',{class:'val',text:`${acted}/${n}`}),h('span',{class:'note',text:`supplier response on ${resp}`}))));
+
+  // Findings
+  const f=[];
+  if(hi&&lo)f.push(`Strongest criterion: ${hi.n}. ${critShort(hi.t)} (${fmt2(hi.avg)}). Weakest: ${lo.n}. ${critShort(lo.t)} (${fmt2(lo.avg)}).`);
+  if(watch.length)f.push(`${watch.length} ${watch.length===1?'criterion was':'criteria were'} rated 3 or below on at least one in five deliveries: ${watch.map(c=>`${critShort(c.t).toLowerCase()} (${lowShare(c)} of ${n})`).join(', ')}.`);
+  const ranked=[...vess].filter(o=>o.score!=null).sort((a,b)=>a.score-b.score);
+  if(ranked.length>=2){const lw=ranked.filter(o=>o.score===ranked[0].score);const tp=ranked.filter(o=>o.score===ranked[ranked.length-1].score);
+    f.push(`Lowest-scoring ${lw.length>1?'vessels':'vessel'}: ${lw.map(o=>o.name).join(', ')} at ${pct(ranked[0].score)}. Highest: ${tp.map(o=>o.name).join(', ')} at ${pct(ranked[ranked.length-1].score)}.`)}
+  if(ncLines)f.push(`${plural(ncLines,'rejection or shortage line')} logged by ${[...new Set(ncR.map(r=>r.vessel))].join(', ')}: ${ncR.flatMap(r=>r.nc.map(x=>[String(x.item||'').replace(/^\d+!\s*/,''),x.qty].filter(y=>y&&!isNil(y)).join(' '))).join('; ')}.`);
+  else f.push('No rejection or shortage lines have been logged.');
+  if(acted<n)f.push(`Follow-up is not being recorded: ${n-acted} of ${n} surveys have no MPD action${ncR.length?`, including ${ncR.filter(r=>!hasAct(r)).length} with rejections`:''}.`);
+  const thr=THEMES.map(t=>({...t,hits:allLow.filter(x=>x.i.c&&t.rx.test(x.i.c)).concat(scope.flatMap(r=>(r.nc||[]).filter(z=>t.rx.test((z.issue||'')+' '+(z.item||''))).map(z=>({r,i:{n:'NC',c:[z.item,z.qty,z.issue].filter(y=>y&&!isNil(y)).join(', ')}}))))})).filter(t=>t.hits.length).sort((a,b)=>b.hits.length-a.hits.length);
+  if(thr.length)f.push(`Most common theme in crew comments on low ratings and rejections: ${thr[0].name.toLowerCase()} (${plural(new Set(thr[0].hits.map(x=>x.r._id)).size,'delivery')}).`);
+  if(allLow.length)f.push(`${lowNoC} of ${allLow.length} ratings of 3 or below (${Math.round(lowNoC/allLow.length*100)}%) have no comment explaining them.`);
+  {const ex=scope.filter(hasExtra);
+   if(ex.length){const qs=EXTRA_Q.map(([q,t])=>({q,t:critShort(t),a:eAvg(ex,q)})).filter(x=>x.a!=null).sort((a,b)=>a.a-b.a);
+     const t21=tally(ex,'prevResolved'),t22=tally(ex,'photos');const ncNoPhoto=ex.filter(r=>(r.nc||[]).length&&r.photos==='No').length;
+     const bits=[];if(qs.length)bits.push(`weakest is ${qs[0].q}. ${qs[0].t.toLowerCase()} (${fmt2(qs[0].a)}), strongest ${qs[qs.length-1].q}. ${qs[qs.length-1].t.toLowerCase()} (${fmt2(qs[qs.length-1].a)})`);
+     const os=eAvg(ex,20);if(os!=null)bits.push(`overall satisfaction averages ${fmt2(os)}`);
+     if(t21['No'])bits.push(`${t21['No']} of ${(t21['Yes']||0)+(t21['No']||0)} vessels that had a previous problem say it was not resolved`);
+     if(ncNoPhoto)bits.push(`${plural(ncNoPhoto,'delivery')} with rejections had no photos attached`);
+     f.push(`Section C (unscored, ${plural(ex.length,'survey')}): ${bits.join('; ')}.`)}
+   else f.push('Section C (additional feedback) has no answers yet; it fills in as surveys from the updated form are uploaded.')}
+  if(repeatV.length)f.push(`${plural(repeatV.length,'vessel')} ${repeatV.length===1?'has':'have'} more than one survey (${repeatV.map(o=>`${o.name} ×${o.rs.length}`).join(', ')}), so their trend can be tracked.`);
+  const fc=card('Key findings','Written automatically from the surveys in view');fc.body.append(h('ol',{class:'findings'},f.map(t=>h('li',{text:t}))));main.append(fc.el);
+
+  // Needs attention
+  const att=scope.map(r=>({r,f:flagsFor(r)})).filter(x=>x.f.length).map(x=>({...x,p:Math.max(...x.f.map(y=>y.p))})).sort((a,b)=>b.p-a.p||(itemScore(a.r)||0)-(itemScore(b.r)||0));
+  const pl=p=>p===3?h('span',{class:'pill bad'},'High'):p===2?h('span',{class:'pill warn'},'Medium'):h('span',{class:'pill none'},'Low');
+  const ac=card('Deliveries needing attention',att.length?`${plural(att.length,'delivery')} flagged · highest priority first`:'Nothing flagged');
+  if(att.length){const tb=h('tbody');att.forEach(x=>tb.append(h('tr',null,h('td',null,pl(x.p)),h('td',null,h('b',{text:x.r.vessel}),h('small',{class:'sub',text:dfmt(x.r.date)})),h('td',{class:'num',text:pct(itemScore(x.r))}),
+      h('td',null,h('ul',{class:'flags'},x.f.sort((a,b)=>b.p-a.p).map(y=>h('li',{text:y.t})))))));
+    ac.body.style.padding='0';ac.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'icmp'},h('thead',null,h('tr',null,['Priority','Delivery','Score','Why it is flagged'].map((l,i)=>h('th',{class:i===2?'num':null,text:l})))),tb)));
+    ac.body.append(h('p',{class:'muted small',style:'padding:0 16px 12px',text:'High: rejections without MPD action, any criterion rated 1–2, or a score below 70%. Medium: score below 75%, five or more criteria at 3 or below, or three or more low ratings without comment. Low: survey completed more than 7 days after delivery, or dates that do not add up.'}))}
+  else ac.body.append(h('p',{class:'muted',text:'No delivery meets any of the attention rules.'}));
+  main.append(ac.el);
+
+  // Criteria watch + themes
+  const g=h('div',{class:'grid2'});
+  const cw=card('Criteria: how often rated 3 or below','Share of deliveries · watch line at 20%');
+  [...st].sort((a,b)=>lowShare(b)-lowShare(a)||a.avg-b.avg).forEach(c=>{const s=lowShare(c);cw.body.append(hbar(c.n+'. '+critShort(c.t),`avg ${fmt2(c.avg)}`,s/n*100,100,`${s}/${n}`,s/n>=0.2))});
+  const tc=card('Themes in crew comments','From comments on ratings of 3 or below, and rejection lines');
+  if(thr.length)thr.forEach(t=>{const ex=t.hits[0];const nd=new Set(t.hits.map(x=>x.r._id)).size;tc.body.append(h('div',{class:'theme'},h('div',{class:'theme-h'},h('b',{text:t.name}),h('span',{class:'pill none',text:plural(nd,'delivery')})),
+    h('p',{class:'muted',text:`${ex.r.vessel}: “${String(ex.i.c).slice(0,160)}${String(ex.i.c).length>160?'…':''}”`}),h('small',{class:'sub',text:'Vessels: '+[...new Set(t.hits.map(x=>x.r.vessel))].join(', ')})))});
+  else tc.body.append(h('p',{class:'muted',text:'No comments on low ratings yet.'}));
+  g.append(cw.el,tc.el);main.append(g);
+  main.append(extraCard(scope,label));
+
+  // Weekly trend
+  const wk=new Map();scope.forEach(r=>{const k=weekStart(r.date);if(!wk.has(k))wk.set(k,[]);wk.get(k).push(r)});
+  const wks=[...wk.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+  const wc=card('Score by delivery week','Week starting Monday · bar label = surveys that week');
+  wks.forEach(([k,rs])=>{const s=points(rs);wc.body.append(hbar('w/c '+dfmt(k),plural(rs.length,'survey'),s,100,pct(s),s!=null&&s<70))});
+  main.append(wc.el);
+
+}
+
+function renderCompare(main,scope,label){
+  const dates=scope.map(r=>r.date).sort();const nR=scope.length;
+  const cur=points(scope),prevM=prevMatchedScore();
+  const pByV=new Map();PREV.vessels.forEach(v=>pByV.set(vesselKey(v[0]),v));
+  const cByV=new Map();byKey(scope,'vesselKey','vessel').forEach(o=>{if(o.key!==NOT_STATED)cByV.set(o.key,o)});
+  const both=[...cByV.keys()].filter(k=>pByV.has(k));
+  const ncLines=scope.reduce((a,r)=>a+(r.nc||[]).length,0),ncVes=new Set(scope.filter(r=>(r.nc||[]).length).map(r=>r.vesselKey)).size;
+  const actOn=scope.filter(r=>hasAct(r)).length;
+
+  main.append(h('div',{class:'cmp-intro card'},h('div',{class:'card-body'},
+    h('p',null,h('b',{text:'How to read this view. '}),`The earlier Provision Supplier Evaluation Survey (${PREV.form}) collected ${PREV.responses} responses from ${PREV.vesselCount} vessels on Wrist Far East between June and August 2026 (report dated ${dfmt(PREV.reportDate)}). It rated 24 criteria. The current Provision Delivery Feedback Survey rates 14 criteria per delivery, and every one of them has a direct match on the earlier form, so they are compared one to one. Both use a 1 to 5 scale.`),
+    h('p',{class:'muted'},`Current side: ${label} · ${plural(nR,'delivery')}${dates.length?' from '+dfmt(dates[0])+' to '+dfmt(dates[dates.length-1]):''}. The filters above apply to the current surveys only; the ${PREV.label} figures are fixed fleet-wide results from the report. The earlier overall score also included crew-suitability and commercial criteria (including price, its weakest), so the like-for-like score below uses only the 14 matched criteria.`))));
+
+  main.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi hero'},h('span',{class:'lbl',text:'Change on the 14 matched criteria'}),h('span',{class:'val',text:chg(+fmt1(cur)-+fmt1(prevM),1)+' pts'}),h('span',{class:'note',text:`${pct(prevM)} in ${PREV.label} → ${pct(cur)} now`})),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:PREV.label+' overall score'}),h('span',{class:'val',text:pct(PREV.score)}),h('span',null,pillFor(PREV.score))),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Current overall score'}),h('span',{class:'val',text:pct(cur)}),h('span',null,pillFor(cur))),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Vessels in both surveys'}),h('span',{class:'val',text:both.length}),h('span',{class:'note',text:`of ${cByV.size} vessels in the current surveys`})),
+    h('div',{class:'kpi'+(ncLines?' alert':'')},h('span',{class:'lbl',text:'Rejection or shortage lines'}),h('span',{class:'val',text:ncLines}),h('span',{class:'note',text:`${plural(ncVes,'vessel')} now · ${PREV.label}: 5 lines on 2 vessels`}))));
+
+  // Key findings
+  const rows14=Object.entries(PREV.map).map(([n,[pn,t,pv]])=>({n:+n,pn,t,pv,cv:cAvg(scope,+n)})).filter(x=>x.cv!=null).map(x=>({...x,d:x.cv-x.pv}));
+  const up=rows14.filter(x=>x.d>=0.15).sort((a,b)=>b.d-a.d),dn=rows14.filter(x=>x.d<=-0.15).sort((a,b)=>a.d-b.d);
+  const movers=[...both].map(k=>({k,p:pByV.get(k)[1],c:cByV.get(k).score})).filter(x=>x.c!=null).map(x=>({...x,d:x.c-x.p}));
+  const imp=movers.filter(x=>x.d>=5).sort((a,b)=>b.d-a.d),wor=movers.filter(x=>x.d<=-5).sort((a,b)=>a.d-b.d);
+  const f=[];
+  f.push(Math.abs(cur-prevM)<2?`Wrist Far East's performance is steady. On the 14 matched criteria the score is ${pct(cur)} now against ${pct(prevM)} in ${PREV.label}. The earlier overall score was ${pct(PREV.score)}; both sit in the Acceptable band.`:`On the 14 matched criteria the score has moved from ${pct(prevM)} to ${pct(cur)} (${chg(cur-prevM,1)} points).`);
+  if(up.length||dn.length)f.push([up.length?`Improved: ${up.map(x=>x.t.toLowerCase()+' ('+chg(x.d)+')').join(', ')}.`:'',dn.length?`Weaker: ${dn.map(x=>x.t.toLowerCase()+' ('+chg(x.d)+')').join(', ')}.`:''].filter(Boolean).join(' '));
+  else f.push('No matched criterion has moved by more than 0.15 either way.');
+  if(movers.length)f.push(`Of the ${both.length} vessels in both surveys, ${imp.length?imp.map(x=>x.k+' ('+chg(x.d,1)+')').join(', ')+' scored notably higher':'none scored notably higher'}${wor.length?'; '+wor.map(x=>x.k+' ('+chg(x.d,1)+')').join(', ')+' scored notably lower':''}.`);
+  const cas=cByV.get('CASSIOPEIA');if(cas)f.push(`Cassiopeia, the only vessel with rotten or unfit product logged in ${PREV.label}, now scores ${pct(cas.score)} with ${(cas.nc||0)?plural(cas.nc,'rejection line'):'no rejections'}.`);
+  {const ex1=scope.filter(hasExtra);const mv=[[20,'Overall satisfaction',4.04],[16,'Range and availability',4.04],[19,'Fresh / chilled meat',3.93]].map(([q,t,pv])=>({t,pv,a:eAvg(ex1,q),k:eCnt(ex1,q)})).filter(x=>x.a!=null);
+   if(mv.length)f.push(`Re-measured in Section C: ${mv.map(x=>`${x.t.toLowerCase()} ${fmt2(x.a)} against ${x.pv.toFixed(2)} (${chg(x.a-x.pv)}, ${plural(x.k,'answer')})`).join('; ')}.`);
+   const t21=tally(ex1,'prevResolved'),tot=(t21['Yes']||0)+(t21['No']||0);
+   if(tot)f.push(`Credit notes and responsiveness (${PREV.label}: 3.93 and 4.07) are now tracked through question 21: ${t21['Yes']||0} of ${tot} vessels with a previous problem say it was resolved.`)}
+  f.push(`Follow-up is still not recorded: an MPD action is entered on ${actOn} of ${nR} current deliveries. The ${PREV.label} report asked MPD to confirm corrective action with Wrist Far East on the logged non-conformities.`);
+  {const ex0=scope.filter(hasExtra),pq=eAvg(ex0,15);f.push(pq!=null?`Price versus quality, the weakest criterion in ${PREV.label} (3.36), is back on the form as unscored question 15 and now averages ${fmt2(pq)} (${chg(pq-3.36)}) from ${plural(eCnt(ex0,15),'answer')}.`:'Price versus quality, the weakest criterion in '+PREV.label+' (3.36), is back on the form as unscored question 15 (Section C); results will show once surveys from the updated form are uploaded.')}
+  const fc=card('Key findings','Updated automatically from the current surveys in view');fc.body.append(h('ol',{class:'findings'},f.map(t=>h('li',{text:t}))));main.append(fc.el);
+
+  // Criteria side by side
+  const cc=card('Criterion by criterion',`Average out of 5 · change = current minus ${PREV.label} · changes of 0.15 or more are coloured`);
+  const grid=h('div',{class:'pairgrid'});
+  [['Product quality',[1,2,3,4,5,6]],['Delivery performance',[7,8,9,10,11,12,13,14]]].forEach(([gn,ns])=>{
+    const col=h('div',null,h('h3',{class:'subhead',text:gn}));
+    ns.forEach(n=>{const [pn,t,pv]=PREV.map[n];col.append(cmpRow(n+'. '+t,`Current criterion ${n} · earlier criterion ${pn} · current rated 3 or below: ${cLow(scope,n)} of ${nR}`,pv,cAvg(scope,n),5,fmt2))});grid.append(col)});
+  cc.body.append(grid);main.append(cc.el);
+
+  // Questions measured again through Section C
+  const REM=[[15,23,'Price versus quality (value for money)',3.36],[16,18,'Range and availability (earlier: variety / range sufficient)',4.04],[19,2,'Fresh / chilled meat, poultry and fish',3.93],[20,24,'Overall satisfaction',4.04]];
+  const exC=scope.filter(hasExtra);
+  const rc=card('Measured again through Section C',exC.length?`Unscored on the current form · ${plural(exC.length,'survey')} with answers`:'Added to the form in October 2026; no answers uploaded yet');
+  REM.forEach(([cn,pn,t,pv])=>rc.body.append(cmpRow(cn+'. '+t,`Earlier criterion ${pn} · current answers: ${eCnt(exC,cn)}`,pv,eAvg(exC,cn),5,fmt2)));
+  rc.body.append(h('p',{class:'muted small',text:'Pack sizes / minimum order quantities (17) and labelling / separation (18) are new questions with no earlier rating; see the Delivery surveys tab for their results.'}));
+  main.append(rc.el);
+
+  // Groups and dropped criteria
+  const g=h('div',{class:'grid2'});
+  const gc=card('Group averages','Out of 5');
+  gc.body.append(cmpRow('Product quality','Earlier group had 7 criteria (incl. fresh/chilled meat); current has 6',PREV.groups[0][1],avgOf(scope,i=>+i.n<=6),5,fmt2));
+  gc.body.append(cmpRow('Delivery performance','Both groups cover the same 8 criteria',PREV.groups[1][1],avgOf(scope,i=>+i.n>=7),5,fmt2));
+  gc.body.append(h('p',{class:'muted small',text:`${PREV.label} also had Suitability for the crew (${PREV.groups[2][1].toFixed(2)}) and Service & commercial (${PREV.groups[3][1].toFixed(2)}), which the current form does not ask about.`}));
+  const dc=card('Dropped from the scored criteria',`On the ${PREV.label} form but not among the 14 scored criteria · some are asked again, unscored, in Section C`);
+  const REASK={2:'asked again as Q19',18:'asked again as Q16',23:'asked again as Q15',24:'asked again as Q20',20:'partly covered by Q21',21:'partly covered by Q21'};
+  PREV.dropped.slice().sort((a,b)=>a[3]-b[3]).forEach(([n,t,gr,v])=>dc.body.append(hbar(n+'. '+t,gr+(REASK[n]?' · '+REASK[n]:''),v,5,v.toFixed(2),v<3.5)));
+  dc.body.append(h('p',{class:'muted small',text:'Red marks the one criterion below 3.5. Since October 2026, price (23), meat (2), variety/range (18) and overall satisfaction (24) are asked again as unscored Section C questions, and credit notes / responsiveness are covered by question 21 (previous problems resolved). See “Measured again through Section C” above.'}));
+  g.append(gc.el,dc.el);main.append(g);
+
+  // Recurring issues
+  const prodRx=/banana|fruit|veg|onion|shallot|tomato|grape|longan|melon|lettuce|cabbage/i;
+  const prodNc=scope.reduce((a,r)=>a+(r.nc||[]).filter(n=>prodRx.test((n.item||'')+' '+(n.issue||''))).length,0);
+  const subRx=/instead|substitut|different|not in accordance|as per shore stock/i;const subN=scope.filter(r=>(r.items||[]).some(i=>subRx.test(i.c||''))).length;
+  const brandRx=/brand|grade|consisten/i;const brandN=scope.filter(r=>(r.items||[]).some(i=>brandRx.test(i.c||''))).length;
+  const lblRx=/label|separat|rsn|navy/i;const lblR=scope.filter(r=>(r.items||[]).some(i=>lblRx.test(i.c||'')));
+  const shortN=scope.reduce((a,r)=>a+(r.nc||[]).filter(n=>/short|missing|not supplied|forgot/i.test((n.issue||'')+' '+(n.item||''))).length,0)+scope.filter(r=>(r.items||[]).some(i=>+i.n===10&&/short/i.test(i.c||'')&&!/\bno short/i.test(i.c||''))).length;
+  const st=(d,still)=>still?pillTxt('warn','Still reported'):d==null?pillTxt('none','No data'):d>=0.15?pillTxt('ok','Improved'):d<=-0.15?pillTxt('bad','Worse'):pillTxt('fair','Unchanged');
+  const issues=[
+    ['Fresh produce condition','Weakest product criterion (3.86); Cassiopeia logged rotten fruit, withered vegetables and unfresh fish.',`Fresh fruit and vegetables averages ${fmt2(cAvg(scope,1))}; ${plural(prodNc,'produce rejection line')}.`,st(cAvg(scope,1)-3.86,prodNc>0)],
+    ['Wrong items and substitutions','Substitutions 3.89; Blossom got normal banana when saba was ordered.',`Substitutions ${fmt2(cAvg(scope,9))}, order accuracy ${fmt2(cAvg(scope,8))}; ${plural(subN,'delivery')} comment on items differing from the order.`,st(cAvg(scope,9)-3.89,subN>0)],
+    ['Brand and grade consistency','3.93; Artizen asked for consistent brands between deliveries.',`Averages ${fmt2(cAvg(scope,6))}; ${plural(brandN,'delivery')} comment on brand or grade.`,st(cAvg(scope,6)-3.93,brandN>0)],
+    ['Labelling and separating orders','Mentor asked for ship crew, Navy and personal orders to be labelled separately.',lblR.length?`Raised again by ${[...new Set(lblR.map(r=>r.vessel))].join(', ')}.`:'Not raised in the current surveys.',lblR.length?pillTxt('warn','Still reported'):pillTxt('ok','Not raised')],
+    ['Short or forgotten items','Cygnet tomatoes not supplied; Endear crew reported items forgotten.',`Quantities and weights ${fmt2(cAvg(scope,10))}; ${plural(shortN,'shortage report')}.`,st(cAvg(scope,10)-4.14,shortN>0)],
+    ['Follow-up on non-conformities','Report asked MPD to confirm corrective action on Cassiopeia and Endear.',`MPD action recorded on ${actOn} of ${nR} deliveries.`,actOn<nR?pillTxt('warn','Not recorded'):pillTxt('ok','Recorded')],
+    ['Price and value for money','Weakest criterion (3.36); Essence, Emissary and Isanda raised cost concerns.',eCnt(exC,15)?`Question 15 (Section C) averages ${fmt2(eAvg(exC,15))} from ${plural(eCnt(exC,15),'answer')}.`:'Back on the form as question 15 (Section C); no answers yet.',eCnt(exC,15)?st(eAvg(exC,15)-3.36,false):pillTxt('none','Awaiting answers')],
+    ['Minimum order quantities','Endear, Essence and Maestro asked for smaller quantities.',eCnt(exC,17)?`Question 17 (Section C) averages ${fmt2(eAvg(exC,17))} from ${plural(eCnt(exC,17),'answer')}.`:'Now asked as question 17 (Section C); no answers yet.',eCnt(exC,17)?(eAvg(exC,17)<3.5?pillTxt('warn','Still reported'):pillTxt('fair','Measured')):pillTxt('none','Awaiting answers')],
+    ['Catalogue range (Indonesian and Myanmar items)','Requested by 7 vessels plus Mentor.',eCnt(exC,16)?`Question 16 (Section C) averages ${fmt2(eAvg(exC,16))} from ${plural(eCnt(exC,16),'answer')}.`:'Now asked as question 16 (Section C); no answers yet.',eCnt(exC,16)?st(eAvg(exC,16)-4.04,false):pillTxt('none','Awaiting answers')]];
+  const ic=card('Issues raised in '+PREV.label+', and where they stand now','Status follows the filters');
+  const ib=h('tbody');issues.forEach(([t,a,b,s])=>ib.append(h('tr',null,h('td',null,h('b',{text:t})),h('td',null,h('span',{class:'wrapcell',text:a})),h('td',null,h('span',{class:'wrapcell',text:b})),h('td',null,s))));
+  ic.body.style.padding='0';ic.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'icmp'},h('thead',null,h('tr',null,['Issue',PREV.label,'Current surveys','Status'].map(l=>h('th',{text:l})))),ib)));
+  main.append(ic.el);
+
+  // Vessels
+  const keys=[...new Set([...cByV.keys(),...pByV.keys()])];const grp=k=>cByV.has(k)&&pByV.has(k)?0:cByV.has(k)?1:2;
+  keys.sort((a,b)=>grp(a)-grp(b)||(grp(a)===0?((cByV.get(a).score-pByV.get(a)[1])-(cByV.get(b).score-pByV.get(b)[1])):0)||a.localeCompare(b));
+  const vc=card('Vessel by vessel',`${both.length} in both · ${[...cByV.keys()].filter(k=>!pByV.has(k)).length} current only · ${[...pByV.keys()].filter(k=>!cByV.has(k)).length} ${PREV.label} only · vessels in both sorted by change, largest drop first`);
+  const vb=h('tbody');let lg=-1;const gl=['In both surveys','Current surveys only',PREV.label+' only (no current survey in this selection)'];
+  keys.forEach(k=>{const gg=grp(k);if(gg!==lg){lg=gg;vb.append(h('tr',{class:'grp'},h('td',{colspan:'7',text:gl[gg]})))}
+    const p=pByV.get(k),c=cByV.get(k);const d=p&&c&&c.score!=null?c.score-p[1]:null;
+    vb.append(h('tr',null,h('td',null,h('b',{text:k})),
+      h('td',{class:'num'},p?pct(p[1]):'—',p?h('small',{class:'sub',text:(/-00$/.test(p[2])?new Date(p[2].slice(0,7)+'-01T00:00:00').toLocaleDateString(undefined,{month:'short',year:'numeric'}):dfmt(p[2]))+(p[3]>1?' · '+p[3]+' responses':'')}):null),
+      h('td',{class:'num'},c?pct(c.score):'—',c?h('small',{class:'sub',text:dfmt(c.last)+(c.rs.length>1?' · '+plural(c.rs.length,'delivery'):'')}):null),
+      h('td',{class:'num'},h('b',{class:'chg '+chgCls(d,3),text:d==null?'—':chg(d,1)})),
+      h('td',null,c?pillFor(c.score):p?pillFor(p[1]):'—'),
+      h('td',null,h('span',{class:'wrapcell',text:p?[p[4],p[5]].filter(Boolean).join(' · '):'—'})),
+      h('td',null,h('span',{class:'wrapcell',text:c?(firstNote(c.rs)||'No comments or rejections'):'—'}))))});
+  vc.body.style.padding='0';vc.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'vcmp'},h('thead',null,h('tr',null,['Vessel',PREV.label,'Current','Change','Rating',PREV.label+' feedback','Current feedback'].map((l,i)=>h('th',{class:i>=1&&i<=3?'num':null,text:l})))),vb)));
+  vc.body.append(h('p',{class:'muted small',style:'padding:0 16px 12px',text:`Vessel scores are not fully like-for-like: ${PREV.label} scores include the crew-suitability and commercial criteria (where price scored lowest). Treat changes under about 3 points as no real change.`}));
+  main.append(vc.el);
+}
+function setView(v){view=v;document.querySelectorAll('#tabs [role=tab]').forEach(b=>{const on=b.dataset.view===v;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});render()}
+
+function render(){const ae=document.activeElement,fid=ae&&ae.id,ss=ae&&'selectionStart' in ae?ae.selectionStart:null;_render();if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus();try{if(ss!=null&&el.setSelectionRange)el.setSelectionRange(ss,ss)}catch(e){}}}}
+/* ---------- Executive summary tab: month vs previous month, PowerPoint export and copy text (same pattern as the Meal Survey dashboard) ---------- */
+const ecrit=t=>critShort(t).replace(/\s*\([^)]*\)/g,'').trim();
+const plabel=k=>{const[y,m]=String(k).split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})};
+function execScope(){return applyFilters(all)}
+function execMonths(){return [...new Set(execScope().map(r=>mkey(r.date)))].filter(Boolean).sort().reverse()}
+function execWho(){const fs=$('#f-supplier').value,fv=$('#f-vessel').value,fp=$('#f-port').value;
+  const nm=(k,key,name)=>k?((all.find(r=>r[key]===k)||{})[name]||k):null;
+  return{sup:nm(fs,'supplierKey','supplier'),ves:nm(fv,'vesselKey','vessel'),port:nm(fp,'portKey','port'),fv}}
+function summarise(rs){
+  const vessels=byKey(rs,'vesselKey','vessel').filter(o=>o.key!==NOT_STATED).map(o=>({key:o.key,name:o.name,score:points(o.rs),n:o.rs.length,rs:o.rs}));
+  let lo=0,cnt=0,cm=0;rs.forEach(r=>{let c=false;(r.items||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5){cnt++;if(v<=2)lo++}if(i.c&&!isNil(i.c))c=true});if(c)cm++});
+  const ncR=rs.filter(r=>(r.nc||[]).length);
+  const flagged=rs.filter(r=>(r.nc||[]).length||flagsFor(r).some(f=>f.p>=2));
+  const ex=rs.filter(hasExtra);let et=0,en=0;ex.forEach(r=>(r.extra||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5){et+=v;en++}}));
+  return{n:rs.length,rs,score:points(rs),vessels,
+    pq:avgOf(rs,i=>+i.n<=6),dp:avgOf(rs,i=>+i.n>=7),sc:en?et/en:null,scN:ex.length,
+    lowPct:cnt?lo/cnt*100:null,comments:cm,ncLines:ncR.reduce((a,r)=>a+r.nc.length,0),ncR,
+    flagged,acted:flagged.filter(hasAct).length,anyAct:rs.filter(hasAct).length,resp:rs.filter(hasResp).length,
+    crit:criteriaStats(rs).slice().sort((a,b)=>a.avg-b.avg),
+    extra:EXTRA_Q.map(([q,t])=>({q,t,a:eAvg(ex,q),k:eCnt(ex,q)})).filter(x=>x.a!=null),
+    prevNo:ex.filter(r=>r.prevResolved==='No').length,prevAns:ex.filter(r=>r.prevResolved==='Yes'||r.prevResolved==='No').length,
+    noPhotos:ex.filter(r=>(r.nc||[]).length&&r.photos==='No').length}}
+function execData(mk){
+  const scope=execScope(),W=execWho();if(!mk)return null;
+  const rsM=scope.filter(r=>mkey(r.date)===mk);if(!rsM.length)return null;
+  const prev=[...new Set(scope.map(r=>mkey(r.date)))].filter(k=>k<mk).sort();const pk=prev[prev.length-1]||null;
+  const B=summarise(rsM),A=pk?summarise(scope.filter(r=>mkey(r.date)===pk)):null;
+  const who=[W.sup,W.ves,W.port].filter(Boolean).join(' · ')||'Fleet',vName=W.ves;
+  const b=band(B.score),fmtD=(d,u)=>(d>0?'+':d<0?'−':'±')+(u?Math.abs(Math.round(d*10)/10)+' '+u:Math.abs(d).toFixed(2));
+  // headline
+  const hl=[];
+  hl.push(`${plural(B.n,'delivery')} from ${plural(B.vessels.length,'vessel')} ${B.n===1?'was':'were'} surveyed in ${plabel(mk)}. The overall score is ${pct(B.score)}, rated ${b?b.rating:'—'}${A?`, ${Math.abs(B.score-A.score)<1?'about the same as':B.score>A.score?'up from':'down from'} ${pct(A.score)} in ${plabel(pk)}`:''}.`);
+  if(B.crit.length){const lw=B.crit[0],hi=B.crit[B.crit.length-1];hl.push(`Strongest criterion: ${hi.n}. ${ecrit(hi.t).toLowerCase()} (${fmt2(hi.avg)}). Weakest: ${lw.n}. ${ecrit(lw.t).toLowerCase()} (${fmt2(lw.avg)}).`)}
+  if(!vName){const bl=B.vessels.filter(v=>v.score<70),fu=B.vessels.filter(v=>v.score>=70&&v.score<85);
+    hl.push(bl.length?`${plural(bl.length,'vessel')} scored below 70% (${bl.map(v=>v.name).join(', ')}); ${fu.length} more are in the Acceptable band.`:`No vessel scored below 70%; ${fu.length} of ${B.vessels.length} are in the Acceptable band (70–84%).`)}
+  hl.push(B.ncLines?`${plural(B.ncLines,'rejection or shortage line')} logged on ${plural(B.ncR.length,'delivery')} (${[...new Set(B.ncR.map(r=>r.vessel))].join(', ')}).`:'No rejections or shortages were logged.');
+  if(B.flagged.length)hl.push(`MPD follow-up recorded on ${B.acted} of ${plural(B.flagged.length,'flagged delivery')}; supplier responses recorded on ${B.resp}.`);
+  // trend
+  const ms=[...new Set(scope.map(r=>mkey(r.date)))].filter(k=>k<=mk).sort().slice(-12);
+  const trend=ms.map(k=>({k,lab:mlabel(k),v:points(scope.filter(r=>mkey(r.date)===k))}));
+  const trendText=[];
+  if(trend.length>1){const f=trend[0],l=trend[trend.length-1];trendText.push(`Over ${trend.length} months (${plabel(f.k)} to ${plabel(l.k)}) the score moved from ${pct(f.v)} to ${pct(l.v)} (${fmtD(l.v-f.v,'pts')}).`);
+    const best=trend.reduce((a,t)=>t.v>a.v?t:a),worst=trend.reduce((a,t)=>t.v<a.v?t:a);trendText.push(`Highest month: ${plabel(best.k)} (${pct(best.v)}). Lowest: ${plabel(worst.k)} (${pct(worst.v)}).`)}
+  else trendText.push('The trend appears once a second month of deliveries is uploaded.');
+  // groups & criteria text
+  const grpText=[];
+  if(A){const mv=B.crit.map(c=>{const p=A.crit.find(x=>x.n===c.n);return p?{c,d:c.avg-p.avg}:null}).filter(Boolean);
+    const up=mv.filter(x=>x.d>=.2).sort((a,b)=>b.d-a.d).slice(0,2),dn=mv.filter(x=>x.d<=-.2).sort((a,b)=>a.d-b.d).slice(0,2);
+    up.forEach(x=>grpText.push(`Improved: ${x.c.n}. ${ecrit(x.c.t).toLowerCase()} (${fmtD(x.d)}).`));dn.forEach(x=>grpText.push(`Declined: ${x.c.n}. ${ecrit(x.c.t).toLowerCase()} (${fmtD(x.d)}).`));
+    if(!up.length&&!dn.length)grpText.push(`No criterion moved by 0.2 or more against ${plabel(pk)}.`)}
+  B.crit.filter(c=>c.avg<4).slice(0,3).forEach(c=>grpText.push(`Below 4: ${c.n}. ${ecrit(c.t).toLowerCase()} (${fmt2(c.avg)}).`));
+  if(B.extra.length){const w=B.extra.slice().sort((a,b)=>a.a-b.a)[0];grpText.push(`Section C (unscored): weakest is ${w.q}. ${ecrit(w.t).toLowerCase()} (${fmt2(w.a)}).`)}
+  // vessels
+  const vessels=B.vessels.slice().sort((a,b)=>b.score-a.score).map(v=>({name:v.name,key:v.key,v:v.score,n:v.n}));
+  const vesselText=[];
+  if(!vName&&vessels.length){const t=vessels[0],l=vessels[vessels.length-1];vesselText.push(`Highest: ${t.name} (${pct(t.v)}). Lowest: ${l.name} (${pct(l.v)}).`);
+    if(A){const mv=B.vessels.map(v=>{const p=A.vessels.find(x=>x.key===v.key);return p?{v,d:v.score-p.score}:null}).filter(Boolean);
+      const dn=mv.filter(x=>x.d<=-5).sort((a,b)=>a.d-b.d),up=mv.filter(x=>x.d>=5).sort((a,b)=>b.d-a.d);
+      if(up.length)vesselText.push('Up 5+ points: '+up.slice(0,4).map(x=>`${x.v.name} (${fmtD(x.d,'pts')})`).join(', ')+'.');
+      if(dn.length)vesselText.push('Down 5+ points: '+dn.slice(0,4).map(x=>`${x.v.name} (${fmtD(x.d,'pts')})`).join(', ')+'.')}
+    const silent=B.rs.filter(r=>(r.items||[]).filter(i=>+i.v>=1&&+i.v<=3&&!i.c).length>=3).map(r=>r.vessel);
+    if(silent.length)vesselText.push(`Low ratings without comments: ${[...new Set(silent)].join(', ')}.`)}
+  // rejections
+  const rej=B.ncR.flatMap(r=>r.nc.map(n=>({vessel:r.vessel,date:r.date,item:[String(n.item||'').replace(/^\d+!\s*/,''),n.qty].filter(x=>x&&!isNil(x)).join(' · ')||'Item not stated',issue:isNil(n.issue)?'':n.issue,act:hasAct(r),resp:hasResp(r)})));
+  // recommended actions
+  const act=[];
+  if(b)act.push(`${b.rating} band: ${b.action}`);
+  const bl=B.vessels.filter(v=>v.score<70);if(bl.length)act.push(`Raise formal feedback on ${bl.map(v=>v.name).join(', ')} (below 70%) and review at the next MPD supplier meeting.`);
+  const weak=B.crit.filter(c=>c.avg<4).slice(0,3);if(weak.length)act.push(`Give the supplier written feedback on ${weak.map(c=>ecrit(c.t).toLowerCase()).join(', ')}.`);
+  const noAct=B.ncR.filter(r=>!hasAct(r));if(noAct.length)act.push(`Record MPD action on the rejections from ${[...new Set(noAct.map(r=>r.vessel))].join(', ')}.`);
+  const pend=B.flagged.filter(r=>!hasAct(r)&&!(r.nc||[]).length);if(pend.length)act.push(`Follow up flagged deliveries with no MPD action: ${[...new Set(pend.map(r=>r.vessel))].join(', ')}.`);
+  const noResp=actions.filter(a=>a.type==='mpd'&&a.status!=='closed'&&B.rs.some(r=>r.vesselKey===a.vessel&&r.date===a.ddate)&&!repliesTo(a).length);
+  if(noResp.length)act.push(`Chase supplier responses on ${plural(noResp.length,'open MPD action')} (${[...new Set(noResp.map(a=>a.vessel))].join(', ')}).`);
+  B.extra.filter(x=>x.a<3.5).forEach(x=>act.push(`Section C ${x.q} (${ecrit(x.t).toLowerCase()}) averages ${fmt2(x.a)}; raise it with the supplier.`));
+  if(B.prevNo)act.push(`${plural(B.prevNo,'vessel')} say problems from the previous delivery were not resolved; confirm credit notes or replacements.`);
+  if(B.noPhotos)act.push(`${plural(B.noPhotos,'delivery')} logged rejections without photos; remind vessels to attach them.`);
+  if(!act.length)act.push('No specific action for this selection.');
+  // KPIs
+  const chg=(bv,av,unit,inv)=>A&&bv!=null&&av!=null?{d:bv-av,unit,inv}:null;
+  const kpi=[{label:(vName||'Fleet')+' score',val:pct(B.score),sub:b?b.rating:'—',chg:chg(B.score,A&&A.score,'pts')},
+    {label:'Deliveries surveyed',val:String(B.n),sub:A?A.n+' in '+plabel(pk):'this month',chg:A?{d:B.n-A.n,unit:'',neutral:true}:null}];
+  if(vName){const lw=B.crit[0];kpi.push({label:'Lowest criterion',val:lw?fmt2(lw.avg):'—',sub:lw?lw.n+'. '+ecrit(lw.t):''})}
+  else kpi.push({label:'Vessels below 70%',val:String(bl.length),sub:bl.length?'need formal follow-up':'none need formal follow-up',chg:A?{d:bl.length-A.vessels.filter(v=>v.score<70).length,unit:'',inv:true}:null});
+  kpi.push({label:'Rejection lines',val:String(B.ncLines),sub:B.ncLines?`MPD action on ${B.ncR.filter(hasAct).length} of ${B.ncR.length}`:'none logged',chg:A?{d:B.ncLines-A.ncLines,unit:'',inv:true}:null});
+  return{mk,pk,A,B,who,vName,kpi,headline:hl,trend,trendText,grpText,vessels,vesselText,rej,actions:act,
+    lows:B.crit.slice(0,6).map(c=>({name:c.n+'. '+ecrit(c.t),v:c.avg})),
+    title:'Provision Delivery Feedback – Executive Summary',when:plabel(mk)}}
+function execPlain(x){const L=[x.title+' – '+x.when+' – '+x.who,''];
+  x.kpi.forEach(k=>L.push(k.label+': '+k.val+(k.chg?' ('+(k.chg.d>0?'+':k.chg.d<0?'−':'±')+Math.abs(Math.round(k.chg.d*10)/10)+(k.chg.unit?' '+k.chg.unit:'')+' vs '+plabel(x.pk)+')':'')+(k.sub&&!k.chg?' – '+k.sub:'')));
+  const sec=(t,arr)=>{if(arr&&arr.length){L.push('',t.toUpperCase());arr.forEach(s=>L.push('- '+s))}};
+  sec('Headline',x.headline);sec('Trend',x.trendText);sec('Criteria',x.grpText);if(!x.vName)sec('Vessels',x.vesselText);
+  sec('Rejections and shortages',x.rej.map(r=>`${r.vessel} (${dfmt(r.date)}): ${r.item}${r.issue?' – '+r.issue:''}${r.act?' [MPD action recorded]':' [no MPD action]'}`));
+  sec('Recommended actions',x.actions);return L.join('\n')}
+function chip(d,unit,thr,inv,neutral){if(d==null||isNaN(d))return h('span',{class:'fmeta',text:'—'});const dp=!unit&&thr&&thr<.5?2:1,v=+d.toFixed(dp);
+  const cls=neutral||Math.abs(d)<thr?'flat':(inv?d<0:d>0)?'up':'down';return h('span',{class:'delta '+cls,text:(v>0?'▲ +':v<0?'▼ −':'± ')+Math.abs(v).toFixed(dp===2?2:(Number.isInteger(v)&&!unit?0:1))+(unit?' '+unit:'')})}
+function execPair(label,sub,a,b,max,fmt,thr,unit){
+  const bar=(cls,v)=>h('div',{class:'track'},h('div',{class:'fill '+cls,style:'width:'+(v==null?0:Math.max(0,Math.min(100,v/max*100)))+'%'}));
+  return h('div',{class:'pair'},h('div',{class:'pt'},h('b',{text:label}),sub?h('small',{text:sub}):null),
+    h('div',{class:'pbars'},a!=null?h('div',{class:'prow'},h('span',{class:'ptag',text:'Previous'}),bar('prev',a),h('span',{class:'pv',text:fmt(a)})):null,
+      h('div',{class:'prow'},h('span',{class:'ptag',text:'This month'}),bar('',b),h('span',{class:'pv',text:fmt(b)}))),
+    h('div',{class:'pgap'},a!=null&&b!=null?chip(b-a,unit,thr):h('span',{class:'fmeta',text:'—'})))}
+function renderExec(main){
+  const sel=$('#e-month'),cur=sel.value,ms=execMonths();
+  sel.replaceChildren(...ms.map(k=>h('option',{value:k,text:plabel(k)})));sel.value=ms.includes(cur)?cur:(ms[0]||'');
+  const x=sel.value?execData(sel.value):null;
+  if(!x){$('#fmeta').textContent='';main.append(emptyCard('No deliveries for this selection','Pick another month, or clear the Supplier, Vessel or Port filter.',h('button',{class:'btn',type:'button',onclick:clearFilters},'Clear filters')));return}
+  const {A,B}=x,pk=x.pk,prevL=pk?plabel(pk):null;
+  $('#fmeta').textContent=plural(B.n,'delivery')+' in '+x.when+(pk?' · compared with '+prevL:'');
+  const head=card('Executive summary: '+x.who+' · '+x.when,pk?'Compared with '+prevL+', the previous month with deliveries':'No earlier month with deliveries to compare');
+  const msg=h('span',{class:'fmeta',role:'status'});
+  const ppt=dl?h('button',{class:'btn',type:'button',style:'background:var(--navy);border-color:var(--navy);color:#fff',onclick:async e=>{const bt=e.currentTarget;
+    if(!window.JSZip){msg.textContent='The PowerPoint writer couldn’t load. Reload the page and try again.';return}
+    bt.disabled=true;msg.textContent='Building the PowerPoint…';
+    try{const data=await provPptx(x);await dl.save({filename:'HLM_Provision_Delivery_Executive_Summary_'+x.who.replace(/\W+/g,'_')+'_'+x.mk+'.pptx',data});msg.textContent='Executive summary exported as a PowerPoint for '+x.when+' · '+x.who+'.'}
+    catch(err){msg.textContent=err&&err.code==='declined'?'':'The PowerPoint couldn’t be exported. Please try again.'}finally{bt.disabled=false}}},'Export PowerPoint'):null;
+  const copy=h('button',{class:'btn',type:'button',onclick:async()=>{try{await navigator.clipboard.writeText(execPlain(x));msg.textContent='Summary text copied. Paste it into an email or document.'}
+    catch(e){msg.textContent='Copying isn’t allowed here. Select the text on the page and copy it instead.'}}},'Copy summary text');
+  head.body.append(h('div',{class:'row',style:'margin-bottom:12px'},ppt,copy,h('span',{class:'fmeta',text:'Uses the month above and the Supplier, Vessel and Port filters.'}),msg));
+  head.body.append(h('ul',{class:'insights'},x.headline.map(t=>h('li',{text:t}))));
+  const rows=[['Overall score',pct(B.score),A?pct(A.score):'—',A?chip(B.score-A.score,'pts',1):null],
+    ['Rating band',(band(B.score)||{}).rating||'—',A?(band(A.score)||{}).rating||'—':'—',null],
+    ['Deliveries surveyed',String(B.n),A?String(A.n):'—',A?chip(B.n-A.n,'',0,false,true):null]];
+  if(!x.vName){const fu=v=>v.vessels.filter(z=>z.score<85).length,bl=v=>v.vessels.filter(z=>z.score<70).length;
+    rows.push(['Vessels reporting',String(B.vessels.length),A?String(A.vessels.length):'—',null]);
+    rows.push(['Vessels needing written feedback (below 85%)',String(fu(B)),A?String(fu(A)):'—',A?chip(fu(B)-fu(A),'',.5,true):null]);
+    rows.push(['Vessels below 70%',String(bl(B)),A?String(bl(A)):'—',A?chip(bl(B)-bl(A),'',.5,true):null])}
+  rows.push(['Product quality (average out of 5)',fmt2(B.pq),A?fmt2(A.pq):'—',A&&A.pq!=null&&B.pq!=null?chip(B.pq-A.pq,'',.1):null]);
+  rows.push(['Delivery performance (average out of 5)',fmt2(B.dp),A?fmt2(A.dp):'—',A&&A.dp!=null&&B.dp!=null?chip(B.dp-A.dp,'',.1):null]);
+  if(B.sc!=null||(A&&A.sc!=null))rows.push(['Section C additional feedback (unscored, out of 5)',fmt2(B.sc),A?fmt2(A.sc):'—',A&&A.sc!=null&&B.sc!=null?chip(B.sc-A.sc,'',.1):null]);
+  rows.push(['Ratings of 1 or 2 (share of all ratings)',pct(B.lowPct),A?pct(A.lowPct):'—',A&&A.lowPct!=null&&B.lowPct!=null?chip(B.lowPct-A.lowPct,'pts',.5,true):null]);
+  rows.push(['Rejection or shortage lines',String(B.ncLines),A?String(A.ncLines):'—',A?chip(B.ncLines-A.ncLines,'',.5,true):null]);
+  rows.push(['Flagged deliveries with MPD action',B.flagged.length?B.acted+' of '+B.flagged.length:'None flagged',A?(A.flagged.length?A.acted+' of '+A.flagged.length:'None flagged'):'—',null]);
+  rows.push(['Deliveries with a supplier response',String(B.resp),A?String(A.resp):'—',null]);
+  head.body.append(h('div',{class:'tbl-wrap',style:'margin-top:12px'},h('table',null,h('thead',null,h('tr',null,h('th',{text:'Measure'}),h('th',{class:'num',text:x.when}),h('th',{class:'num',text:prevL||'Previous'}),h('th',{class:'num',text:'Change'}))),
+    h('tbody',null,rows.map(([m,a,bb,d])=>h('tr',null,h('td',{text:m}),h('td',{class:'num'},h('b',{text:a})),h('td',{class:'num',text:bb}),h('td',{class:'num'},d||h('span',{class:'fmeta',text:'—'}))))))));
+  main.append(head.el);
+  const bl=arr=>arr&&arr.length?h('ul',{class:'insights',style:'margin-top:12px'},arr.map(t=>h('li',{text:t}))):h('p',{class:'fmeta',style:'margin:12px 0 0',text:'Nothing to report for this selection.'});
+  const g=h('div',{class:'grid2'});
+  // trend
+  const tc=card('Score trend','Overall score by delivery month, up to '+x.when);
+  if(x.trend.length>1)x.trend.forEach(t=>tc.body.append(hbar(plabel(t.k),t.k===x.mk?'selected month':(band(t.v)||{}).rating,t.v,100,pct(t.v),t.v<70)));
+  tc.body.append(bl(x.trendText));g.append(tc.el);
+  // groups
+  const gc=card('Product quality and delivery',A?'Average out of 5 · '+x.when+' vs '+prevL:'Average out of 5');
+  const gp=[['Product quality','criteria 1–6',A&&A.pq,B.pq],['Delivery performance','criteria 7–14',A&&A.dp,B.dp]];
+  if(B.sc!=null)gp.push(['Section C additional feedback','unscored · '+plural(B.scN,'survey'),A&&A.sc,B.sc]);
+  gp.forEach(([n,s,a,bb])=>gc.body.append(execPair(n,s,A?a:null,bb,5,fmt2,.1,'')));
+  gc.body.append(bl(x.grpText));g.append(gc.el);
+  // vessels or lowest criteria
+  if(!x.vName){const vc=card('Vessels','Score by vessel, '+x.when+' · red below 70% · click a vessel for its own summary');
+    x.vessels.forEach(v=>{const el=hbar(v.name,(band(v.v)||{}).rating+(v.n>1?' · '+plural(v.n,'delivery'):''),v.v,100,pct(v.v),v.v<70);el.style.cursor='pointer';
+      el.addEventListener('click',()=>{$('#f-vessel').value=v.key;render();setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),0)});vc.body.append(el)});
+    vc.body.append(bl(x.vesselText));g.append(vc.el)}
+  const lc=card('Lowest-rated criteria',x.when+' · average out of 5');
+  x.lows.forEach(o=>lc.body.append(hbar(o.name,null,o.v,5,fmt2(o.v),o.v<3.5)));
+  if(B.extra.length){lc.body.append(h('h3',{style:'font-size:13px;margin:14px 0 4px',text:'Section C (not included in the score)'}));
+    B.extra.slice().sort((a,b2)=>a.a-b2.a).forEach(o=>lc.body.append(hbar(o.q+'. '+ecrit(o.t),plural(o.k,'answer'),o.a,5,fmt2(o.a),o.a<3.5)))}
+  g.append(lc.el);
+  // bands and follow-up (fleet)
+  if(!x.vName){const bc=card('Vessels by rating band',A?x.when+' vs '+prevL:x.when);const bw=h('div',{class:'bands',style:'grid-template-columns:repeat(2,minmax(0,1fr))'});
+    BANDS.forEach(bd=>{const nB=B.vessels.filter(v=>band(v.score)===bd).length,nA=A?A.vessels.filter(v=>band(v.score)===bd).length:null;
+      bw.append(h('div',{class:'band'},h('span',{class:'pill '+bd.cls,text:bd.rating}),h('b',{text:plural(nB,'vessel')}),h('small',{text:bd.range+(A?' · '+nA+' in '+prevL:'')})))});
+    bc.body.append(bw);const fu=B.vessels.filter(v=>v.score<85).sort((a,b2)=>a.score-b2.score);
+    bc.body.append(h('h3',{style:'font-size:13.5px;margin:14px 0 6px',text:'Follow-up required ('+fu.length+')'}));
+    bc.body.append(fu.length?h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:'Vessel'}),h('th',{class:'num',text:'Score'}),h('th',{text:'Follow-up action'}))),
+      h('tbody',null,fu.map(v=>h('tr',null,h('td',null,h('b',{text:v.name})),h('td',{class:'num',text:pct(v.score)}),h('td',null,h('span',{class:'action',text:band(v.score).action}))))))):h('p',{class:'fmeta',style:'margin:0',text:'Every vessel is Satisfactory. No follow-up required.'}));
+    g.append(bc.el)}
+  // rejections and follow-up
+  const rc=card('Rejections and MPD follow-up',x.rej.length?plural(x.rej.length,'line')+' in '+x.when:'None in '+x.when);
+  if(x.rej.length)rc.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:'Vessel'}),h('th',{text:'Item'}),h('th',{text:'MPD action'}),h('th',{text:'Supplier response'}))),
+    h('tbody',null,x.rej.map(r=>h('tr',null,h('td',null,h('b',{text:r.vessel}),h('small',{class:'sub',text:dfmt(r.date)})),h('td',null,h('span',{class:'wrapcell',text:r.item+(r.issue?' – '+r.issue:'')})),
+      h('td',null,h('span',{class:'pill '+(r.act?'ok':'warn'),text:r.act?'Recorded':'None'})),h('td',null,h('span',{class:'pill '+(r.resp?'ok':'none'),text:r.resp?'Recorded':'None'}))))))));
+  else rc.body.append(h('p',{class:'fmeta',style:'margin:0',text:'No rejections or shortages were logged this month.'}));
+  g.append(rc.el);
+  // recommended actions
+  const ac=card('Recommended actions','Generated from this month’s results');ac.body.append(h('ol',{class:'findings'},x.actions.map(t=>h('li',{text:t}))));g.append(ac.el);
+  main.append(g);
+}
+async function provPptx(x){
+  const EMU=12700,W=960,H=540,NAVY='1F3864',STEEL='2E75B6',MUTED='5B6472',LINE='D8DEE9',GREY='A3ABB8',INK='1A1F29',C0='2A78D6';
+  const BANDC={ok:'2E7D32',fair:'2E75B6',warn:'B4690E',bad:'C62828',none:GREY};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  let id=2;const e=v=>Math.round(v*EMU);
+  function shape(x0,y,w,hh,o={}){
+    const fill=o.fill?`<a:solidFill><a:srgbClr val="${o.fill}"/></a:solidFill>`:'<a:noFill/>';
+    const ln=o.line?`<a:ln w="9525"><a:solidFill><a:srgbClr val="${o.line}"/></a:solidFill></a:ln>`:'<a:ln><a:noFill/></a:ln>';
+    const paras=(o.text||[]).map(p=>{const runs=(Array.isArray(p.runs)?p.runs:[p]).map(r=>`<a:r><a:rPr lang="en-GB" sz="${Math.round((r.sz||p.sz||12)*100)}"${r.b||p.b?' b="1"':''} dirty="0"><a:solidFill><a:srgbClr val="${r.c||p.c||INK}"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${esc(r.t)}</a:t></a:r>`).join('');
+      return `<a:p><a:pPr algn="${p.algn||'l'}"${p.bullet?' marL="171450" indent="-171450"':''}>${p.after?`<a:spcAft><a:spcPts val="${p.after*100}"/></a:spcAft>`:''}${p.bullet?'<a:buFont typeface="Arial"/><a:buChar char="&#8226;"/>':'<a:buNone/>'}</a:pPr>${runs}</a:p>`}).join('')||'<a:p><a:endParaRPr lang="en-GB" dirty="0"/></a:p>';
+    const ins=o.inset==null?4:o.inset,n=id++;
+    return `<p:sp><p:nvSpPr><p:cNvPr id="${n}" name="${o.name||'Shape '+n}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${e(x0)}" y="${e(y)}"/><a:ext cx="${Math.max(1,e(w))}" cy="${Math.max(1,e(hh))}"/></a:xfrm><a:prstGeom prst="${o.geom||'rect'}"><a:avLst/></a:prstGeom>${fill}${ln}</p:spPr><p:txBody><a:bodyPr wrap="square" lIns="${e(ins)}" tIns="${e(ins)}" rIns="${e(ins)}" bIns="${e(ins)}" anchor="${o.anchor||'t'}"><a:normAutofit/></a:bodyPr><a:lstStyle/>${paras}</p:txBody></p:sp>`}
+  const text=(x0,y,w,hh,paras,o={})=>shape(x0,y,w,hh,{...o,text:paras,inset:o.inset??0});
+  const bullets=(arr,sz=12)=>arr.map(t=>({t,sz,c:INK,bullet:true,after:6}));
+  const header=(title,sub)=>shape(0,0,W,62,{fill:NAVY})+text(30,12,W-60,26,[{t:title,sz:22,b:true,c:'FFFFFF'}])+text(30,38,W-60,16,[{t:sub,sz:11,c:'D9E2F0'}]);
+  const footer=k=>text(30,H-24,W-120,14,[{t:'HLM Marine Personnel Department · Provision Delivery Feedback · '+x.when+' · '+x.who,sz:8,c:MUTED}])+text(W-80,H-24,50,14,[{t:String(k),sz:8,c:MUTED,algn:'r'}]);
+  const card=(x0,y,w,hh,title)=>shape(x0,y,w,hh,{fill:'FFFFFF',line:LINE})+text(x0+14,y+10,w-28,18,[{t:title,sz:12,b:true,c:NAVY}]);
+  const swatches=(x0,y,items)=>items.map(([n,col],i)=>shape(x0+i*130,y+2,9,9,{fill:col})+text(x0+i*130+13,y-1,115,14,[{t:n,sz:9,c:MUTED}])).join('');
+  const bandHex=v=>{const b=band(v);return BANDC[b?b.cls:'none']};
+  const r1=v=>v==null?'—':(Math.round(v*10)/10)+'%';
+  function columns(x0,y,w,hh,items){let out='';const lab=16,plotH=hh-lab-16,base=y+16+plotH,lo=Math.max(0,Math.floor((Math.min(55,...items.map(i=>i.v??100))-5)/10)*10);
+    const step=w/Math.max(1,items.length),bw=Math.min(56,step*.62),Y=v=>base-(v-lo)/(100-lo)*plotH;
+    [[85,'85%'],[70,'70%'],[55,'55%']].forEach(([v,l])=>{if(v>lo){out+=shape(x0,Y(v),w,.5,{fill:LINE});out+=text(x0+w+2,Y(v)-6,26,12,[{t:l,sz:8,c:MUTED}])}});
+    out+=shape(x0,base,w,.75,{fill:GREY});
+    items.forEach((it,i)=>{const cx=x0+i*step+(step-bw)/2;if(it.v!=null){const top=Y(it.v);out+=shape(cx,top,bw,base-top,{fill:bandHex(it.v)});out+=text(x0+i*step,top-14,step,13,[{t:r1(it.v),sz:9,c:INK,algn:'ctr'}])}
+      out+=text(x0+i*step,base+3,step,lab,[{t:it.lab,sz:9,c:MUTED,algn:'ctr'}])});return out}
+  function hbars(x0,y,w,hh,rows,max,fmtv,colorOf,lr){let out='';const n=Math.max(1,rows.length),gh=Math.min(lr?46:30,hh/n),lw=w*(lr||.42),bx=x0+lw+8,bwMax=w-lw-52;
+    rows.forEach((r,i)=>{const yy=y+i*gh,nm=r.name.length>110?r.name.slice(0,108)+'…':r.name,bw=Math.max(0,(r.v||0)/max*bwMax),bh=gh*.56;
+      out+=text(x0,yy,lw,gh,[{t:nm,sz:r.name.length>34?8.5:9.5,c:INK,algn:'r'}],{anchor:'ctr'});if(bw>0)out+=shape(bx,yy+(gh-bh)/2,bw,bh,{fill:colorOf(r)});
+      out+=text(bx+bw+4,yy,48,gh,[{t:fmtv(r.v),sz:9,c:INK}],{anchor:'ctr'})});return out}
+  function pairs(x0,y,w,hh,rows){let out='';const n=Math.max(1,rows.length),gh=Math.min(56,hh/n),lw=w*.3,bx=x0+lw+8,bwMax=w-lw-52;
+    rows.forEach((r,i)=>{const yy=y+i*gh;out+=text(x0,yy,lw,gh,[{t:r.name,sz:11,c:INK,algn:'r'}],{anchor:'ctr'});
+      [[r.b,C0,.14],[r.a,GREY,.52]].forEach(([v,col,off])=>{if(v==null)return;const bw=v/5*bwMax,bh=gh*.32;out+=shape(bx,yy+gh*off,bw,bh,{fill:col});out+=text(bx+bw+4,yy+gh*off-1,46,bh+2,[{t:fmt2(v),sz:9,c:INK}],{anchor:'ctr'})})});return out}
+  const chartSlide=(title,sub,chartTitle,chartXml,legend,expl,k)=>{let o=header(title,sub)+card(30,80,560,H-80-34,chartTitle);if(legend)o+=swatches(44,106,legend);
+    o+=chartXml+card(606,80,W-606-30,H-80-34,'What this shows');o+=text(620,106,W-620-44,H-106-48,expl.length?bullets(expl.slice(0,7),11):[{t:'Nothing to report for this selection.',sz:12,c:MUTED}]);return o+footer(k)};
+  const slides=[];let k=1;
+  /* 1 title */
+  slides.push(shape(0,0,W,H,{fill:NAVY})+shape(60,300,120,4,{fill:STEEL})+text(60,150,W-120,80,[{t:'Provision Delivery Feedback',sz:38,b:true,c:'FFFFFF'}])
+    +text(60,228,W-120,40,[{t:'Executive Summary',sz:26,c:'D9E2F0'}])+text(60,320,W-120,70,[{t:x.when+' · '+x.who,sz:16,c:'FFFFFF',after:4},{t:'Hong Lam Marine · Marine Personnel Department · prepared '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),sz:12,c:'D9E2F0'}]));
+  /* 2 key figures */
+  {k++;let o=header('Key figures',x.when+(x.pk?' compared with '+plabel(x.pk):' (no earlier month to compare)'));const tw=(W-60-3*14)/4;
+    x.kpi.slice(0,4).forEach((kp,i)=>{const x0=30+i*(tw+14),c=kp.chg;let ch=kp.sub||'',col=MUTED;
+      if(c){const good=c.inv?c.d<0:c.d>0,bad=c.inv?c.d>0:c.d<0;ch=(c.d>0?'▲ +':c.d<0?'▼ −':'± ')+Math.abs(Math.round(c.d*10)/10)+(c.unit?' '+c.unit:'')+' vs '+plabel(x.pk);col=c.neutral||Math.abs(c.d)<(c.unit==='pts'?1:.5)?MUTED:good?'2E7D32':bad?'C62828':MUTED}
+      o+=shape(x0,84,tw,118,{fill:'FFFFFF',line:LINE})+text(x0+14,94,tw-28,16,[{t:kp.label,sz:11,b:true,c:MUTED}])
+        +text(x0+14,112,tw-28,44,[{t:kp.val,sz:kp.val.length>8?20:30,b:true,c:i===0?bandHex(x.B.score):INK}])+text(x0+14,158,tw-28,40,[{t:ch,sz:10,c:col}])});
+    o+=card(30,218,W-60,H-218-34,'Summary')+text(44,242,W-88,H-242-44,bullets(x.headline.slice(0,6)));slides.push(o+footer(k))}
+  /* 3 trend */
+  k++;slides.push(chartSlide('Score trend','Overall score by delivery month'+(x.trend.length>1?', '+plabel(x.trend[0].k)+' to '+x.when:''),'Score % by delivery month (bar colour = rating band)',
+    columns(48,124,500,H-124-52,x.trend),null,x.trendText,k));
+  /* 4 groups */
+  {k++;const rows=[{name:'Product quality',a:x.A?x.A.pq:null,b:x.B.pq},{name:'Delivery performance',a:x.A?x.A.dp:null,b:x.B.dp}];if(x.B.sc!=null)rows.push({name:'Section C (unscored)',a:x.A?x.A.sc:null,b:x.B.sc});
+    slides.push(chartSlide('Product quality and delivery','Average rating out of 5'+(x.A?', '+x.when+' vs '+plabel(x.pk):', '+x.when),'Group averages (out of 5)',
+      pairs(44,128,530,H-128-52,rows),x.A?[[x.when,C0],[plabel(x.pk),GREY]]:[[x.when,C0]],x.grpText,k))}
+  /* 5 vessels */
+  if(!x.vName&&x.vessels.length){k++;const vs=x.vessels.length>24?x.vessels.slice(-24):x.vessels;slides.push(chartSlide('Vessels','Score % by vessel, '+x.when+(x.vessels.length>24?' (lowest 24 of '+x.vessels.length+')':''),'Vessel scores (bar colour = rating band)',
+    hbars(44,108,530,H-108-48,vs,100,r1,r=>bandHex(r.v)),null,x.vesselText,k))}
+  /* 6 lowest criteria */
+  {k++;const rows=x.lows.concat(x.B.extra.slice().sort((a,b)=>a.a-b.a).slice(0,3).map(o=>({name:'C'+o.q+'. '+ecrit(o.t),v:o.a})));
+    slides.push(chartSlide('Lowest-rated criteria',x.when+' · '+x.who,'Average rating out of 5, lowest first (C = Section C, unscored)',
+      hbars(44,108,530,H-108-48,rows,5,fmt2,r=>r.v<3.5?'C62828':C0,.6),null,x.grpText,k))}
+  /* 7 rejections and follow-up */
+  {k++;let o=header('Rejections and MPD follow-up',x.when+' · '+x.who)+card(30,80,W-60,H-80-34,x.rej.length?x.rej.length+' rejection or shortage line'+(x.rej.length===1?'':'s'):'Rejections');
+    const lines=x.rej.slice(0,12).map(r=>({runs:[{t:r.vessel+' ('+dfmt(r.date)+'): ',b:true,sz:11},{t:r.item+(r.issue?' – '+r.issue:''),sz:11},{t:'   MPD action: '+(r.act?'recorded':'none')+' · supplier response: '+(r.resp?'recorded':'none'),sz:10,c:r.act?MUTED:'C62828'}],bullet:true,after:6}));
+    o+=text(44,106,W-88,H-106-48,lines.length?lines:[{t:'No rejections or shortages were logged this month.',sz:12,c:MUTED}]);slides.push(o+footer(k))}
+  /* 8 actions */
+  {k++;let o=header('Recommended actions',x.when+' · '+x.who)+card(30,80,W-60,H-80-34,'Actions')+text(44,106,W-88,H-106-48,bullets(x.actions.slice(0,9)));slides.push(o+footer(k))}
+  /* package */
+  const ns='http://schemas.openxmlformats.org/',A=`xmlns:a="${ns}drawingml/2006/main" xmlns:r="${ns}officeDocument/2006/relationships" xmlns:p="${ns}presentationml/2006/main"`,X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const grp='<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
+  const rel=rs=>`${X}<Relationships xmlns="${ns}package/2006/relationships">${rs.map(([i,t,tg])=>`<Relationship Id="${i}" Type="${ns}officeDocument/2006/relationships/${t}" Target="${tg}"/>`).join('')}</Relationships>`;
+  const font=f=>`<a:latin typeface="${f}"/><a:ea typeface=""/><a:cs typeface=""/>`,fill3='<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>';
+  const theme=`${X}<a:theme xmlns:a="${ns}drawingml/2006/main" name="HLM"><a:themeElements><a:clrScheme name="HLM"><a:dk1><a:srgbClr val="000000"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="${NAVY}"/></a:dk2><a:lt2><a:srgbClr val="F2F5FA"/></a:lt2><a:accent1><a:srgbClr val="${C0}"/></a:accent1><a:accent2><a:srgbClr val="EB6834"/></a:accent2><a:accent3><a:srgbClr val="1BAF7A"/></a:accent3><a:accent4><a:srgbClr val="EDA100"/></a:accent4><a:accent5><a:srgbClr val="8E5BD6"/></a:accent5><a:accent6><a:srgbClr val="D6427A"/></a:accent6><a:hlink><a:srgbClr val="${STEEL}"/></a:hlink><a:folHlink><a:srgbClr val="${STEEL}"/></a:folHlink></a:clrScheme>`
+    +`<a:fontScheme name="HLM"><a:majorFont>${font('Calibri')}</a:majorFont><a:minorFont>${font('Calibri')}</a:minorFont></a:fontScheme>`
+    +`<a:fmtScheme name="HLM"><a:fillStyleLst>${fill3}${fill3}${fill3}</a:fillStyleLst><a:lnStyleLst><a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="12700"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst>${fill3}${fill3}${fill3}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`;
+  const master=`${X}<p:sldMaster ${A}><p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="F2F5FA"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree>${grp}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>`;
+  const layout=`${X}<p:sldLayout ${A} type="blank" preserve="1"><p:cSld name="Blank"><p:spTree>${grp}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`;
+  const slideXml=body=>`${X}<p:sld ${A}><p:cSld><p:spTree>${grp}${body}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+  const z=new JSZip();
+  z.file('[Content_Types].xml',`${X}<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${slides.map((_,i)=>`<Override PartName="/ppt/slides/slide${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('')}</Types>`);
+  z.file('_rels/.rels',rel([['rId1','officeDocument','ppt/presentation.xml']]));
+  z.file('ppt/presentation.xml',`${X}<p:presentation ${A} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${slides.map((_,i)=>`<p:sldId id="${256+i}" r:id="rId${i+3}"/>`).join('')}</p:sldIdLst><p:sldSz cx="${W*EMU}" cy="${H*EMU}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`);
+  z.file('ppt/_rels/presentation.xml.rels',rel([['rId1','slideMaster','slideMasters/slideMaster1.xml'],['rId2','theme','theme/theme1.xml'],...slides.map((_,i)=>[`rId${i+3}`,'slide',`slides/slide${i+1}.xml`])]));
+  z.file('ppt/slideMasters/slideMaster1.xml',master);
+  z.file('ppt/slideMasters/_rels/slideMaster1.xml.rels',rel([['rId1','slideLayout','../slideLayouts/slideLayout1.xml'],['rId2','theme','../theme/theme1.xml']]));
+  z.file('ppt/slideLayouts/slideLayout1.xml',layout);
+  z.file('ppt/slideLayouts/_rels/slideLayout1.xml.rels',rel([['rId1','slideMaster','../slideMasters/slideMaster1.xml']]));
+  z.file('ppt/theme/theme1.xml',theme);
+  slides.forEach((b,i)=>{z.file(`ppt/slides/slide${i+1}.xml`,slideXml(b));z.file(`ppt/slides/_rels/slide${i+1}.xml.rels`,rel([['rId1','slideLayout','../slideLayouts/slideLayout1.xml']]))});
+  return await z.generateAsync({type:'uint8array',mimeType:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
+}
+
+function _render(){
+  const main=$('#main');main.replaceChildren();
+  $('#upload-btn').hidden=!canEdit;$('#export-btn').hidden=!all.length;$('#pdf-btn').hidden=!all.length;$('#clear-btn').hidden=!(canEdit&&all.length);
+  refreshFilters();
+  const fs=$('#f-supplier').value,fv=$('#f-vessel').value,fp=$('#f-port').value;
+  $('#f-clear').hidden=!(fs||fv||fp||$('#f-period').value!=='all');
+  $('#exec-btn').hidden=!all.length||view==='exec';$('#e-month-l').hidden=view!=='exec';$('#f-period-l').hidden=view==='exec';
+  if(!loaded){main.append(emptyCard('Loading survey results…','Supplier scores, criteria averages, trends, rejected items and crew comments appear here once survey PDFs are uploaded.'));return}
+  if(db===null){main.append(emptyCard('Results can’t be loaded in this view','Open this dashboard while signed in to Claude with your HLM account.'));return}
+  if(!all.length){
+    main.append(emptyCard('No survey results yet',canEdit?'Click Upload survey PDFs and drop in the PDFs attached to the vessels’ Provision Delivery Feedback Survey emails (or a zip of them). Each survey is read automatically and duplicates are skipped.':'Results appear here once the Marine Personnel Department uploads them.',canEdit?h('button',{class:'btn',type:'button',onclick:()=>showUpload(true)},'Upload survey PDFs'):null));
+    $('#fmeta').textContent='';return}
+  if(view==='exec'){renderExec(main);return}
+  const period=inPeriod();
+  const scope=applyFilters(period);
+  const supName=fs?((all.find(r=>r.supplierKey===fs)||{}).supplier):null;
+  const vesName=fv?((all.find(r=>r.vesselKey===fv)||{}).vessel):null;
+  const portName=fp?((all.find(r=>r.portKey===fp)||{}).port):null;
+  const label=[supName,vesName,portName].filter(Boolean).join(' · ')||'All deliveries';
+  $('#fmeta').textContent=`${plural(scope.length,'delivery')} in view · ${all.length} stored`+(all.length>=1000?' (latest 1,000 shown)':'');
+  if(!scope.length){main.append(emptyCard('No deliveries match these filters','Choose a longer period or clear a filter to see more results.',h('button',{class:'btn',type:'button',onclick:clearFilters},'Clear filters')));return}
+  if(view==='compare'){renderCompare(main,scope,label);return}
+  if(view==='analysis'){renderAnalysis(main,scope,label);return}
+  if(view==='actions'){renderActions(main,scope,label);return}
+
+  // KPIs
+  const supStats=byKey(applyFilters(period,'supplier'),'supplierKey','supplier');
+  const named=supStats.filter(v=>v.key!==NOT_STATED);
+  const sc=points(scope),below=scope.filter(r=>{const p=points([r]);return p!=null&&p<70}).length,nc=ncCount(scope);
+  main.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi hero'},h('span',{class:'lbl',text:(fs?supName:'Overall')+' score'}),h('span',{class:'val',text:pct(sc)}),h('span',null,pillFor(sc))),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Deliveries rated'}),h('span',{class:'val',text:scope.length}),h('span',{class:'note',text:plural(new Set(scope.map(r=>r.vesselKey)).size,'vessel')+' reporting'})),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Suppliers rated'}),h('span',{class:'val',text:new Set(scope.map(r=>r.supplierKey).filter(k=>k!==NOT_STATED)).size}),h('span',{class:'note',text:'in this selection'})),
+    h('div',{class:'kpi'+(below?' alert':'')},h('span',{class:'lbl',text:'Deliveries below 70%'}),h('span',{class:'val',text:below}),h('span',{class:'note',text:below?'need follow-up with the supplier':'none need follow-up'})),
+    h('div',{class:'kpi'+(nc?' alert':'')},h('span',{class:'lbl',text:'Items rejected or short'}),h('span',{class:'val',text:nc}),h('span',{class:'note',text:'lines logged in Section E'}))));
+
+  // Bands
+  const bandCard=card('Suppliers by rating band','Each supplier scored on all its deliveries in this selection');
+  const bwrap=h('div',{class:'bands'});
+  BANDS.forEach(b=>{const n=named.filter(v=>band(v.score)===b).length;
+    bwrap.append(h('div',{class:'band'},h('span',{class:'pill '+b.cls},b.rating),h('b',{text:plural(n,'supplier')}),h('small',{text:b.range})))});
+  bandCard.body.append(bwrap);main.append(bandCard.el);
+
+  // Supplier league table
+  main.append(leagueTable(supStats,fs));
+
+  // Groups + trend
+  const g=h('div',{class:'grid2'});
+  const grCard=card('Group averages · '+label,'Average rating out of 5');
+  groupsIn(scope).forEach(gn=>{const a=avgOf(scope,i=>groupName(i.g)===gn);grCard.body.append(hbar(gn,null,a,5,fmt2(a),a!=null&&a<3))});
+  g.append(grCard.el);
+  const trCard=card('Score trend by delivery month',fs?supName+' against all suppliers':'All suppliers in this selection');
+  trCard.body.append(trendChart(applyFilters(period,'supplier'),fs,supName));g.append(trCard.el);
+  main.append(g);
+
+  // Criteria + vessels/ports
+  const g2=h('div',{class:'grid2'});
+  const stCard=card('Criteria, lowest first',label+' · average out of 5 · share rated 1–2');
+  criteriaStats(scope).forEach(o=>stCard.body.append(hbar(o.n+'. '+o.t,o.g+' · '+fmt1(o.lowPct)+'% rated 1–2',o.avg,5,fmt2(o.avg),o.avg<3)));
+  g2.append(stCard.el);
+  const byVesselMode=!fv;
+  const list=byVesselMode?byKey(scope,'vesselKey','vessel'):byKey(scope,'portKey','port');
+  const vpCard=card(byVesselMode?'Score by vessel':'Score by port',label+' · score % and number of deliveries');
+  list.sort((a,b)=>(a.score??999)-(b.score??999)).forEach(o=>vpCard.body.append(hbar(o.key===NOT_STATED?'Not stated':o.name,plural(o.rs.length,'delivery'),o.score,100,pct(o.score),o.score!=null&&o.score<55)));
+  g2.append(vpCard.el);
+  main.append(g2);
+
+  main.append(extraCard(scope,label));
+  main.append(rejectionsCard(scope));
+  main.append(commentsCard(scope));
+  if(fs||fv||fp)main.append(deliveriesCard(scope,label));
+}
+
+function leagueTable(sups,fs){
+  const c=card('Supplier league table','Click a supplier to see its detail · deliveries with no supplier name are listed last');
+  const groups=[...new Set(sups.flatMap(v=>Object.keys(v.grp)))];
+  const cols=[['name','Supplier'],['n','Deliveries'],['ves','Vessels'],['last','Last delivery'],['score','Score'],['band','Rating'],...groups.map(gn=>['g:'+gn,gn]),['nc','Items rejected'],['low','Lowest criterion'],['act','MPD action']];
+  const val=(v,k)=>k==='name'?v.name:k==='n'?v.rs.length:k==='ves'?v.vessels:k==='last'?v.last:k==='score'||k==='band'?(v.score??-1):k.startsWith('g:')?(v.grp[k.slice(2)]??-1):k==='nc'?v.nc:k==='low'?(v.lowest?v.lowest.avg:9):'';
+  const sorted=sups.slice().sort((a,b)=>{if((a.key===NOT_STATED)!==(b.key===NOT_STATED))return a.key===NOT_STATED?1:-1;const x=val(a,sortKey),y=val(b,sortKey);return (x<y?-1:x>y?1:0)*sortDir});
+  const thead=h('tr',null,cols.map(([k,l])=>{const num=!['name','band','low','act'].includes(k);
+    return h('th',{class:num?'num':null,'aria-sort':sortKey===k?(sortDir>0?'ascending':'descending'):null},
+      k==='act'?l:h('button',{class:'sortbtn',type:'button',onclick:()=>{if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=k==='name'||k==='score'||k==='band'||k.startsWith('g:')||k==='low'?1:-1}render()}},l+(sortKey===k?(sortDir>0?' ▲':' ▼'):'')))}));
+  const body=h('tbody');
+  sorted.forEach(v=>{const b=band(v.score);const pick=()=>pickSupplier(v.key===fs?'':v.key);
+    body.append(h('tr',{class:'click'+(v.key===fs?' sel':''),tabindex:'0',onclick:pick,onkeydown:e=>{if(e.key==='Enter')pick()}},
+      h('td',null,v.key===NOT_STATED?h('i',{style:'color:var(--muted)',text:'Supplier not stated'}):h('b',{text:v.name})),
+      h('td',{class:'num',text:v.rs.length}),h('td',{class:'num',text:v.vessels}),h('td',{class:'num',text:dfmt(v.last)}),
+      h('td',{class:'num'},h('b',{text:pct(v.score)})),h('td',null,pillFor(v.score)),
+      groups.map(gn=>h('td',{class:'num',text:fmt2(v.grp[gn])})),
+      h('td',{class:'num',text:v.nc}),
+      h('td',null,v.lowest?h('span',{class:'action',text:v.lowest.n+'. '+v.lowest.t+' ('+fmt2(v.lowest.avg)+')'}):'—'),
+      h('td',null,h('span',{class:'action',text:v.key!==NOT_STATED&&b&&b.min<85?b.action:'—'}))))});
+  c.body.style.padding='0';c.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'league'},h('thead',null,thead),body)));
+  return c.el}
+
+function trendChart(rs,fs,supName){
+  const months=[...new Set(rs.map(r=>mkey(r.date)))].sort();
+  const wrap=h('div',{class:'chart'});
+  if(months.length<2){wrap.append(h('p',{style:'color:var(--muted);margin:0',text:'The trend appears once deliveries from at least two different months are uploaded.'}));
+    if(months.length===1){const p=points(fs?rs.filter(r=>r.supplierKey===fs):rs);wrap.append(h('p',{style:'margin:8px 0 0'},mlabel(months[0])+': ',h('b',{text:pct(p)})))}
+    return wrap}
+  const fleet=months.map(m=>points(rs.filter(r=>mkey(r.date)===m)));
+  const sup=fs?months.map(m=>{const x=rs.filter(r=>r.supplierKey===fs&&mkey(r.date)===m);return x.length?points(x):null}):null;
+  const W=560,H=240,L=40,R=16,T=12,B=28,iw=W-L-R,ih=H-T-B;
+  const vals=[...fleet,...(sup||[])].filter(v=>v!=null);
+  const lo=Math.max(0,Math.floor((Math.min(...vals,55)-5)/10)*10),hi=100;
+  const X=i=>L+i*iw/(months.length-1),Y=v=>T+ih-(v-lo)/(hi-lo)*ih;
+  const svg=s('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Monthly score trend'});
+  for(let v=lo;v<=hi;v+=10){svg.append(s('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1}));
+    const t=s('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'});t.textContent=v+'%';svg.append(t)}
+  [[85,'Satisfactory'],[70,'Acceptable'],[55,'Below standard']].forEach(([v,l])=>{if(v<lo)return;
+    const t=s('text',{x:W-R,y:Y(v)-4,'text-anchor':'end','font-size':10,fill:'var(--muted)'});t.textContent=l+' ≥'+v+'%';svg.append(t)});
+  const step=Math.ceil(months.length/8);
+  months.forEach((m,i)=>{if(i%step&&i!==months.length-1)return;const t=s('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':11,fill:'var(--muted)'});t.textContent=mlabel(m);svg.append(t)});
+  function line(arr,color,w){let d='';arr.forEach((v,i)=>{if(v==null)return;d+=(d&&arr[i-1]!=null?'L':'M')+X(i)+','+Y(v)});
+    svg.append(s('path',{d,fill:'none',stroke:color,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    arr.forEach((v,i)=>{if(v!=null)svg.append(s('circle',{cx:X(i),cy:Y(v),r:4,fill:color,stroke:'var(--surface)','stroke-width':2}))})}
+  if(sup){line(fleet,'var(--context)',2);line(sup,'var(--series)',2)}
+  else{const pts=fleet.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+    if(pts.length>1)svg.append(s('path',{d:'M'+pts[0][0]+','+(T+ih)+pts.map(p=>'L'+p[0]+','+p[1]).join('')+'L'+pts[pts.length-1][0]+','+(T+ih)+'Z',fill:'var(--series-wash)'}));
+    line(fleet,'var(--series)',2)}
+  const cross=s('line',{y1:T,y2:T+ih,stroke:'var(--muted)','stroke-width':1,opacity:0});svg.append(cross);
+  const hit=s('rect',{x:L,y:T,width:iw,height:ih,fill:'transparent',tabindex:0});svg.append(hit);
+  const tip=h('div',{class:'tip',hidden:true});
+  function show(i){const x=X(i);cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('opacity',.5);
+    tip.replaceChildren(...[h('div',{class:'h',text:mlabel(months[i])}),
+      sup?h('div',{class:'r'},h('span',null,h('i',{style:'background:var(--series)'}),' '+supName),h('b',{text:pct(sup[i])})):null,
+      h('div',{class:'r'},h('span',null,h('i',{style:'background:'+(sup?'var(--context)':'var(--series)')}),' All suppliers'),h('b',{text:pct(fleet[i])}))].filter(Boolean));
+    tip.hidden=false;const bw=wrap.clientWidth,px=x/W*bw;tip.style.left=Math.min(Math.max(0,px+12),bw-180)+'px';tip.style.top='8px'}
+  let fi=months.length-1;
+  hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;fi=Math.max(0,Math.min(months.length-1,Math.round((x-L)/iw*(months.length-1))));show(fi)});
+  hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('opacity',0)});
+  hit.addEventListener('focus',()=>show(fi));hit.addEventListener('blur',()=>{tip.hidden=true;cross.setAttribute('opacity',0)});
+  hit.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){fi=Math.max(0,fi-1);show(fi)}if(e.key==='ArrowRight'){fi=Math.min(months.length-1,fi+1);show(fi)}});
+  if(sup)wrap.append(h('div',{class:'legend'},h('span',null,h('i',{style:'background:var(--series)'}),supName),h('span',null,h('i',{style:'background:var(--context)'}),'All suppliers')));
+  wrap.append(svg,tip);
+  wrap.append(h('details',{style:'margin-top:8px;font-size:12.5px'},h('summary',{style:'cursor:pointer;color:var(--muted)'},'Show as table'),
+    h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',null,'Month'),sup?h('th',{class:'num',text:supName}):null,h('th',{class:'num'},'All suppliers'))),
+      h('tbody',null,months.map((m,i)=>h('tr',null,h('td',{text:mlabel(m)}),sup?h('td',{class:'num',text:pct(sup[i])}):null,h('td',{class:'num',text:pct(fleet[i])}))))))));
+  return wrap}
+
+function rejectionsCard(scope){
+  const lines=[];scope.forEach(r=>(r.nc||[]).forEach(n=>lines.push({r,n})));
+  lines.sort((a,b)=>b.r.date.localeCompare(a.r.date));
+  const c=card('Rejections, shortages and non-conformities','Section E lines · '+plural(lines.length,'item')+' · entries like “nil”, “N/A” or “none” count as no rejections');
+  if(!lines.length){c.body.append(h('p',{style:'color:var(--muted);margin:0',text:'No rejected, short-landed or substituted items in this selection.'}));return c.el}
+  const body=h('tbody');
+  lines.slice(0,200).forEach(({r,n})=>body.append(h('tr',null,h('td',{class:'num',text:dfmt(r.date)}),h('td',null,h('b',{text:r.supplier})),h('td',{text:r.vessel}),h('td',{text:r.dn||'—'}),
+    h('td',{text:n.item||'—'}),h('td',null,h('span',{class:'wrapcell',text:n.issue||'—'})),h('td',{class:'num',text:n.qty||'—'}),h('td',null,h('span',{class:'wrapcell',text:n.action||'—'})))));
+  c.body.style.padding='0';
+  c.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,['Delivered','Supplier','Vessel','Delivery note','Item','Issue observed','Qty','Action taken on board'].map((l,i)=>h('th',{class:i===0||i===6?'num':null,text:l})))),body)),
+    lines.length>200?h('p',{style:'color:var(--muted);padding:8px 16px;margin:0',text:'Showing the latest 200 lines. Narrow the filters to see others.'}):'');
+  return c.el}
+
+function commentsCard(scope){
+  const c=card('Crew comments','Comments entered against each criterion');
+  const inp=h('input',{type:'search',id:'c-search',class:'search',placeholder:'Search comments','aria-label':'Search comments',value:commentQuery});
+  const list=h('div');
+  function fill(){list.replaceChildren();const q=commentQuery.trim().toLowerCase();let n=0;
+    scope.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{
+      const parts=[];(r.items||[]).concat(r.extra||[]).forEach(i=>{if(i.c)parts.push([i.n+'. '+i.t+' (rated '+(i.v||'–')+')',i.c])});
+      const hits=q?parts.filter(p=>(p[0]+' '+p[1]+' '+r.vessel+' '+r.supplier+' '+r.port).toLowerCase().includes(q)):parts;
+      if(!hits.length)return;n++;if(n>150)return;
+      list.append(h('div',{class:'comment'},h('div',{class:'meta',text:r.supplier+' · '+r.vessel+' · '+(r.port||'port not stated')+' · '+dfmt(r.date)}),
+        hits.map(([qq,t])=>[h('div',{class:'q',text:qq}),h('p',{text:t})])))});
+    if(!n)list.append(h('p',{style:'color:var(--muted);margin:0',text:q?'No comments match that search.':'No comments in this selection.'}));
+    if(n>150)list.append(h('p',{style:'color:var(--muted)',text:'Showing the latest 150 deliveries with comments. Narrow the filters to see others.'}))}
+  inp.addEventListener('input',()=>{commentQuery=inp.value;fill()});
+  c.body.append(h('div',{style:'margin-bottom:8px'},inp),list);fill();return c.el}
+
+function deliveriesCard(scope,label){
+  const c=card('Deliveries · '+label,canEdit?'Remove a survey only if it was uploaded by mistake':'One row per survey');
+  const groups=groupsIn(scope);const body=h('tbody');
+  scope.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{
+    let armed=false;const del=canEdit?h('button',{class:'btn danger',type:'button',onclick:async e=>{const b=e.currentTarget;
+      if(!armed){armed=true;b.textContent='Confirm remove';setTimeout(()=>{armed=false;b.textContent='Remove'},3000);return}
+      b.disabled=true;try{await db.doc('responses/'+r._id).delete();toast('Survey removed.')}catch(err){b.disabled=false;toast('Couldn’t remove it. Only editors can remove surveys.')}}},'Remove'):null;
+    const p=points([r]);
+    body.append(h('tr',null,h('td',{class:'num',text:dfmt(r.date)}),h('td',{text:r.supplier}),h('td',{text:r.vessel}),h('td',{text:r.port||'—'}),h('td',{text:r.dn||'—'}),
+      h('td',{class:'num'},h('b',{text:pct(p)})),h('td',null,pillFor(p)),groups.map(gn=>h('td',{class:'num',text:fmt2(avgOf([r],i=>groupName(i.g)===gn))})),
+      h('td',{class:'num',text:(r.nc||[]).length}),h('td',{text:[r.cook&&('Cook: '+r.cook),r.master&&('Master: '+r.master)].filter(Boolean).join(' · ')||'—'}),canEdit?h('td',null,del):null))});
+  c.body.style.padding='0';
+  c.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{class:'num'},'Delivered'),h('th',null,'Supplier'),h('th',null,'Vessel'),h('th',null,'Port'),h('th',null,'Delivery note'),
+    h('th',{class:'num'},'Score'),h('th',null,'Rating'),groups.map(gn=>h('th',{class:'num',text:gn})),h('th',{class:'num'},'Rejected'),h('th',null,'Signed off by'),canEdit?h('th',null,''):null)),body)));
+  return c.el}
+
+function setOptions(sel,allLabel,pairs){const cur=sel.value;
+  sel.replaceChildren(h('option',{value:''},allLabel),...pairs.map(([k,n])=>h('option',{value:k},k===NOT_STATED?'Not stated':n)));
+  sel.value=pairs.some(p=>p[0]===cur)?cur:''}
+function refreshFilters(){const mk=(key,name)=>{const m=new Map();all.forEach(r=>{if(!m.has(r[key]))m.set(r[key],r[name])});return [...m.entries()].sort((a,b)=>String(a[1]).localeCompare(String(b[1])))};
+  setOptions($('#f-supplier'),'All suppliers',mk('supplierKey','supplier'));setOptions($('#f-vessel'),'All vessels',mk('vesselKey','vessel'));setOptions($('#f-port'),'All ports',mk('portKey','port'))}
+function pickSupplier(k){$('#f-supplier').value=k;render();if(k)setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),0)}
+function clearFilters(){['#f-supplier','#f-vessel','#f-port'].forEach(id=>$(id).value='');$('#f-period').value='all';render()}
+['#f-period','#f-supplier','#f-vessel','#f-port'].forEach(id=>$(id).addEventListener('change',render));
+$('#e-month').addEventListener('change',render);
+$('#exec-btn').addEventListener('click',()=>{setView('exec');window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelectorAll('#tabs [role=tab]').forEach(b=>{b.addEventListener('click',()=>setView(b.dataset.view));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const t=[...document.querySelectorAll('#tabs [role=tab]')];const i=t.indexOf(b);const o=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];setView(o.dataset.view);o.focus()}})});
+$('#f-clear').addEventListener('click',clearFilters);
+
+/* ---------- upload ---------- */
+function showUpload(on){$('#upload-panel').hidden=!on;if(on)$('#upload-panel').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#upload-btn').addEventListener('click',()=>showUpload($('#upload-panel').hidden));
+const drop=$('#drop'),fin=$('#file-in');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>handleFiles([...e.dataTransfer.files]));
+fin.addEventListener('change',()=>{handleFiles([...fin.files]);fin.value=''});
+
+function parsePdfBytes(buf){
+  const u=new Uint8Array(buf);let str='';const CH=0x8000;for(let i=0;i<u.length;i+=CH)str+=String.fromCharCode.apply(null,u.subarray(i,i+CH));
+  const m=str.match(/HLMDATA1:([A-Za-z0-9+\/=]+):END/);if(!m)return null;
+  try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return d&&d.f===FORM_ID?d:null}catch(e){return null}}
+async function expand(files){const out=[];
+  for(const f of files){const name=f.name||'file';
+    if(/\.zip$/i.test(name)){
+      if(!window.JSZip){out.push({name,err:'Zip files can’t be opened here (the zip reader didn’t load). Unzip the file and drop the PDFs instead.'});continue}
+      try{const z=await JSZip.loadAsync(f);const ents=Object.values(z.files).filter(e=>!e.dir&&!/(^|\/)(__MACOSX|\.)/.test(e.name));
+        for(const e of ents){if(/\.pdf$/i.test(e.name))out.push({name:name+' › '+e.name.split('/').pop(),buf:await e.async('arraybuffer')});
+          else if(/\.zip$/i.test(e.name)){const inner=await e.async('blob');inner.name=e.name.split('/').pop();out.push(...await expand([inner]))}}}
+      catch(e){out.push({name,err:'This zip file couldn’t be opened.'})}}
+    else if(/\.pdf$/i.test(name))out.push({name,buf:await f.arrayBuffer()});
+    else out.push({name,err:'Not a PDF or zip file.'})}
+  return out}
+const str=(v,n)=>String(v==null?'':v).trim().slice(0,n||300);
+async function handleFiles(files){
+  if(!files.length)return;
+  if(!db||!canEdit){toast('Only editors can upload survey results.');return}
+  const rep=$('#report');rep.replaceChildren(h('p',{style:'margin:0',text:'Reading '+plural(files.length,'file')+'…'}));
+  const items=await expand(files);
+  const existing=new Set(all.map(r=>r._id));const batch='b'+Date.now().toString(36);
+  const added=[],dup=[],bad=[];
+  for(const it of items){
+    if(it.err){bad.push([it.name,it.err]);continue}
+    const p=parsePdfBytes(it.buf);
+    if(!p){bad.push([it.name,'Not a Provision Delivery Feedback Survey PDF from the online form, so it can’t be read automatically.']);continue}
+    const d=p.d||{};
+    const vessel=str(d.vessel,120).replace(/\s+/g,' '),supplier=str(d.supplier,160).replace(/\s+/g,' '),port=str(d.port,120);
+    const ddate=/^\d{4}-\d{2}-\d{2}$/.test(String(d.delivery_date||''))?d.delivery_date:'';
+    const id=hash([vesselKey(vessel),supplierKey(supplier),str(d.delivery_note,80).toUpperCase(),ddate,str(p.at,40)].join('|'));
+    if(existing.has(id)){dup.push(it.name);continue}
+    const doc={vessel:vessel||'Not stated',supplier:supplier||'Not stated',port,rank:str(d.rank,80),ddate,at:str(p.at,40),dn:str(d.delivery_note,80),formVer:str(p.v,10),
+      items:(p.items||[]).slice(0,60).map(i=>({n:+i.n||0,g:str(i.g,120),t:str(i.t,300),v:str(i.v,4),c:str(i.c,2000)})),
+      nc:(Array.isArray(d.nonconf)?d.nonconf:[]).slice(0,50).map(n=>({item:str(n.item,200),issue:str(n.issue,1000),qty:str(n.qty,60),action:str(n.action,1000)})),
+      extra:(p.extra||[]).slice(0,30).map(i=>({n:+i.n||0,g:str(i.g,120),t:str(i.t,300),v:str(i.v,4),c:str(i.c,2000)})),prevResolved:str(d.prev_resolved,40),photos:str(d.photos,40),
+      cook:str(d.cook_name,120),master:str(d.master_name,120),
+      file:it.name.split(' › ').pop().slice(0,200),batch,uploadedAt:new Date().toISOString()};
+    try{await db.doc('responses/'+id).set(doc);existing.add(id);added.push({id,supplier:doc.supplier})}
+    catch(e){bad.push([it.name,e&&e.code==='quota_exceeded'?'The results store is full.':e&&(e.code==='not_granted'||e.code==='invalid_argument')?'Only editors can upload results.':'Couldn’t save this survey. Try again.'])}}
+  lastBatch=added.length?{batch,ids:added.map(a=>a.id)}:null;
+  const sups=[...new Set(added.map(a=>a.supplier))].sort();
+  rep.replaceChildren(...[
+    h('p',{style:'margin:0'},h('b',{text:plural(added.length,'survey')+' added'}),sups.length?' for '+sups.join(', '):'',
+      dup.length?' · '+dup.length+' already uploaded (skipped)':'',bad.length?' · '+bad.length+' not read':''),
+    bad.length?h('div',null,h('span',{style:'color:var(--warn);font-weight:600',text:'Not read:'}),h('ul',null,bad.slice(0,30).map(([n,m])=>h('li',null,h('b',{text:n}),' — '+m)))):null,
+    lastBatch?h('div',{class:'row'},undoBtn()):null].filter(Boolean));
+  if(added.length)toast(plural(added.length,'survey')+' added.')}
+function undoBtn(){let armed=false;return h('button',{class:'btn danger',type:'button',onclick:async e=>{const b=e.currentTarget;
+  if(!armed){armed=true;b.textContent='Confirm: remove '+plural(lastBatch.ids.length,'survey');setTimeout(()=>{armed=false;b.textContent='Undo this upload'},3500);return}
+  b.disabled=true;for(const id of lastBatch.ids){try{await db.doc('responses/'+id).delete()}catch(err){}}
+  toast('Upload undone.');lastBatch=null;$('#report').replaceChildren()}},'Undo this upload')}
+
+/* ---------- clear all data ---------- */
+let clearing=false;
+function openClear(){if(!canEdit||!db){toast('Only editors can clear the data.');return}
+  if(!all.length){toast('There is no data to clear.');return}
+  const sups=new Set(all.map(r=>r.supplierKey)).size;
+  $('#cm-text').textContent='You are about to permanently delete all '+plural(all.length,'uploaded survey')+' ('+plural(sups,'supplier')+') from this dashboard.';
+  $('#cm-input').value='';$('#cm-confirm').disabled=true;$('#cm-progress').hidden=true;$('#cm-cancel').disabled=false;
+  $('#clear-modal').hidden=false;setTimeout(()=>$('#cm-input').focus(),30)}
+function closeClear(){if(clearing)return;$('#clear-modal').hidden=true;$('#clear-btn').focus()}
+$('#clear-btn').addEventListener('click',openClear);
+$('#cm-cancel').addEventListener('click',closeClear);
+$('#clear-modal').addEventListener('click',e=>{if(e.target.id==='clear-modal')closeClear()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#clear-modal').hidden)closeClear()});
+$('#cm-input').addEventListener('input',e=>{$('#cm-confirm').disabled=e.target.value.trim().toUpperCase()!=='DELETE'});
+$('#cm-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#cm-confirm').disabled)$('#cm-confirm').click()});
+$('#cm-confirm').addEventListener('click',async()=>{
+  if($('#cm-input').value.trim().toUpperCase()!=='DELETE'||clearing)return;
+  clearing=true;const ids=all.map(r=>r._id);let done=0,failed=0;
+  $('#cm-confirm').disabled=true;$('#cm-cancel').disabled=true;$('#cm-input').disabled=true;
+  const prog=$('#cm-progress');prog.hidden=false;
+  for(const id of ids){prog.textContent='Deleting '+(done+failed+1)+' of '+ids.length+'… keep this page open.';
+    try{await db.doc('responses/'+id).delete();done++}catch(e){failed++}}
+  clearing=false;$('#cm-input').disabled=false;lastBatch=null;$('#report').replaceChildren();
+  if(failed){prog.textContent=plural(done,'survey')+' deleted. '+failed+' couldn’t be deleted. Close this box and try again.';$('#cm-cancel').disabled=false;$('#cm-cancel').textContent='Close'}
+  else{$('#clear-modal').hidden=true;$('#cm-cancel').textContent='Cancel';toast('All survey data cleared ('+plural(done,'survey')+').')}});
+
+/* ---------- export PDF report ---------- */
+const WIN='€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+const pclean=v=>String(v==null?'':v).replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/→/g,'->').replace(/[^\x00-\xFF]/g,c=>WIN.includes(c)?c:'?');
+function buildReport(){
+  const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+  const doc=new J({unit:'pt',format:'a4',orientation:'landscape'});if(typeof doc.autoTable!=='function')return null;
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=36;let y=M;
+  const NAVY=[31,56,100],STEEL=[46,117,182],TEXT=[26,31,41],MUTED=[91,100,114],LINE=[216,222,233],SOFT=[242,245,250],HEAD=[217,225,242];
+  const BFILL={ok:[230,242,231],fair:[229,239,249],warn:[251,240,225],bad:[251,233,233]};
+  const brk=n=>{if(y+n>H-M){doc.addPage();y=M}};
+  const T=o=>{doc.autoTable(Object.assign({startY:y,margin:{left:M,right:M},theme:'grid',
+    styles:{fontSize:8,cellPadding:3.5,textColor:TEXT,lineColor:LINE,overflow:'linebreak',valign:'top'},
+    headStyles:{fillColor:HEAD,textColor:TEXT,fontStyle:'bold',fontSize:7.5}},o));y=doc.lastAutoTable.finalY+16};
+  const heading=(t,sub)=>{brk(46);doc.setFont(undefined,'bold');doc.setFontSize(12);doc.setTextColor(...STEEL);doc.text(pclean(t),M,y);
+    if(sub){doc.setFont(undefined,'normal');doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text(pclean(sub),W-M,y,{align:'right'})}
+    doc.setTextColor(...TEXT);doc.setFont(undefined,'normal');y+=10};
+  const bandCell=p=>{const b=band(p);return b?{content:b.rating,styles:{fillColor:BFILL[b.cls],fontStyle:'bold'}}:'No data'};
+
+  const period=inPeriod(),scope=applyFilters(period);
+  const fs=$('#f-supplier').value,fv=$('#f-vessel').value,fp=$('#f-port').value;
+  const nm=(key,k,name)=>k?((all.find(r=>r[key]===k)||{})[name]||''):'';
+  const supName=nm('supplierKey',fs,'supplier'),vesName=nm('vesselKey',fv,'vessel'),portName=nm('portKey',fp,'port');
+  const perSel=$('#f-period');
+  const filt=['Delivery date: '+perSel.options[perSel.selectedIndex].text,'Supplier: '+(supName||'All'),'Vessel: '+(vesName||'All'),'Port: '+(portName||'All')].join('   ·   ');
+
+  // title band
+  doc.setFillColor(...NAVY);doc.rect(0,0,W,56,'F');doc.setTextColor(255,255,255);doc.setFont(undefined,'bold');doc.setFontSize(16);
+  doc.text('HLM Provision Delivery Report',M,26);doc.setFont(undefined,'normal');doc.setFontSize(8.5);
+  doc.text(pclean('Marine Personnel Department · Provision Delivery Feedback Survey results · generated '+new Date().toLocaleString()),M,42);
+  doc.setTextColor(...TEXT);y=74;
+  doc.setFontSize(9);doc.setTextColor(...MUTED);doc.text(pclean(filt),M,y);doc.setTextColor(...TEXT);y+=14;
+
+  // KPIs
+  const sc=points(scope),below=scope.filter(r=>{const p=points([r]);return p!=null&&p<70}).length;
+  T({head:[[(fs?supName:'Overall')+' score','Rating','Deliveries rated','Vessels reporting','Suppliers rated','Deliveries below 70%','Items rejected or short']],
+    body:[[pct(sc),bandCell(sc),scope.length,new Set(scope.map(r=>r.vesselKey)).size,new Set(scope.map(r=>r.supplierKey).filter(k=>k!==NOT_STATED)).size,below,ncCount(scope)]],
+    styles:{fontSize:11,cellPadding:6,halign:'center',textColor:TEXT,lineColor:LINE},headStyles:{fillColor:HEAD,textColor:TEXT,fontStyle:'bold',fontSize:8,halign:'center'}});
+
+  // supplier league table
+  const sups=byKey(applyFilters(period,'supplier'),'supplierKey','supplier').sort((a,b)=>{if((a.key===NOT_STATED)!==(b.key===NOT_STATED))return a.key===NOT_STATED?1:-1;return (a.score??999)-(b.score??999)});
+  const groups=[...new Set(sups.flatMap(v=>Object.keys(v.grp)))];
+  heading('Supplier league table','Lowest score first');
+  T({head:[['Supplier','Deliveries','Vessels','Last delivery','Score','Rating',...groups,'Items rejected','Lowest criterion','MPD action']],
+    body:sups.map(v=>{const b=band(v.score);return [pclean(v.key===NOT_STATED?'Supplier not stated':v.name),v.rs.length,v.vessels,pclean(dfmt(v.last)),pct(v.score),bandCell(v.score),
+      ...groups.map(g=>fmt2(v.grp[g])),v.nc,pclean(v.lowest?v.lowest.n+'. '+v.lowest.t+' ('+fmt2(v.lowest.avg)+')':'—'),pclean(v.key!==NOT_STATED&&b&&b.min<85?b.action:'—')]}),
+    columnStyles:{0:{fontStyle:'bold',cellWidth:110},1:{halign:'right'},2:{halign:'right'},4:{halign:'right',fontStyle:'bold'}}});
+
+  // groups + trend side by side as two tables
+  heading('Group averages','Average rating out of 5');
+  T({head:[['Group','Average (1–5)','Share rated 1–2']].map(r=>r.map(pclean)),
+    body:groupsIn(scope).map(g=>{let n=0,low=0;scope.forEach(r=>(r.items||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5&&groupName(i.g)===g){n++;if(v<=2)low++}}));
+      return [g,fmt2(avgOf(scope,i=>groupName(i.g)===g)),n?fmt1(low/n*100)+'%':'—']}),tableWidth:360,columnStyles:{1:{halign:'right'},2:{halign:'right'}}});
+  const base=applyFilters(period,'supplier');const months=[...new Set(base.map(r=>mkey(r.date)))].sort();
+  if(months.length){heading('Score by delivery month',fs?supName+' against all suppliers':'All suppliers in this selection');
+    T({head:[fs?['Month',pclean(supName),'All suppliers']:['Month','Score','Deliveries']],
+      body:months.map(m=>{const all_=base.filter(r=>mkey(r.date)===m);if(fs){const x=all_.filter(r=>r.supplierKey===fs);return [mlabel(m),x.length?pct(points(x)):'—',pct(points(all_))]}return [mlabel(m),pct(points(all_)),all_.length]}),
+      tableWidth:360,columnStyles:{1:{halign:'right'},2:{halign:'right'}}})}
+
+  // criteria
+  heading('Criteria, lowest first','Average out of 5 · share rated 1–2');
+  T({head:[['No.','Criterion','Group','Average','Rated 1–2']].map(r=>r.map(pclean)),
+    body:criteriaStats(scope).map(o=>[o.n,pclean(o.t),o.g,{content:fmt2(o.avg),styles:o.avg<3?{textColor:[198,40,40],fontStyle:'bold'}:{}},fmt1(o.lowPct)+'%']),
+    columnStyles:{0:{cellWidth:28,halign:'center'},3:{halign:'right',cellWidth:60},4:{halign:'right',cellWidth:60},2:{cellWidth:120}}});
+
+  // additional feedback
+  const exS=scope.filter(hasExtra);
+  heading('Additional feedback (Section C, not included in the score)',exS.length?plural(exS.length,'survey')+' with Section C answers':'No Section C answers yet');
+  if(exS.length){T({head:[['No.','Question','Answers','Average','Rated 1–2']].map(r=>r.map(pclean)),
+      body:EXTRA_Q.map(([n,t])=>{const a=eAvg(exS,n);return [n,pclean(t),eCnt(exS,n),{content:fmt2(a),styles:a!=null&&a<3?{textColor:[198,40,40],fontStyle:'bold'}:{}},exS.filter(r=>(r.extra||[]).some(i=>+i.n===n&&+i.v>=1&&+i.v<=2)).length]}),
+      columnStyles:{0:{cellWidth:28,halign:'center'},2:{halign:'right',cellWidth:60},3:{halign:'right',cellWidth:60},4:{halign:'right',cellWidth:60}}});
+    T({head:[['Question','Answers']],body:EXTRA_CHOICES.map(([key,q,opts])=>{const t=tally(exS,key);return [pclean(q),opts.map(o=>o+': '+(t[o]||0)).join('   ·   ')]}),columnStyles:{0:{cellWidth:260}}})}
+  else T({body:[[{content:'Results appear once surveys from the updated form are uploaded.',styles:{textColor:MUTED}}]]});
+
+  // vessels
+  const vs=byKey(scope,'vesselKey','vessel').sort((a,b)=>(a.score??999)-(b.score??999));
+  heading('Score by vessel');
+  T({head:[['Vessel','Deliveries','Score','Rating','Items rejected']],body:vs.map(o=>[pclean(o.key===NOT_STATED?'Not stated':o.name),o.rs.length,pct(o.score),bandCell(o.score),o.nc]),
+    tableWidth:460,columnStyles:{1:{halign:'right'},2:{halign:'right'},4:{halign:'right'}}});
+
+  // rejections
+  const lines=[];scope.forEach(r=>(r.nc||[]).forEach(n=>lines.push({r,n})));lines.sort((a,b)=>b.r.date.localeCompare(a.r.date));
+  heading('Rejections, shortages and non-conformities',plural(lines.length,'item')+(lines.length>200?' · latest 200 shown':''));
+  T({head:[['Delivered','Supplier','Vessel','Delivery note','Item','Issue observed','Qty','Action taken on board']],
+    body:lines.length?lines.slice(0,200).map(({r,n})=>[pclean(dfmt(r.date)),pclean(r.supplier),pclean(r.vessel),pclean(r.dn||'—'),pclean(n.item||'—'),pclean(n.issue||'—'),pclean(n.qty||'—'),pclean(n.action||'—')])
+      :[[{content:'No rejected, short-landed or substituted items in this selection.',colSpan:8,styles:{textColor:MUTED}}]]});
+
+  // comments
+  const cm=[];scope.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>(r.items||[]).concat(r.extra||[]).forEach(i=>{if(i.c)cm.push([pclean(dfmt(r.date)),pclean(r.supplier),pclean(r.vessel),pclean(i.n+'. '+i.t),i.v||'–',pclean(i.c)])}));
+  heading('Crew comments',plural(cm.length,'comment')+(cm.length>300?' · latest 300 shown':''));
+  T({head:[['Delivered','Supplier','Vessel','Criterion','Rating','Comment']],body:cm.length?cm.slice(0,300):[[{content:'No comments in this selection.',colSpan:6,styles:{textColor:MUTED}}]],
+    columnStyles:{3:{cellWidth:200},4:{halign:'center',cellWidth:40}}});
+
+  // band key
+  heading('Rating bands');
+  T({head:[['Score band','Rating','MPD action']],body:BANDS.map(b=>[pclean(b.range),{content:b.rating,styles:{fillColor:BFILL[b.cls],fontStyle:'bold'}},pclean(b.action)]),columnStyles:{0:{cellWidth:90},1:{cellWidth:100}}});
+
+  const n=doc.internal.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(150,150,150);
+    doc.text('HLM · Marine Personnel Department · Provision Delivery Report',M,H-16);doc.text('Page '+i+' of '+n,W-M,H-16,{align:'right'})}
+  return doc}
+$('#pdf-btn').addEventListener('click',async()=>{
+  const b=$('#pdf-btn');
+  if(!applyFilters(inPeriod()).length){toast('Nothing to export for this selection.');return}
+  if(!dl){toast('Downloads aren’t available in this view.');return}
+  b.disabled=true;const old=b.textContent;b.textContent='Preparing PDF…';
+  try{const doc=buildReport();
+    if(!doc){toast('The PDF tool didn’t load. Check your connection and try again.');return}
+    const sup=$('#f-supplier').value?'_'+String((all.find(r=>r.supplierKey===$('#f-supplier').value)||{}).supplier||'').replace(/[^\w]+/g,'_').slice(0,40):'';
+    await dl.save({filename:'HLM_Provision_Delivery_Report'+sup+'_'+new Date().toISOString().slice(0,10)+'.pdf',data:doc.output('arraybuffer')});toast('Exported.')}
+  catch(e){if(!e||e.code!=='declined')toast('Couldn’t export the PDF.')}
+  finally{b.disabled=false;b.textContent=old}});
+
+/* ---------- export ---------- */
+$('#export-btn').addEventListener('click',async()=>{
+  const rs=applyFilters(inPeriod()).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!rs.length){toast('Nothing to export for this selection.');return}
+  const crit=[];const seen=new Set();rs.forEach(r=>(r.items||[]).forEach(i=>{if(!seen.has(i.t)){seen.add(i.t);crit.push(i)}}));crit.sort((a,b)=>a.n-b.n);
+  const groups=groupsIn(rs);
+  const cell=v=>{v=v==null?'':String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const head=['Delivery date','Supplier','Vessel','Port','Delivery note','Rank of crew reporting','Score %','Rating',...groups.map(g=>g+' avg'),...crit.map(i=>i.n+'. '+i.t),...crit.map(i=>i.n+'. comment'),...EXTRA_Q.map(([n,t])=>n+'. '+t+' (not scored)'),...EXTRA_Q.map(([n])=>n+'. comment'),...EXTRA_CHOICES.map(x=>x[1]),'Items rejected (item | issue | qty | action)','Chief Cook','Master','Submitted','Source file'];
+  const rows=rs.map(r=>{const m=new Map((r.items||[]).map(i=>[i.t,i]));const p=points([r]);
+    return [r.ddate||'',r.supplier,r.vessel,r.port,r.dn,r.rank,p==null?'':fmt1(p),(band(p)||{}).rating||'',...groups.map(g=>fmt2(avgOf([r],i=>groupName(i.g)===g))),
+      ...crit.map(i=>(m.get(i.t)||{}).v||''),...crit.map(i=>(m.get(i.t)||{}).c||''),...EXTRA_Q.map(([n])=>((r.extra||[]).find(i=>+i.n===n)||{}).v||''),...EXTRA_Q.map(([n])=>((r.extra||[]).find(i=>+i.n===n)||{}).c||''),...EXTRA_CHOICES.map(x=>r[x[0]]||''),(r.nc||[]).map(n=>[n.item,n.issue,n.qty,n.action].map(x=>x||'-').join(' | ')).join(' ;; '),r.cook,r.master,r.at,r.file]});
+  const csv='﻿'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
+  if(!dl){toast('Downloads aren’t available in this view.');return}
+  try{await dl.save({filename:'HLM_Provision_Delivery_Results_'+new Date().toISOString().slice(0,10)+'.csv',data:csv});toast('Exported.')}
+  catch(e){if(!e||e.code!=='declined')toast('Couldn’t export the file.')}});
+
+/* ---------- boot ---------- */
+render();
+(async()=>{
+  const c=window.claude;
+  if(!c||!c.use){loaded=true;render();return}
+  const [d,u,dd]=await Promise.all([c.use('db'),c.use('user'),c.use('downloads')]);
+  db=d;user=u;dl=dd;
+  try{canEdit=!!(user&&await user.canEdit())}catch(e){}
+  if(!db){loaded=true;render();return}
+  try{myId=user&&user.id?await user.id():null}catch(e){}
+  try{canWrite=user&&user.can?await user.can('data.write'):null}catch(e){canWrite=null}
+  db.collection('actions').orderBy('at','desc').limit(1000).onSnapshot(snap=>{actions=snap.docs.map(x=>({...(x.data()||{}),_id:x.id})).map(a=>({...a,vessel:vesselKey(a.vessel)}));resolveNames();if(loaded)render()},()=>{});
+  db.collection('responses').orderBy('uploadedAt','desc').limit(1000).onSnapshot(snap=>{
+    all=snap.docs.map(x=>{const r=x.data()||{};
+      return {...r,nc:(Array.isArray(r.nc)?r.nc:[]).filter(realLine),items:(r.items||[]).map(i=>isNil(i.c)?{...i,c:''}:i),extra:(r.extra||[]).map(i=>isNil(i.c)?{...i,c:''}:i),_id:x.id,vesselKey:vesselKey(r.vessel),supplierKey:supplierKey(r.supplier),portKey:portKey(r.port),
+        vessel:vesselKey(r.vessel)===NOT_STATED?'Not stated':vesselKey(r.vessel),supplier:r.supplier||'Not stated',port:r.port||'',date:(r.ddate||String(r.at||'').slice(0,10)||'')}}).filter(r=>r.date);
+    // show one consistent spelling per supplier
+    const names=new Map();all.forEach(r=>{if(!names.has(r.supplierKey))names.set(r.supplierKey,r.supplier)});all.forEach(r=>r.supplier=r.supplierKey===NOT_STATED?'Not stated':(groupDisplay(r.supplierKey)||names.get(r.supplierKey)));
+    const pnames=new Map();all.forEach(r=>{if(r.port&&!pnames.has(r.portKey))pnames.set(r.portKey,r.port)});all.forEach(r=>r.port=pnames.get(r.portKey)||'');
+    loaded=true;render()},
+    ()=>{loaded=true;render()});
+})();
+})();
+</script>
+
+</body></html>
