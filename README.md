@@ -20,16 +20,16 @@ The starting data in `seed-data.json` includes vessel names, crew names (Chief C
 
 ## Who can do what
 
-| | Anyone with the link | Signed in with the edit passcode |
-| --- | --- | --- |
-| View all tabs, filter, export CSV/PDF | Yes | Yes |
-| Upload survey PDFs | No | Yes |
-| Record MPD actions and supplier responses | No | Yes |
-| Clear all data, download or restore a backup | No | Yes |
+There are no passcodes by default. Anyone with the site link can view every tab, upload survey PDFs, record MPD actions and supplier responses, download or restore a backup, and clear all data.
 
-Viewing is open to anyone with the link. To require a passcode for viewing as well, set `VIEW_PASSCODE` (see step 3).
+The first time someone records an MPD action, the dashboard uses the name set under **Set your name** (top right) for "Entered by". The name is saved in that browser only; without one, entries show "MPD".
 
-Signing in asks for a name, which is shown on MPD action entries as "Entered by …". The passcode and name are remembered in that browser until **Sign out**.
+If you later want to restrict access, add one or both of these in Netlify (**Project configuration → Environment variables**) and redeploy. No file changes are needed.
+
+| Variable | Effect |
+| --- | --- |
+| `EDIT_PASSCODE` | Uploading, MPD actions, backups and clearing data need this passcode (**Sign in to edit**). Viewing stays open. |
+| `VIEW_PASSCODE` | The dashboard asks for this passcode before showing anything. |
 
 ## Set up
 
@@ -51,33 +51,22 @@ Signing in asks for a name, which is shown on MPD action entries as "Entered by 
 
 1. In Netlify, choose **Add new project → Import an existing project → GitHub**, and pick the repository.
 2. Leave the build settings as they are. They are read from `netlify.toml` (publish directory `public`, functions `netlify/functions`).
-3. Deploy.
+3. Deploy. The dashboard is ready as soon as the deploy finishes; there is nothing to configure.
 
 Netlify Blobs needs no separate setup; it is available to every Netlify site.
 
-### 3. Set the passcodes
-
-In Netlify go to **Project configuration → Environment variables** and add:
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `EDIT_PASSCODE` | Yes | Unlocks uploading, MPD actions, clearing and backups. Until it is set, the site is view-only. |
-| `VIEW_PASSCODE` | No | If set, the dashboard asks for this passcode before showing anything. |
-
-Use long passcodes (at least 12 characters) and share them only with MPD staff. After adding or changing a variable, go to **Deploys → Trigger deploy → Deploy site** so it takes effect.
-
-### 4. Data
+### 3. Data
 
 The first time the site runs, it loads the 26 surveys and 7 MPD action entries from `netlify/functions/seed-data.json`. There is nothing to import.
 
-This happens once per site. Records you later edit or delete are not put back, and redeploying does not reload them. To load a later backup, sign in, click your name, then **Restore from backup…**.
+This happens once per site. Records you later edit or delete are not put back, and redeploying does not reload them. To load a later backup, click the name button at the top right, then **Restore from backup…**.
 
 ## Day-to-day use
 
 - **Upload surveys:** **Upload survey PDFs**, then drop the PDFs (or a zip) from the vessel emails. Surveys already uploaded are skipped.
 - **Monthly report:** **Executive summary** (button at the top or the last tab). Pick the month, optionally filter by supplier, vessel or port, then **Export PowerPoint** or **Copy summary text**.
 - **Record follow-up:** **MPD actions** tab. Use **Record action** next to a flagged delivery, then **Add supplier response** on the action when the supplier replies.
-- **Back up:** click your name, then **Download backup (.json)**. Do this regularly, and before **Clear all data**. Backup files are blocked from being committed by `.gitignore`.
+- **Back up:** click the name button at the top right, then **Download backup (.json)**. Do this regularly, and before **Clear all data**. Backup files are blocked from being committed by `.gitignore`.
 - **Other people's changes** appear within 30 seconds, or straight away on reload.
 
 ## Updating the dashboard
@@ -90,7 +79,7 @@ This is a separate copy of the dashboard that started from the Claude artifact, 
 
 ## Technical notes
 
-- API routes: `/api/auth`, `/api/data/<responses|actions>[/<id>]`, `/api/backup`, `/api/restore`. Writes need the `x-edit-passcode` header; reads need `x-view-passcode` when `VIEW_PASSCODE` is set.
-- Passcodes are compared as SHA-256 hashes in constant time. They are kept in the browser's local storage after sign-in, so sign out on shared computers.
+- API routes: `/api/auth`, `/api/data/<responses|actions>[/<id>]`, `/api/backup`, `/api/restore`. With no passcodes set, reads and writes are open. When set, writes need the `x-edit-passcode` header and reads need `x-view-passcode`.
+- If passcodes are used, they are compared as SHA-256 hashes in constant time and kept in the browser's local storage after sign-in, so sign out on shared computers.
 - The page loads JSZip and jsPDF from `cdnjs.cloudflare.com`. The Content-Security-Policy in `netlify.toml` allows that host and nothing else outside the site.
 - Limits: 200 KB per record, 5,000 records per restore. The dashboard loads up to 1,000 surveys and 1,000 action entries.

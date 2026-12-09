@@ -1,5 +1,8 @@
 // HLM Provision Delivery Dashboard — data API (Netlify Function + Netlify Blobs)
 //
+// No setup needed: by default anyone with the link can view and edit.
+// Optional locks: set EDIT_PASSCODE to require a passcode for changes, VIEW_PASSCODE for viewing.
+//
 // Routes (all under /api):
 //   GET    /api/auth                    -> { viewRequired, view, edit }  (checks passcode headers)
 //   GET    /api/data/:collection        -> { docs: [{ id, data }] }      (view passcode if set)
@@ -10,11 +13,12 @@
 //   POST   /api/restore                 -> load a backup file            (edit passcode)
 //
 // Environment variables (Netlify > Site configuration > Environment variables):
-//   EDIT_PASSCODE  required. Needed to upload surveys, record MPD actions or clear data.
+//   EDIT_PASSCODE  optional. If set, uploading surveys, recording MPD actions, backups and clearing data need it.
 //   VIEW_PASSCODE  optional. If set, the dashboard can only be opened with this passcode.
 
 import { getStore } from "@netlify/blobs";
 import { createHash, timingSafeEqual } from "node:crypto";
+import seed from "./seed-data.json" with { type: "json" };
 
 const COLLECTIONS = new Set(["responses", "actions"]);
 const ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
@@ -35,10 +39,13 @@ function same(a, b) {
 }
 
 function access(req) {
-  const edit = same(req.headers.get("x-edit-passcode") || "", process.env.EDIT_PASSCODE || "");
+  const editRequired = !!process.env.EDIT_PASSCODE;
+  const editPass = editRequired && same(req.headers.get("x-edit-passcode") || "", process.env.EDIT_PASSCODE);
   const viewRequired = !!process.env.VIEW_PASSCODE;
-  const view = edit || !viewRequired || same(req.headers.get("x-view-passcode") || "", process.env.VIEW_PASSCODE || "");
-  return { viewRequired, view, edit, editConfigured: !!process.env.EDIT_PASSCODE };
+  const view = !viewRequired || editPass || same(req.headers.get("x-view-passcode") || "", process.env.VIEW_PASSCODE);
+  // With no EDIT_PASSCODE, anyone who can view can also edit.
+  const edit = view && (!editRequired || editPass);
+  return { viewRequired, view, editRequired, edit };
 }
 
 async function readBody(req) {
@@ -64,6 +71,25 @@ async function listCollection(store, collection) {
   return docs;
 }
 
+// First run: load the records bundled in seed-data.json (surveys and MPD actions exported
+// from the original dashboard). Runs once per site; records already in the store are not overwritten.
+const SEED_KEY = "meta/seeded";
+let seeded = false;
+async function ensureSeeded(store) {
+  if (seeded) return;
+  if (await store.get(SEED_KEY, { type: "json" })) { seeded = true; return; }
+  let n = 0;
+  for (const c of COLLECTIONS) {
+    for (const [id, data] of Object.entries((seed && seed[c]) || {})) {
+      if (!ID_RE.test(id)) continue;
+      if (await store.get(`${c}/${id}`, { type: "json" })) continue;
+      await store.setJSON(`${c}/${id}`, data); n++;
+    }
+  }
+  await store.setJSON(SEED_KEY, { at: new Date().toISOString(), loaded: n, source: seed && seed.exportedAt });
+  seeded = true;
+}
+
 // Core handler, separated from Netlify wiring so it can be tested with any store.
 export async function handle(req, store) {
   const url = new URL(req.url);
@@ -71,10 +97,8 @@ export async function handle(req, store) {
   const a = access(req);
 
   try {
+    await ensureSeeded(store);
     if (parts[0] === "auth" && req.method === "GET") return json(a);
-
-    if (!a.editConfigured && req.method !== "GET")
-      return json({ error: "EDIT_PASSCODE is not set on this site, so editing is switched off." }, 503);
 
     if (parts[0] === "data") {
       const [, collection, id] = parts;
@@ -85,7 +109,7 @@ export async function handle(req, store) {
         return json({ docs: await listCollection(store, collection) });
       }
       if (!id || !ID_RE.test(id)) return json({ error: "Invalid record id" }, 400);
-      if (!a.edit) return json({ error: "Edit passcode required" }, 401);
+      if (!a.edit) return json({ error: a.view ? "Edit passcode required" : "View passcode required" }, 401);
       const key = `${collection}/${id}`;
 
       if (req.method === "PUT") {

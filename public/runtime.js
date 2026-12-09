@@ -6,7 +6,7 @@
  * itself does not need to change.
  *
  *   db        shared records, refreshed every 30 s and straight after every change
- *   user      editing is unlocked with the site's edit passcode; entries are signed with the name you give
+ *   user      anyone can edit unless the site sets EDIT_PASSCODE; entries are signed with the name you give
  *   downloads saves CSV / PDF exports to the computer
  */
 (function () {
@@ -36,7 +36,7 @@
   }
 
   /* ---------- auth state ---------- */
-  let auth = { view: false, edit: false, viewRequired: false, editConfigured: true };
+  let auth = { view: false, edit: false, viewRequired: false, editRequired: false };
   async function checkAuth() { auth = await api("GET", "auth"); return auth; }
 
   /* ---------- db: collections with live-ish snapshots ---------- */
@@ -111,7 +111,7 @@
   const user = {
     async canEdit() { return !!auth.edit; },
     async can(perm) { return perm === "data.write" ? !!auth.edit : false; },
-    async id() { const n = LS.get(K_NAME); return auth.edit && n ? "name:" + n : null; },
+    async id() { return auth.edit ? "name:" + (LS.get(K_NAME) || "MPD") : null; },
     async profiles(ids) {
       const out = {};
       (ids || []).forEach((i) => { out[i] = { name: String(i).startsWith("name:") ? String(i).slice(5) : "MPD" }; });
@@ -173,7 +173,17 @@
       setTimeout(() => inputs[0] && inputs[0].focus(), 0);
     });
   }
+  async function askName() {
+    await dialog({
+      title: "Your name",
+      text: "Shown as “Entered by” on the MPD action entries you add. Saved in this browser only.",
+      fields: [{ k: "name", l: "Name", v: LS.get(K_NAME), ac: "name" }],
+      ok: "Save",
+      onOk: async ({ name }) => { if (!name) throw new Error("Enter your name."); LS.set(K_NAME, name.slice(0, 80)); location.reload(); },
+    });
+  }
   async function signIn() {
+    if (!auth.editRequired) return askName();
     await dialog({
       title: "Sign in to edit",
       text: "Needed to upload surveys, record MPD actions or clear data. Ask MPD for the edit passcode.",
@@ -184,7 +194,7 @@
         if (!pass) throw new Error("Enter the edit passcode.");
         const prev = LS.get(K_EDIT); LS.set(K_EDIT, pass);
         const a = await checkAuth().catch(() => ({ edit: false }));
-        if (!a.edit) { LS.set(K_EDIT, prev); throw new Error(auth.editConfigured === false ? "Editing is not set up on this site yet (no EDIT_PASSCODE)." : "That passcode is not correct."); }
+        if (!a.edit) { LS.set(K_EDIT, prev); throw new Error("That passcode is not correct."); }
         LS.set(K_NAME, name.slice(0, 80));
         location.reload();
       },
@@ -213,7 +223,9 @@
   function mountMenu() {
     const host = document.querySelector("header.top .wrap"); if (!host) return;
     const wrap = el("div", { class: "rt-menu" });
-    const btn = el("button", { type: "button", class: "hbtn", "aria-haspopup": "menu", "aria-expanded": "false" }, auth.edit ? "Signed in: " + (LS.get(K_NAME) || "MPD") + " ▾" : "Sign in to edit");
+    const nm = LS.get(K_NAME);
+    const label = !auth.edit ? "Sign in to edit" : auth.editRequired ? "Signed in: " + (nm || "MPD") + " ▾" : nm ? nm + " ▾" : "Set your name ▾";
+    const btn = el("button", { type: "button", class: "hbtn", "aria-haspopup": "menu", "aria-expanded": "false" }, label);
     let pop = null;
     const closePop = () => { if (pop) { pop.remove(); pop = null; btn.setAttribute("aria-expanded", "false"); } };
     btn.addEventListener("click", (e) => {
@@ -221,10 +233,11 @@
       if (!auth.edit) return signIn();
       if (pop) return closePop();
       pop = el("div", { class: "rt-pop", role: "menu" },
-        el("small", { text: "Signed in as " + (LS.get(K_NAME) || "MPD") }),
+        el("small", { text: nm ? (auth.editRequired ? "Signed in as " : "Entries signed as ") + nm : "No name set: entries show “MPD”" }),
+        !auth.editRequired ? el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); askName(); } }, nm ? "Change your name" : "Set your name") : null,
         el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); backup().catch((er) => alert(er.message)); } }, "Download backup (.json)"),
         el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); restore(); } }, "Restore from backup…"),
-        el("button", { type: "button", role: "menuitem", onclick: signOut }, "Sign out"));
+        auth.editRequired ? el("button", { type: "button", role: "menuitem", onclick: signOut }, "Sign out") : null);
       wrap.append(pop); btn.setAttribute("aria-expanded", "true");
     });
     document.addEventListener("click", (e) => { if (pop && !wrap.contains(e.target)) closePop(); });
