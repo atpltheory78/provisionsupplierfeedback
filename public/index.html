@@ -233,7 +233,7 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
   <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard view">
     <button type="button" role="tab" data-view="delivery" aria-selected="true">Delivery surveys</button>
     <button type="button" role="tab" data-view="analysis" aria-selected="false" tabindex="-1">Analysis</button>
-    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">MPD actions</button>
+    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">Action taken</button>
     <button type="button" role="tab" data-view="compare" aria-selected="false" tabindex="-1">Comparison with Jun–Aug evaluation</button>
     <button type="button" role="tab" data-view="exec" aria-selected="false" tabindex="-1">Executive summary</button>
   </nav>
@@ -529,7 +529,7 @@ function entryView(a,can){const mine=a.by&&a.by===myId;const reps=repliesTo(a);
     h('button',{class:'btn small',type:'button',onclick:()=>setActStatus(a,a.status==='closed'?'open':'closed')},a.status==='closed'?'Reopen':'Mark closed'),
     h('button',{class:'btn small',type:'button',onclick:()=>startEdit(a)},'Edit'),(mine||canEdit)?h('button',{class:'btn small danger',type:'button',onclick:()=>deleteAction(a)},'Delete'):null):null;
   return h('div',{class:'entry'+(a.status==='closed'?' closed':'')},
-    h('div',{class:'entry-h'},h('span',{class:'pill ok',text:'MPD action'}),h('span',{class:'pill '+(a.status==='closed'?'none':'warn'),text:a.status==='closed'?'Closed':'Open'}),
+    h('div',{class:'entry-h'},h('span',{class:'pill ok',text:can?'MPD action':'Action taken'}),h('span',{class:'pill '+(a.status==='closed'?'none':'warn'),text:a.status==='closed'?'Closed':'Open'}),
       h('span',{class:'pill '+(reps.length?'fair':'none'),text:reps.length?plural(reps.length,'supplier response'):'No supplier response recorded'}),
       h('span',{class:'muted',text:`${dfmt(a.date)} · ${a.ddate?'delivery '+dfmt(a.ddate):'general'}`})),
     h('p',{class:'entry-t',text:a.text}),
@@ -552,22 +552,22 @@ function renderActions(main,scope,label){
   const can=canWrite!==false&&!!db;
 
   main.append(h('div',{class:'kpis'},
-    h('div',{class:'kpi hero'+(open.length?' alert':'')},h('span',{class:'lbl',text:'Open MPD actions'}),h('span',{class:'val',text:open.length}),h('span',{class:'note',text:`${mpd.length-open.length} closed · ${mpd.length} in total`})),
-    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Supplier responses recorded'}),h('span',{class:'val',text:`${withResp}/${mpd.length}`}),h('span',{class:'note',text:'MPD actions with a supplier response'})),
-    h('div',{class:'kpi'+(pending.length?' alert':'')},h('span',{class:'lbl',text:'Deliveries awaiting MPD action'}),h('span',{class:'val',text:pending.length}),h('span',{class:'note',text:'flagged High/Medium or with rejections'})),
+    h('div',{class:'kpi hero'+(open.length?' alert':'')},h('span',{class:'lbl',text:can?'Open MPD actions':'Actions still open'}),h('span',{class:'val',text:open.length}),h('span',{class:'note',text:`${mpd.length-open.length} closed · ${mpd.length} in total`})),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Supplier responses recorded'}),h('span',{class:'val',text:`${withResp}/${mpd.length}`}),h('span',{class:'note',text:can?'MPD actions with a supplier response':'actions taken with a supplier response'})),
+    h('div',{class:'kpi'+(pending.length?' alert':'')},h('span',{class:'lbl',text:can?'Deliveries awaiting MPD action':'Deliveries with no action taken'}),h('span',{class:'val',text:pending.length}),h('span',{class:'note',text:'flagged High/Medium or with rejections'})),
     h('div',{class:'kpi'+(ncNoAct?' alert':'')},h('span',{class:'lbl',text:'Rejections without action'}),h('span',{class:'val',text:ncNoAct}),h('span',{class:'note',text:'deliveries with rejection or shortage lines'}))));
 
-  const wc=card('Deliveries awaiting MPD action',pending.length?'An MPD action linked to the delivery clears it from this list':'All flagged deliveries have an MPD action');
+  const wc=card(can?'Deliveries awaiting MPD action':'Deliveries with no action taken yet',pending.length?(can?'An MPD action linked to the delivery clears it from this list':'Cleared once an action is recorded on the Claude dashboard'):'All flagged deliveries have an MPD action');
   if(pending.length){const tb=h('tbody');pending.sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const fl=flagsFor(r).filter(f=>f.p>=2).map(f=>f.t);if((r.nc||[]).length&&!fl.some(t=>/rejection/.test(t)))fl.unshift(plural(r.nc.length,'rejection/shortage line'));
       tb.append(h('tr',null,h('td',null,h('b',{text:r.vessel}),h('small',{class:'sub',text:dfmt(r.date)})),h('td',{class:'num',text:pct(itemScore(r))}),h('td',null,h('ul',{class:'flags'},fl.map(t=>h('li',{text:t})))),
-        h('td',null,can?h('button',{class:'btn small',type:'button',onclick:()=>prefill(r)},'Record action'):'—')))});
-    wc.body.style.padding='0';wc.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'icmp'},h('thead',null,h('tr',null,['Delivery','Score','Why',''].map((l,i)=>h('th',{class:i===1?'num':null,text:l})))),tb)))}
+        can?h('td',null,h('button',{class:'btn small',type:'button',onclick:()=>prefill(r)},'Record action')):null))});
+    wc.body.style.padding='0';wc.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'icmp'},h('thead',null,h('tr',null,(can?['Delivery','Score','Why','']:['Delivery','Score','Why']).map((l,i)=>h('th',{class:i===1?'num':null,text:l})))),tb)))}
   else wc.body.append(h('p',{class:'muted',text:'Nothing is waiting. New flagged deliveries will appear here as surveys are uploaded.'}));
   main.append(wc.el);
 
-  const fc=card(af.editId?'Edit MPD action':'Record an MPD action','Supplier responses are added to an action in the log below');
+  if(can){const fc=card(af.editId?'Edit MPD action':can?'Record an MPD action':'Recording MPD actions',can?'Supplier responses are added to an action in the log below':'Done on the Claude dashboard');
   if(!db)fc.body.append(h('p',{class:'muted',text:'Entries cannot be saved in this view.'}));
-  else if(!can)fc.body.append(h('p',{class:'muted',text:'You are viewing only. Use “Sign in to edit” at the top, with the MPD edit passcode, to add entries.'}));
+  else if(!can)fc.body.append(h('p',{class:'muted',text:'MPD actions and supplier responses are recorded on the Claude dashboard. This log shows the entries from its latest export.'}));
   else{const vD=all.filter(r=>r.vesselKey===af.vessel).sort((a,b)=>b.date.localeCompare(a.date));
     const sel=(id,lbl,opts,val,on)=>h('label',{class:'fld'},h('span',{text:lbl}),h('select',{id,onchange:e=>on(e.target.value)},opts.map(([v,t])=>h('option',{value:v,selected:v===val?true:null,text:t}))));
     const ta=h('textarea',{id:'af-text',rows:'3',maxlength:'2000',placeholder:'What MPD did, e.g. Emailed Wrist about the overripe saba bananas and requested a credit note.',oninput:e=>{af.text=e.target.value}});ta.value=af.text;
@@ -580,15 +580,15 @@ function renderActions(main,scope,label){
       h('div',{class:'factions'},h('button',{class:'btn solid',type:'button',disabled:actBusy?true:null,onclick:saveAction},actBusy?'Saving…':af.editId?'Save changes':'Add MPD action'),
         af.editId?h('button',{class:'btn',type:'button',onclick:()=>{af={...af,editId:null,text:'',ddate:'',status:'open'};actMsg='';render()}},'Cancel edit'):null,
         actMsg?h('span',{class:/^Saved/.test(actMsg)?'okmsg':'errmsg',role:'status',text:actMsg}):null))}
-  main.append(fc.el);
+  main.append(fc.el);}
 
-  const lc=card('Action log by vessel',(vf&&vf!=='all'?vf+' · ':'')+'open actions first, then newest');
+  const lc=card(can?'Action log by vessel':'Action taken by vessel',(vf&&vf!=='all'?vf+' · ':'')+'open actions first, then newest');
   if(mpd.length||orphans.length){
-    lc.body.append(h('div',{class:'factions',style:'margin:0 0 4px'},h('span',{class:'muted',text:'The supplier has no access to this dashboard, so MPD records each supplier response against the MPD action it answers. Use “Add supplier response” on an action.'}),
+    lc.body.append(h('div',{class:'factions',style:'margin:0 0 4px'},h('span',{class:'muted',text:can?'The supplier has no access to this dashboard, so MPD records each supplier response against the MPD action it answers. Use “Add supplier response” on an action.':'Actions taken by MPD and the supplier’s response to each. Recorded on the Claude dashboard; this view is updated from its latest export.'}),
       dl&&dl.save?h('button',{class:'btn small',type:'button',onclick:()=>exportActions(actions.filter(inV))},'Export log (CSV)'):null));
     const byV=new Map();mpd.forEach(a=>{if(!byV.has(a.vessel))byV.set(a.vessel,[]);byV.get(a.vessel).push(a)});orphans.forEach(a=>{if(!byV.has(a.vessel))byV.set(a.vessel,[])});
     [...byV.entries()].sort((a,b)=>b[1].filter(x=>x.status!=='closed').length-a[1].filter(x=>x.status!=='closed').length||a[0].localeCompare(b[0])).forEach(([v,as])=>{
-      const box=h('div',{class:'vlog'},h('div',{class:'vlog-h'},h('b',{text:v}),h('span',{class:'muted',text:`${as.filter(x=>x.status!=='closed').length} open · ${plural(as.length,'MPD action')}`})));
+      const box=h('div',{class:'vlog'},h('div',{class:'vlog-h'},h('b',{text:v}),h('span',{class:'muted',text:`${as.filter(x=>x.status!=='closed').length} open · ${plural(as.length,can?'MPD action':'action')}`})));
       as.sort((a,b)=>(a.status==='closed')-(b.status==='closed')||String(b.date).localeCompare(String(a.date))||String(b.at).localeCompare(String(a.at))).forEach(a=>box.append(entryView(a,can)));
       orphans.filter(x=>x.vessel===v).forEach(x=>box.append(h('div',{class:'entry'},h('div',{class:'entry-h'},h('span',{class:'pill fair',text:'Supplier response'}),h('span',{class:'muted',text:`${dfmt(x.date)} · not linked to an MPD action`})),h('p',{class:'entry-t',text:x.text}),
         can&&((x.by&&x.by===myId)||canEdit)?h('div',{class:'entry-f'},h('small',{class:'muted',text:`Recorded by ${whoName(x.by)}`}),h('button',{class:'btn small danger',type:'button',onclick:()=>deleteAction(x)},'Delete')):null)));

@@ -10,9 +10,12 @@
 //   PATCH  /api/data/:collection/:id    -> merge fields into a record    (edit passcode)
 //   DELETE /api/data/:collection/:id    -> delete a record               (edit passcode)
 //   GET    /api/backup                  -> every record, as one JSON     (edit passcode)
-//   POST   /api/restore                 -> load a backup file            (edit passcode)
+//   POST   /api/restore                 -> load survey records from a backup file (MPD actions are skipped)
 //
 // Environment variables (Netlify > Site configuration > Environment variables):
+// MPD actions are read-only here: they are recorded on the Claude dashboard and served
+// from seed-data.json, so they update when that file is refreshed and the site redeploys.
+//
 //   EDIT_PASSCODE  optional. If set, uploading surveys, recording MPD actions, backups and clearing data need it.
 //   VIEW_PASSCODE  optional. If set, the dashboard can only be opened with this passcode.
 
@@ -60,7 +63,11 @@ function checkDoc(data) {
   if (JSON.stringify(data).length > MAX_DOC_BYTES) throw Object.assign(new Error("Record too large"), { status: 413 });
 }
 
+const READ_ONLY = new Set(["actions"]);
+const seedDocs = (c) => Object.entries((seed && seed[c]) || {}).map(([id, data]) => ({ id, data }));
+
 async function listCollection(store, collection) {
+  if (READ_ONLY.has(collection)) return seedDocs(collection);
   const { blobs } = await store.list({ prefix: collection + "/" });
   const docs = [];
   for (let i = 0; i < blobs.length; i += 50) {
@@ -71,20 +78,18 @@ async function listCollection(store, collection) {
   return docs;
 }
 
-// First run: load the records bundled in seed-data.json (surveys and MPD actions exported
-// from the original dashboard). Runs once per site; records already in the store are not overwritten.
+// First run: load the survey records bundled in seed-data.json. Runs once per site;
+// records already in the store are not overwritten.
 const SEED_KEY = "meta/seeded";
 let seeded = false;
 async function ensureSeeded(store) {
   if (seeded) return;
   if (await store.get(SEED_KEY, { type: "json" })) { seeded = true; return; }
   let n = 0;
-  for (const c of COLLECTIONS) {
-    for (const [id, data] of Object.entries((seed && seed[c]) || {})) {
-      if (!ID_RE.test(id)) continue;
-      if (await store.get(`${c}/${id}`, { type: "json" })) continue;
-      await store.setJSON(`${c}/${id}`, data); n++;
-    }
+  for (const [id, data] of Object.entries((seed && seed.responses) || {})) {
+    if (!ID_RE.test(id)) continue;
+    if (await store.get(`responses/${id}`, { type: "json" })) continue;
+    await store.setJSON(`responses/${id}`, data); n++;
   }
   await store.setJSON(SEED_KEY, { at: new Date().toISOString(), loaded: n, source: seed && seed.exportedAt });
   seeded = true;
@@ -108,6 +113,8 @@ export async function handle(req, store) {
         if (!a.view) return json({ error: "View passcode required" }, 401);
         return json({ docs: await listCollection(store, collection) });
       }
+      if (READ_ONLY.has(collection))
+        return json({ error: "MPD actions and supplier responses are recorded on the Claude dashboard." }, 403);
       if (!id || !ID_RE.test(id)) return json({ error: "Invalid record id" }, 400);
       if (!a.edit) return json({ error: a.view ? "Edit passcode required" : "View passcode required" }, 401);
       const key = `${collection}/${id}`;
@@ -148,7 +155,7 @@ export async function handle(req, store) {
         const entries = Object.entries(body[c] || {});
         if (n + entries.length > MAX_RESTORE_DOCS) return json({ error: "Backup has too many records" }, 413);
         for (const [id, data] of entries) {
-          if (!ID_RE.test(id)) { skipped++; continue; }
+          if (READ_ONLY.has(c) || !ID_RE.test(id)) { skipped++; continue; }
           try { checkDoc(data); } catch { skipped++; continue; }
           await store.setJSON(`${c}/${id}`, data); n++;
         }

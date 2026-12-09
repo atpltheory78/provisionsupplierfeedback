@@ -1,6 +1,6 @@
 # HLM Provision Delivery Dashboard
 
-Marine Personnel Department dashboard for the **Provision Delivery Feedback Survey**. MPD uploads the survey PDFs that vessels email in, and the dashboard shows supplier scores, criteria, trends, rejections and crew comments, with tabs for **Analysis**, **MPD actions** (including supplier responses recorded by MPD), the **Comparison with the Jun–Aug 2026 evaluation** and a monthly **Executive summary** that exports to PowerPoint.
+Marine Personnel Department dashboard for the **Provision Delivery Feedback Survey**. MPD uploads the survey PDFs that vessels email in, and the dashboard shows supplier scores, criteria, trends, rejections and crew comments, with tabs for **Analysis**, **Action taken** (MPD actions and supplier responses, read-only here), the **Comparison with the Jun–Aug 2026 evaluation** and a monthly **Executive summary** that exports to PowerPoint.
 
 It runs on Netlify as one static page plus one small serverless function. Data is kept in **Netlify Blobs**, so everyone who opens the site sees the same records.
 
@@ -12,7 +12,7 @@ It runs on Netlify as one static page plus one small serverless function. Data i
 | `public/runtime.js` | Connects the page to the API: shared data, passcode sign-in, downloads, backup and restore |
 | `public/404.html`, `favicon.svg`, `robots.txt` | Supporting files (the site asks search engines not to index it) |
 | `netlify/functions/api.mjs` | The data API, stored in Netlify Blobs |
-| `netlify/functions/seed-data.json` | Starting data: 26 surveys and 7 MPD action entries, loaded automatically the first time the site runs |
+| `netlify/functions/seed-data.json` | Data exported from the Claude dashboard: 26 surveys (loaded once, on the first run) and the MPD actions and supplier responses shown on the **Action taken** tab |
 | `netlify.toml` | Netlify settings: publish folder, Node version, security headers |
 | `package.json`, `package-lock.json`, `.nvmrc` | Dependencies for the API (`@netlify/blobs`, Node 22) |
 
@@ -20,15 +20,15 @@ The starting data in `seed-data.json` includes vessel names, crew names (Chief C
 
 ## Who can do what
 
-There are no passcodes by default. Anyone with the site link can view every tab, upload survey PDFs, record MPD actions and supplier responses, download or restore a backup, and clear all data.
+There are no passcodes by default. Anyone with the site link can view every tab, upload survey PDFs, download or restore a backup of the surveys, and clear all data.
 
-The first time someone records an MPD action, the dashboard uses the name set under **Set your name** (top right) for "Entered by". The name is saved in that browser only; without one, entries show "MPD".
+**MPD actions are read-only here.** MPD records actions and supplier responses on the Claude dashboard only. This site shows them on the **Action taken** tab, with no way to add, edit, close or delete them; the API refuses any change. See "Updating the Action taken tab" below.
 
 If you later want to restrict access, add one or both of these in Netlify (**Project configuration → Environment variables**) and redeploy. No file changes are needed.
 
 | Variable | Effect |
 | --- | --- |
-| `EDIT_PASSCODE` | Uploading, MPD actions, backups and clearing data need this passcode (**Sign in to edit**). Viewing stays open. |
+| `EDIT_PASSCODE` | Uploading, backups and clearing data need this passcode (**Sign in to edit**). Viewing stays open. |
 | `VIEW_PASSCODE` | The dashboard asks for this passcode before showing anything. |
 
 ## Set up
@@ -57,16 +57,16 @@ Netlify Blobs needs no separate setup; it is available to every Netlify site.
 
 ### 3. Data
 
-The first time the site runs, it loads the 26 surveys and 7 MPD action entries from `netlify/functions/seed-data.json`. There is nothing to import.
+The first time the site runs, it loads the 26 surveys from `netlify/functions/seed-data.json`. There is nothing to import. The **Action taken** tab always reads directly from that file.
 
-This happens once per site. Records you later edit or delete are not put back, and redeploying does not reload them. To load a later backup, click the name button at the top right, then **Restore from backup…**.
+This happens once per site. Records you later edit or delete are not put back, and redeploying does not reload them. To load a later backup of the surveys, click **Data** at the top right, then **Restore from backup…**. MPD actions in a backup file are ignored.
 
 ## Day-to-day use
 
 - **Upload surveys:** **Upload survey PDFs**, then drop the PDFs (or a zip) from the vessel emails. Surveys already uploaded are skipped.
 - **Monthly report:** **Executive summary** (button at the top or the last tab). Pick the month, optionally filter by supplier, vessel or port, then **Export PowerPoint** or **Copy summary text**.
-- **Record follow-up:** **MPD actions** tab. Use **Record action** next to a flagged delivery, then **Add supplier response** on the action when the supplier replies.
-- **Back up:** click the name button at the top right, then **Download backup (.json)**. Do this regularly, and before **Clear all data**. Backup files are blocked from being committed by `.gitignore`.
+- **Updating the Action taken tab:** ask Claude to export the latest MPD actions from the Claude dashboard into a new `netlify/functions/seed-data.json`, replace that file in GitHub and commit. Netlify redeploys and the tab shows the new entries. Survey records already on the site are not changed.
+- **Back up:** click **Data** at the top right, then **Download backup (.json)**. Do this regularly, and before **Clear all data**. Backup files are blocked from being committed by `.gitignore`.
 - **Other people's changes** appear within 30 seconds, or straight away on reload.
 
 ## Updating the dashboard
@@ -75,11 +75,11 @@ Edit the files in GitHub (or push changes). Netlify redeploys automatically, and
 
 ## Relationship to the Claude version
 
-This is a separate copy of the dashboard that started from the Claude artifact, with its data as of 9 December 2026. The two do **not** sync. Choose one as the working copy, so surveys and MPD actions are only entered in one place.
+This is a separate copy of the dashboard that started from the Claude artifact, with its data as of 9 December 2026. The two do **not** sync. MPD actions are entered on the Claude dashboard and copied here through `seed-data.json`. Survey uploads made on one dashboard do not appear on the other, so upload surveys to both, or pick one as the main copy.
 
 ## Technical notes
 
-- API routes: `/api/auth`, `/api/data/<responses|actions>[/<id>]`, `/api/backup`, `/api/restore`. With no passcodes set, reads and writes are open. When set, writes need the `x-edit-passcode` header and reads need `x-view-passcode`.
+- API routes: `/api/auth`, `/api/data/<responses|actions>[/<id>]`, `/api/backup`, `/api/restore`. `actions` is read-only (403 on any write). With no passcodes set, other reads and writes are open. When set, writes need the `x-edit-passcode` header and reads need `x-view-passcode`.
 - If passcodes are used, they are compared as SHA-256 hashes in constant time and kept in the browser's local storage after sign-in, so sign out on shared computers.
 - The page loads JSZip and jsPDF from `cdnjs.cloudflare.com`. The Content-Security-Policy in `netlify.toml` allows that host and nothing else outside the site.
 - Limits: 200 KB per record, 5,000 records per restore. The dashboard loads up to 1,000 surveys and 1,000 action entries.

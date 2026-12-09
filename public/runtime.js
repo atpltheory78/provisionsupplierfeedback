@@ -110,7 +110,8 @@
   /* ---------- user ---------- */
   const user = {
     async canEdit() { return !!auth.edit; },
-    async can(perm) { return perm === "data.write" ? !!auth.edit : false; },
+    // MPD actions are recorded on the Claude dashboard only, so the actions log is read-only here.
+    async can(perm) { return false; },
     async id() { return auth.edit ? "name:" + (LS.get(K_NAME) || "MPD") : null; },
     async profiles(ids) {
       const out = {};
@@ -211,10 +212,10 @@
       const f = inp.files && inp.files[0]; if (!f) return;
       try {
         const body = JSON.parse(await f.text());
-        const n = Object.keys(body.responses || {}).length, m = Object.keys(body.actions || {}).length;
-        if (!confirm(`Restore ${n} survey record(s) and ${m} MPD action entr${m === 1 ? "y" : "ies"} from ${f.name}?\n\nRecords with the same ID are overwritten; other records are kept.`)) return;
+        const n = Object.keys(body.responses || {}).length;
+        if (!confirm(`Restore ${n} survey record(s) from ${f.name}?\n\nRecords with the same ID are overwritten; other records are kept. MPD actions are not restored here: they come from the Claude dashboard.`)) return;
         const r = await api("POST", "restore", body);
-        alert(`Restored ${r.restored} record(s)${r.skipped ? `, skipped ${r.skipped}` : ""}.`);
+        alert(`Restored ${r.restored} survey record(s).`);
         location.reload();
       } catch (e) { alert("Could not restore: " + (e.message || e)); }
     });
@@ -224,7 +225,7 @@
     const host = document.querySelector("header.top .wrap"); if (!host) return;
     const wrap = el("div", { class: "rt-menu" });
     const nm = LS.get(K_NAME);
-    const label = !auth.edit ? "Sign in to edit" : auth.editRequired ? "Signed in: " + (nm || "MPD") + " ▾" : nm ? nm + " ▾" : "Set your name ▾";
+    const label = !auth.edit ? "Sign in to edit" : auth.editRequired ? "Signed in: " + (nm || "MPD") + " ▾" : "Data ▾";
     const btn = el("button", { type: "button", class: "hbtn", "aria-haspopup": "menu", "aria-expanded": "false" }, label);
     let pop = null;
     const closePop = () => { if (pop) { pop.remove(); pop = null; btn.setAttribute("aria-expanded", "false"); } };
@@ -233,8 +234,7 @@
       if (!auth.edit) return signIn();
       if (pop) return closePop();
       pop = el("div", { class: "rt-pop", role: "menu" },
-        el("small", { text: nm ? (auth.editRequired ? "Signed in as " : "Entries signed as ") + nm : "No name set: entries show “MPD”" }),
-        !auth.editRequired ? el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); askName(); } }, nm ? "Change your name" : "Set your name") : null,
+        auth.editRequired ? el("small", { text: "Signed in as " + (nm || "MPD") }) : null,
         el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); backup().catch((er) => alert(er.message)); } }, "Download backup (.json)"),
         el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); restore(); } }, "Restore from backup…"),
         auth.editRequired ? el("button", { type: "button", role: "menuitem", onclick: signOut }, "Sign out") : null);
