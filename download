@@ -1,8 +1,0 @@
-node_modules/
-.netlify/
-.env
-.env.*
-.DS_Store
-Thumbs.db
-# Backups downloaded from the dashboard. The starting data is in netlify/functions/seed-data.json.
-*backup*.json
