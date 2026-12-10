@@ -1,6 +1,7 @@
 // HLM Provision Delivery Dashboard — data API (Netlify Function + Netlify Blobs)
 //
-// Viewing is open to anyone with the link (unless VIEW_PASSCODE is set); changes need EDIT_PASSCODE.
+// No setup needed: by default anyone with the link can view and edit.
+// Optional locks: set EDIT_PASSCODE to require a passcode for changes, VIEW_PASSCODE for viewing.
 //
 // Routes (all under /api):
 //   GET    /api/auth                    -> { viewRequired, view, edit }  (checks passcode headers)
@@ -9,10 +10,13 @@
 //   PATCH  /api/data/:collection/:id    -> merge fields into a record    (edit passcode)
 //   DELETE /api/data/:collection/:id    -> delete a record               (edit passcode)
 //   GET    /api/backup                  -> every record, as one JSON     (edit passcode)
-//   POST   /api/restore                 -> load a backup file            (edit passcode)
+//   POST   /api/restore                 -> load survey records from a backup file (MPD actions are skipped)
 //
 // Environment variables (Netlify > Site configuration > Environment variables):
-//   EDIT_PASSCODE  required. Needed to upload surveys, record MPD actions or clear data.
+// MPD actions are read-only here: they are recorded on the Claude dashboard and served
+// from seed-data.json, so they update when that file is refreshed and the site redeploys.
+//
+//   EDIT_PASSCODE  optional. If set, uploading surveys, recording MPD actions, backups and clearing data need it.
 //   VIEW_PASSCODE  optional. If set, the dashboard can only be opened with this passcode.
 
 import { getStore } from "@netlify/blobs";
@@ -38,10 +42,13 @@ function same(a, b) {
 }
 
 function access(req) {
-  const edit = same(req.headers.get("x-edit-passcode") || "", process.env.EDIT_PASSCODE || "");
+  const editRequired = !!process.env.EDIT_PASSCODE;
+  const editPass = editRequired && same(req.headers.get("x-edit-passcode") || "", process.env.EDIT_PASSCODE);
   const viewRequired = !!process.env.VIEW_PASSCODE;
-  const view = edit || !viewRequired || same(req.headers.get("x-view-passcode") || "", process.env.VIEW_PASSCODE || "");
-  return { viewRequired, view, edit, editConfigured: !!process.env.EDIT_PASSCODE };
+  const view = !viewRequired || editPass || same(req.headers.get("x-view-passcode") || "", process.env.VIEW_PASSCODE);
+  // With no EDIT_PASSCODE, anyone who can view can also edit.
+  const edit = view && (!editRequired || editPass);
+  return { viewRequired, view, editRequired, edit };
 }
 
 async function readBody(req) {
@@ -56,7 +63,11 @@ function checkDoc(data) {
   if (JSON.stringify(data).length > MAX_DOC_BYTES) throw Object.assign(new Error("Record too large"), { status: 413 });
 }
 
+const READ_ONLY = new Set(["actions"]);
+const seedDocs = (c) => Object.entries((seed && seed[c]) || {}).map(([id, data]) => ({ id, data }));
+
 async function listCollection(store, collection) {
+  if (READ_ONLY.has(collection)) return seedDocs(collection);
   const { blobs } = await store.list({ prefix: collection + "/" });
   const docs = [];
   for (let i = 0; i < blobs.length; i += 50) {
@@ -67,20 +78,19 @@ async function listCollection(store, collection) {
   return docs;
 }
 
-// First run: load the records bundled in seed-data.json (surveys and MPD actions exported
-// from the original dashboard). Runs once per site; records already in the store are not overwritten.
+// Load the survey records bundled in seed-data.json. Runs on the first request after each new
+// seed-data.json (its exportedAt changes); only surveys not already stored are added, none are overwritten.
 const SEED_KEY = "meta/seeded";
 let seeded = false;
 async function ensureSeeded(store) {
   if (seeded) return;
-  if (await store.get(SEED_KEY, { type: "json" })) { seeded = true; return; }
+  const mark = await store.get(SEED_KEY, { type: "json" });
+  if (mark && mark.source === (seed && seed.exportedAt)) { seeded = true; return; }
   let n = 0;
-  for (const c of COLLECTIONS) {
-    for (const [id, data] of Object.entries((seed && seed[c]) || {})) {
-      if (!ID_RE.test(id)) continue;
-      if (await store.get(`${c}/${id}`, { type: "json" })) continue;
-      await store.setJSON(`${c}/${id}`, data); n++;
-    }
+  for (const [id, data] of Object.entries((seed && seed.responses) || {})) {
+    if (!ID_RE.test(id)) continue;
+    if (await store.get(`responses/${id}`, { type: "json" })) continue;
+    await store.setJSON(`responses/${id}`, data); n++;
   }
   await store.setJSON(SEED_KEY, { at: new Date().toISOString(), loaded: n, source: seed && seed.exportedAt });
   seeded = true;
@@ -96,9 +106,6 @@ export async function handle(req, store) {
     await ensureSeeded(store);
     if (parts[0] === "auth" && req.method === "GET") return json(a);
 
-    if (!a.editConfigured && req.method !== "GET")
-      return json({ error: "EDIT_PASSCODE is not set on this site, so editing is switched off." }, 503);
-
     if (parts[0] === "data") {
       const [, collection, id] = parts;
       if (!COLLECTIONS.has(collection)) return json({ error: "Unknown collection" }, 404);
@@ -107,8 +114,10 @@ export async function handle(req, store) {
         if (!a.view) return json({ error: "View passcode required" }, 401);
         return json({ docs: await listCollection(store, collection) });
       }
+      if (READ_ONLY.has(collection))
+        return json({ error: "MPD actions and supplier responses are recorded on the Claude dashboard." }, 403);
       if (!id || !ID_RE.test(id)) return json({ error: "Invalid record id" }, 400);
-      if (!a.edit) return json({ error: "Edit passcode required" }, 401);
+      if (!a.edit) return json({ error: a.view ? "Edit passcode required" : "View passcode required" }, 401);
       const key = `${collection}/${id}`;
 
       if (req.method === "PUT") {
@@ -147,7 +156,7 @@ export async function handle(req, store) {
         const entries = Object.entries(body[c] || {});
         if (n + entries.length > MAX_RESTORE_DOCS) return json({ error: "Backup has too many records" }, 413);
         for (const [id, data] of entries) {
-          if (!ID_RE.test(id)) { skipped++; continue; }
+          if (READ_ONLY.has(c) || !ID_RE.test(id)) { skipped++; continue; }
           try { checkDoc(data); } catch { skipped++; continue; }
           await store.setJSON(`${c}/${id}`, data); n++;
         }

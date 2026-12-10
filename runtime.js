@@ -6,7 +6,7 @@
  * itself does not need to change.
  *
  *   db        shared records, refreshed every 30 s and straight after every change
- *   user      editing is unlocked with the site's edit passcode; entries are signed with the name you give
+ *   user      anyone can edit unless the site sets EDIT_PASSCODE; entries are signed with the name you give
  *   downloads saves CSV / PDF exports to the computer
  */
 (function () {
@@ -36,7 +36,7 @@
   }
 
   /* ---------- auth state ---------- */
-  let auth = { view: false, edit: false, viewRequired: false, editConfigured: true };
+  let auth = { view: false, edit: false, viewRequired: false, editRequired: false };
   async function checkAuth() { auth = await api("GET", "auth"); return auth; }
 
   /* ---------- db: collections with live-ish snapshots ---------- */
@@ -110,8 +110,9 @@
   /* ---------- user ---------- */
   const user = {
     async canEdit() { return !!auth.edit; },
-    async can(perm) { return perm === "data.write" ? !!auth.edit : false; },
-    async id() { const n = LS.get(K_NAME); return auth.edit && n ? "name:" + n : null; },
+    // MPD actions are recorded on the Claude dashboard only, so the actions log is read-only here.
+    async can(perm) { return false; },
+    async id() { return auth.edit ? "name:" + (LS.get(K_NAME) || "MPD") : null; },
     async profiles(ids) {
       const out = {};
       (ids || []).forEach((i) => { out[i] = { name: String(i).startsWith("name:") ? String(i).slice(5) : "MPD" }; });
@@ -173,7 +174,17 @@
       setTimeout(() => inputs[0] && inputs[0].focus(), 0);
     });
   }
+  async function askName() {
+    await dialog({
+      title: "Your name",
+      text: "Shown as “Entered by” on the MPD action entries you add. Saved in this browser only.",
+      fields: [{ k: "name", l: "Name", v: LS.get(K_NAME), ac: "name" }],
+      ok: "Save",
+      onOk: async ({ name }) => { if (!name) throw new Error("Enter your name."); LS.set(K_NAME, name.slice(0, 80)); location.reload(); },
+    });
+  }
   async function signIn() {
+    if (!auth.editRequired) return askName();
     await dialog({
       title: "Sign in to edit",
       text: "Needed to upload surveys, record MPD actions or clear data. Ask MPD for the edit passcode.",
@@ -184,7 +195,7 @@
         if (!pass) throw new Error("Enter the edit passcode.");
         const prev = LS.get(K_EDIT); LS.set(K_EDIT, pass);
         const a = await checkAuth().catch(() => ({ edit: false }));
-        if (!a.edit) { LS.set(K_EDIT, prev); throw new Error(auth.editConfigured === false ? "Editing is not set up on this site yet (no EDIT_PASSCODE)." : "That passcode is not correct."); }
+        if (!a.edit) { LS.set(K_EDIT, prev); throw new Error("That passcode is not correct."); }
         LS.set(K_NAME, name.slice(0, 80));
         location.reload();
       },
@@ -201,10 +212,10 @@
       const f = inp.files && inp.files[0]; if (!f) return;
       try {
         const body = JSON.parse(await f.text());
-        const n = Object.keys(body.responses || {}).length, m = Object.keys(body.actions || {}).length;
-        if (!confirm(`Restore ${n} survey record(s) and ${m} MPD action entr${m === 1 ? "y" : "ies"} from ${f.name}?\n\nRecords with the same ID are overwritten; other records are kept.`)) return;
+        const n = Object.keys(body.responses || {}).length;
+        if (!confirm(`Restore ${n} survey record(s) from ${f.name}?\n\nRecords with the same ID are overwritten; other records are kept. MPD actions are not restored here: they come from the Claude dashboard.`)) return;
         const r = await api("POST", "restore", body);
-        alert(`Restored ${r.restored} record(s)${r.skipped ? `, skipped ${r.skipped}` : ""}.`);
+        alert(`Restored ${r.restored} survey record(s).`);
         location.reload();
       } catch (e) { alert("Could not restore: " + (e.message || e)); }
     });
@@ -213,7 +224,9 @@
   function mountMenu() {
     const host = document.querySelector("header.top .wrap"); if (!host) return;
     const wrap = el("div", { class: "rt-menu" });
-    const btn = el("button", { type: "button", class: "hbtn", "aria-haspopup": "menu", "aria-expanded": "false" }, auth.edit ? "Signed in: " + (LS.get(K_NAME) || "MPD") + " ▾" : "Sign in to edit");
+    const nm = LS.get(K_NAME);
+    const label = !auth.edit ? "Sign in to edit" : auth.editRequired ? "Signed in: " + (nm || "MPD") + " ▾" : "Data ▾";
+    const btn = el("button", { type: "button", class: "hbtn", "aria-haspopup": "menu", "aria-expanded": "false" }, label);
     let pop = null;
     const closePop = () => { if (pop) { pop.remove(); pop = null; btn.setAttribute("aria-expanded", "false"); } };
     btn.addEventListener("click", (e) => {
@@ -221,10 +234,10 @@
       if (!auth.edit) return signIn();
       if (pop) return closePop();
       pop = el("div", { class: "rt-pop", role: "menu" },
-        el("small", { text: "Signed in as " + (LS.get(K_NAME) || "MPD") }),
+        auth.editRequired ? el("small", { text: "Signed in as " + (nm || "MPD") }) : null,
         el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); backup().catch((er) => alert(er.message)); } }, "Download backup (.json)"),
         el("button", { type: "button", role: "menuitem", onclick: () => { closePop(); restore(); } }, "Restore from backup…"),
-        el("button", { type: "button", role: "menuitem", onclick: signOut }, "Sign out"));
+        auth.editRequired ? el("button", { type: "button", role: "menuitem", onclick: signOut }, "Sign out") : null);
       wrap.append(pop); btn.setAttribute("aria-expanded", "true");
     });
     document.addEventListener("click", (e) => { if (pop && !wrap.contains(e.target)) closePop(); });

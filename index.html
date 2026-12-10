@@ -34,11 +34,11 @@ button,input,select{font:inherit;color:inherit}
 h1,h2,h3{margin:0;text-wrap:balance}
 
 header.top{background:var(--navy);color:var(--on-navy);padding-block:16px 14px}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.titleblock{flex:1 1 260px;min-width:0}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.titleblock{flex:1 1 200px;min-width:0}
 header.top h1{font-size:19px;font-weight:700;letter-spacing:.2px}
 header.top .sub{font-size:12px;opacity:.85;margin-top:2px}
-.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:var(--on-navy);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:var(--on-navy);border-radius:8px;padding:7px 11px;cursor:pointer;font-weight:600;font-size:13px}
 .hbtn:hover{background:rgba(255,255,255,.24)}
 .hbtn.primary{background:var(--go);border-color:var(--go)}
 .hbtn.primary:hover{background:var(--go-hover)}
@@ -157,7 +157,7 @@ td .wrapcell{display:block;max-width:40ch}
 .btn.solid-danger:hover{filter:brightness(1.08)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .tabs{display:flex;gap:4px;padding-top:14px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 6px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--steel)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:var(--text)}}
 :root[data-theme="dark"] .tabs button[aria-selected="true"]{color:var(--text)}
@@ -167,7 +167,7 @@ td .wrapcell{display:block;max-width:40ch}
 .pairgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
 @media (max-width:860px){.pairgrid{grid-template-columns:1fr}}
 .subhead{font-size:12px;text-transform:uppercase;letter-spacing:.35px;color:var(--muted);margin:4px 0 2px}
-.pair{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 6em;gap:12px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
 .pair .pt{display:grid;gap:1px;min-width:0;font-size:13px}.pair .pt small{color:var(--muted);font-size:11.5px}
 .pbars{display:grid;gap:5px;min-width:0}
 .prow{display:grid;grid-template-columns:6.4em minmax(0,1fr) 2.8em;gap:6px;align-items:center}
@@ -177,7 +177,7 @@ td .wrapcell{display:block;max-width:40ch}
 .pgap{display:grid;justify-items:end;font-weight:700;font-variant-numeric:tabular-nums}
 .pgap small{font-size:10.5px;color:var(--muted);font-weight:600}
 .pgap.up,.chg.up{color:var(--good)}.pgap.down,.chg.down{color:var(--bad)}
-@media (max-width:600px){.pair{grid-template-columns:minmax(0,1fr) 3.2em}.pair .pbars{grid-column:1/-1;grid-row:2}}
+@media (max-width:600px){.pair{grid-template-columns:minmax(0,1fr) 6em}.pair .pbars{grid-column:1/-1;grid-row:2}}
 td small.sub{display:block;color:var(--muted);font-size:11px;font-weight:400}
 tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--muted)}
 .vcmp td:first-child{min-width:110px}.vcmp td .wrapcell{max-width:34ch}
@@ -203,6 +203,18 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
 .chk{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:8px}
 .insights{display:grid;gap:6px;margin:0;padding-left:20px;max-width:100ch}
 .delta{display:inline-block;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 13px;font-weight:600;font-size:12.5px;cursor:pointer}
+.subtabs button[aria-pressed="true"]{background:var(--series);border-color:var(--series);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.ctl label{display:grid;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600;min-width:0}
+.ctl select,.ctl input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:inherit;font-size:13px;max-width:260px;min-width:0}
+.ctl fieldset{border:1px solid var(--line);border-radius:10px;padding:6px 12px 12px;margin:0;display:flex;gap:10px;flex-wrap:wrap;align-items:end;min-width:0}
+.ctl legend{font-size:12px;font-weight:700;padding:0 4px;color:var(--text)}
+.pending{color:var(--warn);font-weight:600;font-size:12.5px}
+.mx td,.mx th{white-space:nowrap}.mx td.num{min-width:70px}.mx td .sub{display:block;font-size:11px;color:var(--muted)}
+.mx td.hb{background:var(--bad-bg)}.mx td.hw{background:var(--warn-bg)}.mx td.hg{background:var(--good-bg)}
+.mx th:first-child,.mx td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;white-space:normal;min-width:150px}
 .delta.up{color:var(--good);background:var(--good-bg)}.delta.down{color:var(--bad);background:var(--bad-bg)}.delta.flat{color:var(--muted);background:var(--soft)}
 </style>
 
@@ -214,8 +226,10 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
     </div>
     <button class="hbtn primary" id="upload-btn" type="button" hidden>Upload survey PDFs</button>
     <button class="hbtn" id="exec-btn" type="button" hidden title="Open the executive summary for a month, with PowerPoint export">Executive summary</button>
+    <button class="hbtn" id="xlsx-btn" type="button" hidden title="Excel workbook of the current selection: summary, months, vessels, criteria, surveys, rejections and MPD actions">Export report</button>
     <button class="hbtn" id="export-btn" type="button" hidden>Export CSV</button>
     <button class="hbtn" id="pdf-btn" type="button" hidden>Export PDF</button>
+    <button class="hbtn" id="data-btn" type="button" hidden title="seed-data.json for the GitHub / Netlify copy of this dashboard">Download data file</button>
     <button class="hbtn danger" id="clear-btn" type="button" hidden>Clear all data</button>
   </div>
 </header>
@@ -231,11 +245,16 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
   </section>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard view">
-    <button type="button" role="tab" data-view="delivery" aria-selected="true">Delivery surveys</button>
+    <button type="button" role="tab" data-view="delivery" aria-selected="true">Overview</button>
+    <button type="button" role="tab" data-view="trends" aria-selected="false" tabindex="-1">Trends</button>
+    <button type="button" role="tab" data-view="periods" aria-selected="false" tabindex="-1">Compare periods</button>
+    <button type="button" role="tab" data-view="by" aria-selected="false" tabindex="-1">Surveys by…</button>
+    <button type="button" role="tab" data-view="matrix" aria-selected="false" tabindex="-1">Vessel scores</button>
     <button type="button" role="tab" data-view="analysis" aria-selected="false" tabindex="-1">Analysis</button>
-    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">MPD actions</button>
-    <button type="button" role="tab" data-view="compare" aria-selected="false" tabindex="-1">Comparison with Jun–Aug evaluation</button>
+    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">Action taken</button>
+    <button type="button" role="tab" data-view="compare" aria-selected="false" tabindex="-1">Jun–Aug evaluation</button>
     <button type="button" role="tab" data-view="exec" aria-selected="false" tabindex="-1">Executive summary</button>
+    <button type="button" role="tab" data-view="custom" aria-selected="false" tabindex="-1">Custom summary</button>
   </nav>
   <div class="filters" id="filters">
     <label for="e-month" id="e-month-l" hidden>Month
@@ -529,7 +548,7 @@ function entryView(a,can){const mine=a.by&&a.by===myId;const reps=repliesTo(a);
     h('button',{class:'btn small',type:'button',onclick:()=>setActStatus(a,a.status==='closed'?'open':'closed')},a.status==='closed'?'Reopen':'Mark closed'),
     h('button',{class:'btn small',type:'button',onclick:()=>startEdit(a)},'Edit'),(mine||canEdit)?h('button',{class:'btn small danger',type:'button',onclick:()=>deleteAction(a)},'Delete'):null):null;
   return h('div',{class:'entry'+(a.status==='closed'?' closed':'')},
-    h('div',{class:'entry-h'},h('span',{class:'pill ok',text:'MPD action'}),h('span',{class:'pill '+(a.status==='closed'?'none':'warn'),text:a.status==='closed'?'Closed':'Open'}),
+    h('div',{class:'entry-h'},h('span',{class:'pill ok',text:can?'MPD action':'Action taken'}),h('span',{class:'pill '+(a.status==='closed'?'none':'warn'),text:a.status==='closed'?'Closed':'Open'}),
       h('span',{class:'pill '+(reps.length?'fair':'none'),text:reps.length?plural(reps.length,'supplier response'):'No supplier response recorded'}),
       h('span',{class:'muted',text:`${dfmt(a.date)} · ${a.ddate?'delivery '+dfmt(a.ddate):'general'}`})),
     h('p',{class:'entry-t',text:a.text}),
@@ -552,22 +571,22 @@ function renderActions(main,scope,label){
   const can=canWrite!==false&&!!db;
 
   main.append(h('div',{class:'kpis'},
-    h('div',{class:'kpi hero'+(open.length?' alert':'')},h('span',{class:'lbl',text:'Open MPD actions'}),h('span',{class:'val',text:open.length}),h('span',{class:'note',text:`${mpd.length-open.length} closed · ${mpd.length} in total`})),
-    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Supplier responses recorded'}),h('span',{class:'val',text:`${withResp}/${mpd.length}`}),h('span',{class:'note',text:'MPD actions with a supplier response'})),
-    h('div',{class:'kpi'+(pending.length?' alert':'')},h('span',{class:'lbl',text:'Deliveries awaiting MPD action'}),h('span',{class:'val',text:pending.length}),h('span',{class:'note',text:'flagged High/Medium or with rejections'})),
+    h('div',{class:'kpi hero'+(open.length?' alert':'')},h('span',{class:'lbl',text:can?'Open MPD actions':'Actions still open'}),h('span',{class:'val',text:open.length}),h('span',{class:'note',text:`${mpd.length-open.length} closed · ${mpd.length} in total`})),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Supplier responses recorded'}),h('span',{class:'val',text:`${withResp}/${mpd.length}`}),h('span',{class:'note',text:can?'MPD actions with a supplier response':'actions taken with a supplier response'})),
+    h('div',{class:'kpi'+(pending.length?' alert':'')},h('span',{class:'lbl',text:can?'Deliveries awaiting MPD action':'Deliveries with no action taken'}),h('span',{class:'val',text:pending.length}),h('span',{class:'note',text:'flagged High/Medium or with rejections'})),
     h('div',{class:'kpi'+(ncNoAct?' alert':'')},h('span',{class:'lbl',text:'Rejections without action'}),h('span',{class:'val',text:ncNoAct}),h('span',{class:'note',text:'deliveries with rejection or shortage lines'}))));
 
-  const wc=card('Deliveries awaiting MPD action',pending.length?'An MPD action linked to the delivery clears it from this list':'All flagged deliveries have an MPD action');
+  const wc=card(can?'Deliveries awaiting MPD action':'Deliveries with no action taken yet',pending.length?(can?'An MPD action linked to the delivery clears it from this list':'Cleared once an action is recorded on the Claude dashboard'):'All flagged deliveries have an MPD action');
   if(pending.length){const tb=h('tbody');pending.sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const fl=flagsFor(r).filter(f=>f.p>=2).map(f=>f.t);if((r.nc||[]).length&&!fl.some(t=>/rejection/.test(t)))fl.unshift(plural(r.nc.length,'rejection/shortage line'));
       tb.append(h('tr',null,h('td',null,h('b',{text:r.vessel}),h('small',{class:'sub',text:dfmt(r.date)})),h('td',{class:'num',text:pct(itemScore(r))}),h('td',null,h('ul',{class:'flags'},fl.map(t=>h('li',{text:t})))),
-        h('td',null,can?h('button',{class:'btn small',type:'button',onclick:()=>prefill(r)},'Record action'):'—')))});
-    wc.body.style.padding='0';wc.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'icmp'},h('thead',null,h('tr',null,['Delivery','Score','Why',''].map((l,i)=>h('th',{class:i===1?'num':null,text:l})))),tb)))}
+        can?h('td',null,h('button',{class:'btn small',type:'button',onclick:()=>prefill(r)},'Record action')):null))});
+    wc.body.style.padding='0';wc.body.append(h('div',{class:'tbl-wrap'},h('table',{class:'icmp'},h('thead',null,h('tr',null,(can?['Delivery','Score','Why','']:['Delivery','Score','Why']).map((l,i)=>h('th',{class:i===1?'num':null,text:l})))),tb)))}
   else wc.body.append(h('p',{class:'muted',text:'Nothing is waiting. New flagged deliveries will appear here as surveys are uploaded.'}));
   main.append(wc.el);
 
-  const fc=card(af.editId?'Edit MPD action':'Record an MPD action','Supplier responses are added to an action in the log below');
+  if(can){const fc=card(af.editId?'Edit MPD action':can?'Record an MPD action':'Recording MPD actions',can?'Supplier responses are added to an action in the log below':'Done on the Claude dashboard');
   if(!db)fc.body.append(h('p',{class:'muted',text:'Entries cannot be saved in this view.'}));
-  else if(!can)fc.body.append(h('p',{class:'muted',text:'You are viewing only. Use “Sign in to edit” at the top, with the MPD edit passcode, to add entries.'}));
+  else if(!can)fc.body.append(h('p',{class:'muted',text:'MPD actions and supplier responses are recorded on the Claude dashboard. This log shows the entries from its latest export.'}));
   else{const vD=all.filter(r=>r.vesselKey===af.vessel).sort((a,b)=>b.date.localeCompare(a.date));
     const sel=(id,lbl,opts,val,on)=>h('label',{class:'fld'},h('span',{text:lbl}),h('select',{id,onchange:e=>on(e.target.value)},opts.map(([v,t])=>h('option',{value:v,selected:v===val?true:null,text:t}))));
     const ta=h('textarea',{id:'af-text',rows:'3',maxlength:'2000',placeholder:'What MPD did, e.g. Emailed Wrist about the overripe saba bananas and requested a credit note.',oninput:e=>{af.text=e.target.value}});ta.value=af.text;
@@ -580,15 +599,15 @@ function renderActions(main,scope,label){
       h('div',{class:'factions'},h('button',{class:'btn solid',type:'button',disabled:actBusy?true:null,onclick:saveAction},actBusy?'Saving…':af.editId?'Save changes':'Add MPD action'),
         af.editId?h('button',{class:'btn',type:'button',onclick:()=>{af={...af,editId:null,text:'',ddate:'',status:'open'};actMsg='';render()}},'Cancel edit'):null,
         actMsg?h('span',{class:/^Saved/.test(actMsg)?'okmsg':'errmsg',role:'status',text:actMsg}):null))}
-  main.append(fc.el);
+  main.append(fc.el);}
 
-  const lc=card('Action log by vessel',(vf&&vf!=='all'?vf+' · ':'')+'open actions first, then newest');
+  const lc=card(can?'Action log by vessel':'Action taken by vessel',(vf&&vf!=='all'?vf+' · ':'')+'open actions first, then newest');
   if(mpd.length||orphans.length){
-    lc.body.append(h('div',{class:'factions',style:'margin:0 0 4px'},h('span',{class:'muted',text:'The supplier has no access to this dashboard, so MPD records each supplier response against the MPD action it answers. Use “Add supplier response” on an action.'}),
+    lc.body.append(h('div',{class:'factions',style:'margin:0 0 4px'},h('span',{class:'muted',text:can?'The supplier has no access to this dashboard, so MPD records each supplier response against the MPD action it answers. Use “Add supplier response” on an action.':'Actions taken by MPD and the supplier’s response to each. Recorded on the Claude dashboard; this view is updated from its latest export.'}),
       dl&&dl.save?h('button',{class:'btn small',type:'button',onclick:()=>exportActions(actions.filter(inV))},'Export log (CSV)'):null));
     const byV=new Map();mpd.forEach(a=>{if(!byV.has(a.vessel))byV.set(a.vessel,[]);byV.get(a.vessel).push(a)});orphans.forEach(a=>{if(!byV.has(a.vessel))byV.set(a.vessel,[])});
     [...byV.entries()].sort((a,b)=>b[1].filter(x=>x.status!=='closed').length-a[1].filter(x=>x.status!=='closed').length||a[0].localeCompare(b[0])).forEach(([v,as])=>{
-      const box=h('div',{class:'vlog'},h('div',{class:'vlog-h'},h('b',{text:v}),h('span',{class:'muted',text:`${as.filter(x=>x.status!=='closed').length} open · ${plural(as.length,'MPD action')}`})));
+      const box=h('div',{class:'vlog'},h('div',{class:'vlog-h'},h('b',{text:v}),h('span',{class:'muted',text:`${as.filter(x=>x.status!=='closed').length} open · ${plural(as.length,can?'MPD action':'action')}`})));
       as.sort((a,b)=>(a.status==='closed')-(b.status==='closed')||String(b.date).localeCompare(String(a.date))||String(b.at).localeCompare(String(a.at))).forEach(a=>box.append(entryView(a,can)));
       orphans.filter(x=>x.vessel===v).forEach(x=>box.append(h('div',{class:'entry'},h('div',{class:'entry-h'},h('span',{class:'pill fair',text:'Supplier response'}),h('span',{class:'muted',text:`${dfmt(x.date)} · not linked to an MPD action`})),h('p',{class:'entry-t',text:x.text}),
         can&&((x.by&&x.by===myId)||canEdit)?h('div',{class:'entry-f'},h('small',{class:'muted',text:`Recorded by ${whoName(x.by)}`}),h('button',{class:'btn small danger',type:'button',onclick:()=>deleteAction(x)},'Delete')):null)));
@@ -799,7 +818,7 @@ function setView(v){view=v;document.querySelectorAll('#tabs [role=tab]').forEach
 function render(){const ae=document.activeElement,fid=ae&&ae.id,ss=ae&&'selectionStart' in ae?ae.selectionStart:null;_render();if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus();try{if(ss!=null&&el.setSelectionRange)el.setSelectionRange(ss,ss)}catch(e){}}}}
 /* ---------- Executive summary tab: month vs previous month, PowerPoint export and copy text (same pattern as the Meal Survey dashboard) ---------- */
 const ecrit=t=>critShort(t).replace(/\s*\([^)]*\)/g,'').trim();
-const plabel=k=>{const[y,m]=String(k).split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})};
+const plabel=k=>{if(!/^\d{4}-\d{2}$/.test(String(k)))return String(k);const[y,m]=String(k).split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})};
 function execScope(){return applyFilters(all)}
 function execMonths(){return [...new Set(execScope().map(r=>mkey(r.date)))].filter(Boolean).sort().reverse()}
 function execWho(){const fs=$('#f-supplier').value,fv=$('#f-vessel').value,fp=$('#f-port').value;
@@ -823,24 +842,30 @@ function execData(mk){
   const scope=execScope(),W=execWho();if(!mk)return null;
   const rsM=scope.filter(r=>mkey(r.date)===mk);if(!rsM.length)return null;
   const prev=[...new Set(scope.map(r=>mkey(r.date)))].filter(k=>k<mk).sort();const pk=prev[prev.length-1]||null;
-  const B=summarise(rsM),A=pk?summarise(scope.filter(r=>mkey(r.date)===pk)):null;
-  const who=[W.sup,W.ves,W.port].filter(Boolean).join(' · ')||'Fleet',vName=W.ves;
+  const ms=[...new Set(scope.map(r=>mkey(r.date)))].filter(k=>k<=mk).sort().slice(-12);
+  return summaryCore(rsM,pk?scope.filter(r=>mkey(r.date)===pk):null,{mk,pk,curL:plabel(mk),inCur:'in '+plabel(mk),inPrev:pk?'in '+plabel(pk):'',
+    who:[W.sup,W.ves,W.port].filter(Boolean).join(' · ')||'Fleet',vName:W.ves,unit:'month',period:'month',
+    trend:ms.map(k=>({k,lab:mlabel(k),v:points(scope.filter(r=>mkey(r.date)===k))}))})}
+/* Summary engine shared by the Executive summary (one month) and the Custom summary (any range). */
+function summaryCore(rsM,rsA,o){
+  const mk=o.mk,pk=rsA&&rsA.length?o.pk:null;
+  const B=summarise(rsM),A=pk?summarise(rsA):null;
+  const who=o.who,vName=o.vName;
   const b=band(B.score),fmtD=(d,u)=>(d>0?'+':d<0?'−':'±')+(u?Math.abs(Math.round(d*10)/10)+' '+u:Math.abs(d).toFixed(2));
   // headline
   const hl=[];
-  hl.push(`${plural(B.n,'delivery')} from ${plural(B.vessels.length,'vessel')} ${B.n===1?'was':'were'} surveyed in ${plabel(mk)}. The overall score is ${pct(B.score)}, rated ${b?b.rating:'—'}${A?`, ${Math.abs(B.score-A.score)<1?'about the same as':B.score>A.score?'up from':'down from'} ${pct(A.score)} in ${plabel(pk)}`:''}.`);
+  hl.push(`${plural(B.n,'delivery')} from ${plural(B.vessels.length,'vessel')} ${B.n===1?'was':'were'} surveyed ${o.inCur}. The overall score is ${pct(B.score)}, rated ${b?b.rating:'—'}${A?`, ${Math.abs(B.score-A.score)<1?'about the same as':B.score>A.score?'up from':'down from'} ${pct(A.score)} ${o.inPrev}`:''}.`);
   if(B.crit.length){const lw=B.crit[0],hi=B.crit[B.crit.length-1];hl.push(`Strongest criterion: ${hi.n}. ${ecrit(hi.t).toLowerCase()} (${fmt2(hi.avg)}). Weakest: ${lw.n}. ${ecrit(lw.t).toLowerCase()} (${fmt2(lw.avg)}).`)}
   if(!vName){const bl=B.vessels.filter(v=>v.score<70),fu=B.vessels.filter(v=>v.score>=70&&v.score<85);
     hl.push(bl.length?`${plural(bl.length,'vessel')} scored below 70% (${bl.map(v=>v.name).join(', ')}); ${fu.length} more are in the Acceptable band.`:`No vessel scored below 70%; ${fu.length} of ${B.vessels.length} are in the Acceptable band (70–84%).`)}
   hl.push(B.ncLines?`${plural(B.ncLines,'rejection or shortage line')} logged on ${plural(B.ncR.length,'delivery')} (${[...new Set(B.ncR.map(r=>r.vessel))].join(', ')}).`:'No rejections or shortages were logged.');
   if(B.flagged.length)hl.push(`MPD follow-up recorded on ${B.acted} of ${plural(B.flagged.length,'flagged delivery')}; supplier responses recorded on ${B.resp}.`);
   // trend
-  const ms=[...new Set(scope.map(r=>mkey(r.date)))].filter(k=>k<=mk).sort().slice(-12);
-  const trend=ms.map(k=>({k,lab:mlabel(k),v:points(scope.filter(r=>mkey(r.date)===k))}));
+  const trend=(o.trend||[]).filter(t=>t.v!=null),U=o.unit||'month';
   const trendText=[];
-  if(trend.length>1){const f=trend[0],l=trend[trend.length-1];trendText.push(`Over ${trend.length} months (${plabel(f.k)} to ${plabel(l.k)}) the score moved from ${pct(f.v)} to ${pct(l.v)} (${fmtD(l.v-f.v,'pts')}).`);
-    const best=trend.reduce((a,t)=>t.v>a.v?t:a),worst=trend.reduce((a,t)=>t.v<a.v?t:a);trendText.push(`Highest month: ${plabel(best.k)} (${pct(best.v)}). Lowest: ${plabel(worst.k)} (${pct(worst.v)}).`)}
-  else trendText.push('The trend appears once a second month of deliveries is uploaded.');
+  if(trend.length>1){const f=trend[0],l=trend[trend.length-1];trendText.push(`Over ${plural(trend.length,U)} (${plabel(f.k)} to ${plabel(l.k)}) the score moved from ${pct(f.v)} to ${pct(l.v)} (${fmtD(l.v-f.v,'pts')}).`);
+    const best=trend.reduce((a,t)=>t.v>a.v?t:a),worst=trend.reduce((a,t)=>t.v<a.v?t:a);trendText.push(`Highest ${U}: ${plabel(best.k)} (${pct(best.v)}). Lowest: ${plabel(worst.k)} (${pct(worst.v)}).`)}
+  else trendText.push(o.trendNone||('The trend appears once a second '+U+' of deliveries is uploaded.'));
   // groups & criteria text
   const grpText=[];
   if(A){const mv=B.crit.map(c=>{const p=A.crit.find(x=>x.n===c.n);return p?{c,d:c.avg-p.avg}:null}).filter(Boolean);
@@ -877,13 +902,14 @@ function execData(mk){
   // KPIs
   const chg=(bv,av,unit,inv)=>A&&bv!=null&&av!=null?{d:bv-av,unit,inv}:null;
   const kpi=[{label:(vName||'Fleet')+' score',val:pct(B.score),sub:b?b.rating:'—',chg:chg(B.score,A&&A.score,'pts')},
-    {label:'Deliveries surveyed',val:String(B.n),sub:A?A.n+' in '+plabel(pk):'this month',chg:A?{d:B.n-A.n,unit:'',neutral:true}:null}];
+    {label:'Deliveries surveyed',val:String(B.n),sub:A?A.n+' '+o.inPrev:'this '+(o.period||'month'),chg:A?{d:B.n-A.n,unit:'',neutral:true}:null}];
   if(vName){const lw=B.crit[0];kpi.push({label:'Lowest criterion',val:lw?fmt2(lw.avg):'—',sub:lw?lw.n+'. '+ecrit(lw.t):''})}
   else kpi.push({label:'Vessels below 70%',val:String(bl.length),sub:bl.length?'need formal follow-up':'none need formal follow-up',chg:A?{d:bl.length-A.vessels.filter(v=>v.score<70).length,unit:'',inv:true}:null});
   kpi.push({label:'Rejection lines',val:String(B.ncLines),sub:B.ncLines?`MPD action on ${B.ncR.filter(hasAct).length} of ${B.ncR.length}`:'none logged',chg:A?{d:B.ncLines-A.ncLines,unit:'',inv:true}:null});
   return{mk,pk,A,B,who,vName,kpi,headline:hl,trend,trendText,grpText,vessels,vesselText,rej,actions:act,
     lows:B.crit.slice(0,6).map(c=>({name:c.n+'. '+ecrit(c.t),v:c.avg})),
-    title:'Provision Delivery Feedback – Executive Summary',when:plabel(mk)}}
+    title:o.title||'Provision Delivery Feedback – Executive Summary',deck:o.deck||'Executive Summary',when:o.curL,period:o.period||'month',
+    curTag:o.curTag||'This month',prevTag:o.prevTag||'Previous',trendHint:o.trendHint,trendTitle:o.trendTitle,unitLabel:o.unitLabel,fileKey:o.fileKey||mk,headTitle:o.headTitle,headHint:o.headHint,note:o.note,kind:o.kind||'exec',onVessel:o.onVessel}}
 function execPlain(x){const L=[x.title+' – '+x.when+' – '+x.who,''];
   x.kpi.forEach(k=>L.push(k.label+': '+k.val+(k.chg?' ('+(k.chg.d>0?'+':k.chg.d<0?'−':'±')+Math.abs(Math.round(k.chg.d*10)/10)+(k.chg.unit?' '+k.chg.unit:'')+' vs '+plabel(x.pk)+')':'')+(k.sub&&!k.chg?' – '+k.sub:'')));
   const sec=(t,arr)=>{if(arr&&arr.length){L.push('',t.toUpperCase());arr.forEach(s=>L.push('- '+s))}};
@@ -892,29 +918,31 @@ function execPlain(x){const L=[x.title+' – '+x.when+' – '+x.who,''];
   sec('Recommended actions',x.actions);return L.join('\n')}
 function chip(d,unit,thr,inv,neutral){if(d==null||isNaN(d))return h('span',{class:'fmeta',text:'—'});const dp=!unit&&thr&&thr<.5?2:1,v=+d.toFixed(dp);
   const cls=neutral||Math.abs(d)<thr?'flat':(inv?d<0:d>0)?'up':'down';return h('span',{class:'delta '+cls,text:(v>0?'▲ +':v<0?'▼ −':'± ')+Math.abs(v).toFixed(dp===2?2:(Number.isInteger(v)&&!unit?0:1))+(unit?' '+unit:'')})}
-function execPair(label,sub,a,b,max,fmt,thr,unit){
+function execPair(label,sub,a,b,max,fmt,thr,unit,tags,inv){tags=tags||['Previous','This month'];
   const bar=(cls,v)=>h('div',{class:'track'},h('div',{class:'fill '+cls,style:'width:'+(v==null?0:Math.max(0,Math.min(100,v/max*100)))+'%'}));
   return h('div',{class:'pair'},h('div',{class:'pt'},h('b',{text:label}),sub?h('small',{text:sub}):null),
-    h('div',{class:'pbars'},a!=null?h('div',{class:'prow'},h('span',{class:'ptag',text:'Previous'}),bar('prev',a),h('span',{class:'pv',text:fmt(a)})):null,
-      h('div',{class:'prow'},h('span',{class:'ptag',text:'This month'}),bar('',b),h('span',{class:'pv',text:fmt(b)}))),
-    h('div',{class:'pgap'},a!=null&&b!=null?chip(b-a,unit,thr):h('span',{class:'fmeta',text:'—'})))}
+    h('div',{class:'pbars'},a!=null?h('div',{class:'prow'},h('span',{class:'ptag',text:tags[0]}),bar('prev',a),h('span',{class:'pv',text:fmt(a)})):null,
+      h('div',{class:'prow'},h('span',{class:'ptag',text:tags[1]}),bar('',b),h('span',{class:'pv',text:fmt(b)}))),
+    h('div',{class:'pgap'},a!=null&&b!=null?chip(b-a,unit,thr,inv):h('span',{class:'fmeta',text:'—'})))}
 function renderExec(main){
   const sel=$('#e-month'),cur=sel.value,ms=execMonths();
   sel.replaceChildren(...ms.map(k=>h('option',{value:k,text:plabel(k)})));sel.value=ms.includes(cur)?cur:(ms[0]||'');
   const x=sel.value?execData(sel.value):null;
   if(!x){$('#fmeta').textContent='';main.append(emptyCard('No deliveries for this selection','Pick another month, or clear the Supplier, Vessel or Port filter.',h('button',{class:'btn',type:'button',onclick:clearFilters},'Clear filters')));return}
-  const {A,B}=x,pk=x.pk,prevL=pk?plabel(pk):null;
-  $('#fmeta').textContent=plural(B.n,'delivery')+' in '+x.when+(pk?' · compared with '+prevL:'');
-  const head=card('Executive summary: '+x.who+' · '+x.when,pk?'Compared with '+prevL+', the previous month with deliveries':'No earlier month with deliveries to compare');
+  $('#fmeta').textContent=plural(x.B.n,'delivery')+' in '+x.when+(x.pk?' · compared with '+plabel(x.pk):'');
+  renderSummaryBody(main,x)}
+function renderSummaryBody(main,x){
+  const {A,B}=x,pk=x.pk,prevL=pk?plabel(pk):null,per=x.period||'month';
+  const head=card(x.headTitle||('Executive summary: '+x.who+' · '+x.when),x.headHint||(pk?'Compared with '+prevL+', the previous month with deliveries':'No earlier month with deliveries to compare'));
   const msg=h('span',{class:'fmeta',role:'status'});
   const ppt=dl?h('button',{class:'btn',type:'button',style:'background:var(--navy);border-color:var(--navy);color:#fff',onclick:async e=>{const bt=e.currentTarget;
     if(!window.JSZip){msg.textContent='The PowerPoint writer couldn’t load. Reload the page and try again.';return}
     bt.disabled=true;msg.textContent='Building the PowerPoint…';
-    try{const data=await provPptx(x);await dl.save({filename:'HLM_Provision_Delivery_Executive_Summary_'+x.who.replace(/\W+/g,'_')+'_'+x.mk+'.pptx',data});msg.textContent='Executive summary exported as a PowerPoint for '+x.when+' · '+x.who+'.'}
+    try{const data=await provPptx(x);await dl.save({filename:'HLM_Provision_Delivery_'+(x.kind==='custom'?'Custom':'Executive')+'_Summary_'+x.who.replace(/\W+/g,'_')+'_'+x.fileKey+'.pptx',data});msg.textContent=(x.kind==='custom'?'Custom':'Executive')+' summary exported as a PowerPoint for '+x.when+' · '+x.who+'.'}
     catch(err){msg.textContent=err&&err.code==='declined'?'':'The PowerPoint couldn’t be exported. Please try again.'}finally{bt.disabled=false}}},'Export PowerPoint'):null;
   const copy=h('button',{class:'btn',type:'button',onclick:async()=>{try{await navigator.clipboard.writeText(execPlain(x));msg.textContent='Summary text copied. Paste it into an email or document.'}
     catch(e){msg.textContent='Copying isn’t allowed here. Select the text on the page and copy it instead.'}}},'Copy summary text');
-  head.body.append(h('div',{class:'row',style:'margin-bottom:12px'},ppt,copy,h('span',{class:'fmeta',text:'Uses the month above and the Supplier, Vessel and Port filters.'}),msg));
+  head.body.append(h('div',{class:'row',style:'margin-bottom:12px'},ppt,copy,h('span',{class:'fmeta',text:x.note||'Uses the month above and the Supplier, Vessel and Port filters.'}),msg));
   head.body.append(h('ul',{class:'insights'},x.headline.map(t=>h('li',{text:t}))));
   const rows=[['Overall score',pct(B.score),A?pct(A.score):'—',A?chip(B.score-A.score,'pts',1):null],
     ['Rating band',(band(B.score)||{}).rating||'—',A?(band(A.score)||{}).rating||'—':'—',null],
@@ -936,19 +964,19 @@ function renderExec(main){
   const bl=arr=>arr&&arr.length?h('ul',{class:'insights',style:'margin-top:12px'},arr.map(t=>h('li',{text:t}))):h('p',{class:'fmeta',style:'margin:12px 0 0',text:'Nothing to report for this selection.'});
   const g=h('div',{class:'grid2'});
   // trend
-  const tc=card('Score trend','Overall score by delivery month, up to '+x.when);
-  if(x.trend.length>1)x.trend.forEach(t=>tc.body.append(hbar(plabel(t.k),t.k===x.mk?'selected month':(band(t.v)||{}).rating,t.v,100,pct(t.v),t.v<70)));
+  const tc=card('Score trend',x.trendHint||('Overall score by delivery month, up to '+x.when));
+  if(x.trend.length>1)x.trend.forEach(t=>tc.body.append(hbar(plabel(t.k),t.k===x.mk?'selected '+per:(band(t.v)||{}).rating,t.v,100,pct(t.v),t.v<70)));
   tc.body.append(bl(x.trendText));g.append(tc.el);
   // groups
   const gc=card('Product quality and delivery',A?'Average out of 5 · '+x.when+' vs '+prevL:'Average out of 5');
   const gp=[['Product quality','criteria 1–6',A&&A.pq,B.pq],['Delivery performance','criteria 7–14',A&&A.dp,B.dp]];
   if(B.sc!=null)gp.push(['Section C additional feedback','unscored · '+plural(B.scN,'survey'),A&&A.sc,B.sc]);
-  gp.forEach(([n,s,a,bb])=>gc.body.append(execPair(n,s,A?a:null,bb,5,fmt2,.1,'')));
+  gp.forEach(([n,s,a,bb])=>gc.body.append(execPair(n,s,A?a:null,bb,5,fmt2,.1,'',[x.prevTag,x.curTag])));
   gc.body.append(bl(x.grpText));g.append(gc.el);
   // vessels or lowest criteria
   if(!x.vName){const vc=card('Vessels','Score by vessel, '+x.when+' · red below 70% · click a vessel for its own summary');
     x.vessels.forEach(v=>{const el=hbar(v.name,(band(v.v)||{}).rating+(v.n>1?' · '+plural(v.n,'delivery'):''),v.v,100,pct(v.v),v.v<70);el.style.cursor='pointer';
-      el.addEventListener('click',()=>{$('#f-vessel').value=v.key;render();setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),0)});vc.body.append(el)});
+      el.addEventListener('click',()=>{if(x.onVessel){x.onVessel(v.key);return}$('#f-vessel').value=v.key;render();setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),0)});vc.body.append(el)});
     vc.body.append(bl(x.vesselText));g.append(vc.el)}
   const lc=card('Lowest-rated criteria',x.when+' · average out of 5');
   x.lows.forEach(o=>lc.body.append(hbar(o.name,null,o.v,5,fmt2(o.v),o.v<3.5)));
@@ -969,10 +997,10 @@ function renderExec(main){
   if(x.rej.length)rc.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:'Vessel'}),h('th',{text:'Item'}),h('th',{text:'MPD action'}),h('th',{text:'Supplier response'}))),
     h('tbody',null,x.rej.map(r=>h('tr',null,h('td',null,h('b',{text:r.vessel}),h('small',{class:'sub',text:dfmt(r.date)})),h('td',null,h('span',{class:'wrapcell',text:r.item+(r.issue?' – '+r.issue:'')})),
       h('td',null,h('span',{class:'pill '+(r.act?'ok':'warn'),text:r.act?'Recorded':'None'})),h('td',null,h('span',{class:'pill '+(r.resp?'ok':'none'),text:r.resp?'Recorded':'None'}))))))));
-  else rc.body.append(h('p',{class:'fmeta',style:'margin:0',text:'No rejections or shortages were logged this month.'}));
+  else rc.body.append(h('p',{class:'fmeta',style:'margin:0',text:'No rejections or shortages were logged this '+per+'.'}));
   g.append(rc.el);
   // recommended actions
-  const ac=card('Recommended actions','Generated from this month’s results');ac.body.append(h('ol',{class:'findings'},x.actions.map(t=>h('li',{text:t}))));g.append(ac.el);
+  const ac=card('Recommended actions','Generated from this '+per+'’s results');ac.body.append(h('ol',{class:'findings'},x.actions.map(t=>h('li',{text:t}))));g.append(ac.el);
   main.append(g);
 }
 async function provPptx(x){
@@ -1013,16 +1041,16 @@ async function provPptx(x){
   const slides=[];let k=1;
   /* 1 title */
   slides.push(shape(0,0,W,H,{fill:NAVY})+shape(60,300,120,4,{fill:STEEL})+text(60,150,W-120,80,[{t:'Provision Delivery Feedback',sz:38,b:true,c:'FFFFFF'}])
-    +text(60,228,W-120,40,[{t:'Executive Summary',sz:26,c:'D9E2F0'}])+text(60,320,W-120,70,[{t:x.when+' · '+x.who,sz:16,c:'FFFFFF',after:4},{t:'Hong Lam Marine · Marine Personnel Department · prepared '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),sz:12,c:'D9E2F0'}]));
+    +text(60,228,W-120,40,[{t:x.deck||'Executive Summary',sz:26,c:'D9E2F0'}])+text(60,320,W-120,70,[{t:x.when+' · '+x.who,sz:16,c:'FFFFFF',after:4},{t:'Hong Lam Marine · Marine Personnel Department · prepared '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),sz:12,c:'D9E2F0'}]));
   /* 2 key figures */
-  {k++;let o=header('Key figures',x.when+(x.pk?' compared with '+plabel(x.pk):' (no earlier month to compare)'));const tw=(W-60-3*14)/4;
+  {k++;let o=header('Key figures',x.when+(x.pk?' compared with '+plabel(x.pk):' (no earlier '+(x.period||'month')+' to compare)'));const tw=(W-60-3*14)/4;
     x.kpi.slice(0,4).forEach((kp,i)=>{const x0=30+i*(tw+14),c=kp.chg;let ch=kp.sub||'',col=MUTED;
       if(c){const good=c.inv?c.d<0:c.d>0,bad=c.inv?c.d>0:c.d<0;ch=(c.d>0?'▲ +':c.d<0?'▼ −':'± ')+Math.abs(Math.round(c.d*10)/10)+(c.unit?' '+c.unit:'')+' vs '+plabel(x.pk);col=c.neutral||Math.abs(c.d)<(c.unit==='pts'?1:.5)?MUTED:good?'2E7D32':bad?'C62828':MUTED}
       o+=shape(x0,84,tw,118,{fill:'FFFFFF',line:LINE})+text(x0+14,94,tw-28,16,[{t:kp.label,sz:11,b:true,c:MUTED}])
         +text(x0+14,112,tw-28,44,[{t:kp.val,sz:kp.val.length>8?20:30,b:true,c:i===0?bandHex(x.B.score):INK}])+text(x0+14,158,tw-28,40,[{t:ch,sz:10,c:col}])});
     o+=card(30,218,W-60,H-218-34,'Summary')+text(44,242,W-88,H-242-44,bullets(x.headline.slice(0,6)));slides.push(o+footer(k))}
   /* 3 trend */
-  k++;slides.push(chartSlide('Score trend','Overall score by delivery month'+(x.trend.length>1?', '+plabel(x.trend[0].k)+' to '+x.when:''),'Score % by delivery month (bar colour = rating band)',
+  k++;slides.push(chartSlide('Score trend',(x.trendTitle||'Overall score by delivery month')+(x.trend.length>1?', '+plabel(x.trend[0].k)+' to '+plabel(x.trend[x.trend.length-1].k):''),'Score % by '+(x.unitLabel||'delivery month')+' (bar colour = rating band)',
     columns(48,124,500,H-124-52,x.trend),null,x.trendText,k));
   /* 4 groups */
   {k++;const rows=[{name:'Product quality',a:x.A?x.A.pq:null,b:x.B.pq},{name:'Delivery performance',a:x.A?x.A.dp:null,b:x.B.dp}];if(x.B.sc!=null)rows.push({name:'Section C (unscored)',a:x.A?x.A.sc:null,b:x.B.sc});
@@ -1038,7 +1066,7 @@ async function provPptx(x){
   /* 7 rejections and follow-up */
   {k++;let o=header('Rejections and MPD follow-up',x.when+' · '+x.who)+card(30,80,W-60,H-80-34,x.rej.length?x.rej.length+' rejection or shortage line'+(x.rej.length===1?'':'s'):'Rejections');
     const lines=x.rej.slice(0,12).map(r=>({runs:[{t:r.vessel+' ('+dfmt(r.date)+'): ',b:true,sz:11},{t:r.item+(r.issue?' – '+r.issue:''),sz:11},{t:'   MPD action: '+(r.act?'recorded':'none')+' · supplier response: '+(r.resp?'recorded':'none'),sz:10,c:r.act?MUTED:'C62828'}],bullet:true,after:6}));
-    o+=text(44,106,W-88,H-106-48,lines.length?lines:[{t:'No rejections or shortages were logged this month.',sz:12,c:MUTED}]);slides.push(o+footer(k))}
+    o+=text(44,106,W-88,H-106-48,lines.length?lines:[{t:'No rejections or shortages were logged this '+(x.period||'month')+'.',sz:12,c:MUTED}]);slides.push(o+footer(k))}
   /* 8 actions */
   {k++;let o=header('Recommended actions',x.when+' · '+x.who)+card(30,80,W-60,H-80-34,'Actions')+text(44,106,W-88,H-106-48,bullets(x.actions.slice(0,9)));slides.push(o+footer(k))}
   /* package */
@@ -1072,13 +1100,17 @@ function _render(){
   refreshFilters();
   const fs=$('#f-supplier').value,fv=$('#f-vessel').value,fp=$('#f-port').value;
   $('#f-clear').hidden=!(fs||fv||fp||$('#f-period').value!=='all');
-  $('#exec-btn').hidden=!all.length||view==='exec';$('#e-month-l').hidden=view!=='exec';$('#f-period-l').hidden=view==='exec';
+  $('#exec-btn').hidden=true;$('#e-month-l').hidden=view!=='exec';$('#f-period-l').hidden=view==='exec'||view==='periods'||view==='custom';
+  $('#xlsx-btn').hidden=!all.length;$('#data-btn').hidden=!all.length;
+  ['#f-supplier','#f-vessel','#f-port'].forEach(id=>{$(id).closest('label').hidden=view==='custom'});if(view==='custom')$('#f-clear').hidden=true;
   if(!loaded){main.append(emptyCard('Loading survey results…','Supplier scores, criteria averages, trends, rejected items and crew comments appear here once survey PDFs are uploaded.'));return}
   if(db===null){main.append(emptyCard('Results can’t be loaded in this view','Open this dashboard while signed in to Claude with your HLM account.'));return}
   if(!all.length){
     main.append(emptyCard('No survey results yet',canEdit?'Click Upload survey PDFs and drop in the PDFs attached to the vessels’ Provision Delivery Feedback Survey emails (or a zip of them). Each survey is read automatically and duplicates are skipped.':'Results appear here once the Marine Personnel Department uploads them.',canEdit?h('button',{class:'btn',type:'button',onclick:()=>showUpload(true)},'Upload survey PDFs'):null));
     $('#fmeta').textContent='';return}
   if(view==='exec'){renderExec(main);return}
+  if(view==='custom'){renderCustom(main);return}
+  if(view==='periods'){renderPeriods(main);return}
   const period=inPeriod();
   const scope=applyFilters(period);
   const supName=fs?((all.find(r=>r.supplierKey===fs)||{}).supplier):null;
@@ -1090,6 +1122,9 @@ function _render(){
   if(view==='compare'){renderCompare(main,scope,label);return}
   if(view==='analysis'){renderAnalysis(main,scope,label);return}
   if(view==='actions'){renderActions(main,scope,label);return}
+  if(view==='trends'){renderTrends(main,scope,label);return}
+  if(view==='by'){renderBy(main,scope,label);return}
+  if(view==='matrix'){renderMatrix(main,scope,label);return}
 
   // KPIs
   const supStats=byKey(applyFilters(period,'supplier'),'supplierKey','supplier');
@@ -1481,6 +1516,380 @@ $('#export-btn').addEventListener('click',async()=>{
   try{await dl.save({filename:'HLM_Provision_Delivery_Results_'+new Date().toISOString().slice(0,10)+'.csv',data:csv});toast('Exported.')}
   catch(e){if(!e||e.code!=='declined')toast('Couldn’t export the file.')}});
 
+/* ====================== Tabs matching the MPD Launch Usage Dashboard: Trends, Compare periods, Surveys by…, Vessel scores, Custom summary ====================== */
+const isoD=d=>d.toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return isoD(x)};
+const addMonths=(d,n)=>{const x=new Date(d.slice(0,7)+'-01T00:00:00Z');x.setUTCMonth(x.getUTCMonth()+n);return isoD(x)};
+const monthEnd=d=>addDays(addMonths(d,1),-1);
+const wkey=d=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return isoD(x)};
+const qkey=d=>d.slice(0,4)+'-Q'+(Math.floor((+d.slice(5,7)-1)/3)+1);
+const dlab=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const dshort=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const mname=k=>new Date(k+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});
+const dayDiff=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5);
+const isMonthRange=(a,b)=>a.slice(8)==='01'&&b===monthEnd(b);
+function rangeLab(a,b){if(!a||!b)return 'All dates';if(a===b)return dlab(a);const sy=a.slice(0,4)===b.slice(0,4);
+  if(isMonthRange(a,b)){if(a.slice(0,7)===b.slice(0,7))return plabel(a.slice(0,7));return (sy?mname(a.slice(0,7)):plabel(a.slice(0,7)))+' – '+plabel(b.slice(0,7))}
+  return (sy?dshort(a):dlab(a))+' – '+dlab(b)}
+const sgn=(d,u,dp)=>d==null||isNaN(d)?'—':(d>0?'+':d<0?'−':'±')+Math.abs(d).toFixed(dp==null?1:dp)+(u?' '+u:'');
+function bucketKey(d,u){return u==='week'?wkey(d):u==='quarter'?qkey(d):mkey(d)}
+function bucketLab(k,u){return u==='week'?dshort(k):u==='quarter'?k.replace('-',' '):mlabel(k)}
+function bucketLong(k,u){return u==='week'?'Week of '+dlab(k):u==='quarter'?k.replace('-',' '):plabel(k)}
+function seqKeys(a,b,u){const out=[];if(!a||!b)return out;let d=u==='week'?wkey(a):a,g=0;
+  while(d<=b&&g++<6000){const k=bucketKey(d,u);if(out[out.length-1]!==k)out.push(k);d=u==='week'?addDays(d,7):addMonths(d,1)}return out}
+const bandColor=v=>{const b=band(v);return b?'var(--'+({ok:'good',fair:'fair',warn:'warn',bad:'bad'}[b.cls])+')':'var(--context)'};
+function rankGroup(r){const t=' '+String(r||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
+  if(/ (master|captain|capt) /.test(t))return 'Master';
+  if(/ chief (cook|ck) | ch cook | c cook | chief cook/.test(t))return 'Chief Cook';
+  if(/ (chief officer|chief mate|c o|ch off\w*|co) /.test(t))return 'Chief Officer';
+  if(/ (2nd|second|3rd|third|2|3) (officer|mate|off) | (2o|3o|2 o|3 o) /.test(t))return '2nd / 3rd Officer';
+  if(/ (cook|messman|mess man|steward|galley) /.test(t))return 'Cook / Messman';
+  if(/engineer/.test(t))return 'Engineer';
+  return t.trim()?'Other':'Not stated'}
+const KF={vessel:r=>[r.vesselKey,r.vessel],supplier:r=>[r.supplierKey,r.supplier],port:r=>[r.portKey||'-',r.port||'Not stated'],rank:r=>{const g=rankGroup(r.rank);return[g,g]}};
+
+/* measures used by Compare periods, Vessel scores and the Excel report */
+function measures(rs,from,to){
+  let lo=0,cnt=0;rs.forEach(r=>(r.items||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5){cnt++;if(v<=2)lo++}}));
+  let et=0,en=0;rs.filter(hasExtra).forEach(r=>(r.extra||[]).forEach(i=>{const v=+i.v;if(v>=1&&v<=5){et+=v;en++}}));
+  const days=from&&to?dayDiff(from,to)+1:null;
+  return{n:rs.length,vessels:new Set(rs.map(r=>r.vesselKey).filter(k=>k!==NOT_STATED)).size,score:points(rs),pq:avgOf(rs,i=>+i.n<=6),dp:avgOf(rs,i=>+i.n>=7),sc:en?et/en:null,
+    lowPct:cnt?lo/cnt*100:null,nc:ncCount(rs),ncDel:rs.filter(r=>(r.nc||[]).length).length,below:rs.filter(r=>{const p=points([r]);return p!=null&&p<70}).length,
+    acted:rs.filter(hasAct).length,perWeek:days?rs.length/(days/7):null}}
+// [key, label, kind, neutral?]  kinds: count, pct, avg, rate; ending in Inv = lower is better
+const MEAS=[['n','Surveys','count',1],['vessels','Vessels reporting','count',1],['score','Overall score','pct'],['pq','Product quality (average out of 5)','avg'],['dp','Delivery performance (average out of 5)','avg'],
+  ['sc','Section C, unscored (average out of 5)','avg'],['lowPct','Ratings of 1 or 2 (share of all ratings)','pctInv'],['nc','Rejection or shortage lines','countInv'],['ncDel','Deliveries with rejections','countInv'],
+  ['below','Deliveries below 70%','countInv'],['acted','Deliveries with MPD action recorded','count'],['perWeek','Surveys per week','rate',1]];
+const mfmt=(kind,v)=>v==null?'—':kind.startsWith('pct')?pct(v):kind==='avg'?fmt2(v):kind==='rate'?fmt1(v):String(v);
+function mchip(kind,neutral,a,b){if(a==null||b==null)return null;const p=kind.startsWith('pct');
+  return chip(b-a,p?'pts':'',kind==='avg'?.1:.5,/Inv$/.test(kind),!!neutral)}
+
+/* generic SVG chart: line or (grouped) bar, with hover tooltip and a table fallback */
+function niceStep(r){const raw=(r||1)/5,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p}
+function svgChart(o){
+  const labels=o.labels,S=o.series,n=labels.length,wrap=h('div',{class:'chart'}),tl=o.tipLabels||labels;
+  if(!n||!S.some(se=>se.vals.some(v=>v!=null))){wrap.append(h('p',{class:'muted',style:'margin:0',text:o.empty||'No data for this selection.'}));return wrap}
+  const W=560,H=o.h||220,L=44,R=14,T=14,B=30,iw=W-L-R,ih=H-T-B,bar=o.type==='bar',slot=iw/n;
+  const vals=S.flatMap(x=>x.vals).filter(v=>v!=null&&isFinite(v));
+  const lo=o.min!=null?o.min:0;let hi=o.max;if(hi==null){const mx=Math.max(...vals,lo+(o.floorMax||(o.fmt?1:4)));const st0=o.fmt?niceStep(mx-lo):Math.max(1,niceStep(mx-lo));hi=lo+Math.ceil((mx-lo)/st0)*st0}
+  const st=o.step||(o.fmt?niceStep(hi-lo):Math.max(1,niceStep(hi-lo))),fmt=o.fmt||(v=>String(Math.round(v)));
+  const X=i=>bar?L+slot*(i+.5):(n===1?L+iw/2:L+i*iw/(n-1)),Y=v=>T+ih-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*ih;
+  const svg=s('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||'Chart'});
+  for(let v=lo;v<=hi+1e-9;v+=st){svg.append(s('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1}));
+    const t=s('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'});t.textContent=(o.axisFmt||fmt)(Math.round(v*100)/100);svg.append(t)}
+  (o.refs||[]).forEach(([v,l])=>{if(v<lo||v>hi)return;svg.append(s('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--muted)','stroke-dasharray':'3 4','stroke-width':1,opacity:.7}));
+    const t=s('text',{x:W-R,y:Y(v)-4,'text-anchor':'end','font-size':10,fill:'var(--muted)'});t.textContent=l;svg.append(t)});
+  const stepL=Math.ceil(n/(o.maxLabels||8));
+  labels.forEach((lb,i)=>{if(i%stepL&&i!==n-1)return;const t=s('text',{x:X(i),y:H-9,'text-anchor':'middle','font-size':11,fill:'var(--muted)'});t.textContent=lb;svg.append(t)});
+  if(bar){const gw=Math.min(slot*.72,S.length*34),bw=gw/S.length;
+    S.forEach((se,j)=>se.vals.forEach((v,i)=>{if(v==null)return;const x=L+slot*i+(slot-gw)/2+j*bw,y=Y(v);
+      svg.append(s('rect',{x:x+1,y,width:Math.max(1,bw-2),height:Math.max(0,T+ih-y),rx:3,fill:se.colorOf?se.colorOf(v,i):(se.color||'var(--series)')}))}))}
+  else S.forEach(se=>{let d='';se.vals.forEach((v,i)=>{if(v==null)return;d+=(d&&se.vals[i-1]!=null?'L':'M')+X(i)+','+Y(v)});
+    svg.append(s('path',{d,fill:'none',stroke:se.color||'var(--series)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    if(n<=40)se.vals.forEach((v,i)=>{if(v!=null)svg.append(s('circle',{cx:X(i),cy:Y(v),r:3.5,fill:se.color||'var(--series)',stroke:'var(--surface)','stroke-width':2}))})});
+  const cross=s('line',{y1:T,y2:T+ih,stroke:'var(--muted)','stroke-width':1,opacity:0});svg.append(cross);
+  const hit=s('rect',{x:L,y:T,width:iw,height:ih,fill:'transparent',tabindex:0});svg.append(hit);
+  const tip=h('div',{class:'tip',hidden:true});let fi=n-1;
+  const idx=x=>bar?Math.floor((x-L)/slot):Math.round((x-L)/iw*Math.max(1,n-1));
+  function show(i){const x=X(i);cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('opacity',bar?0:.5);
+    tip.replaceChildren(h('div',{class:'h',text:tl[i]}),...S.map(se=>h('div',{class:'r'},h('span',null,h('i',{style:'background:'+(se.color||'var(--series)')}),' '+(se.name||'')),h('b',{text:se.vals[i]==null?'—':fmt(se.vals[i])}))));
+    tip.hidden=false;const bw=wrap.clientWidth,px=x/W*bw;tip.style.left=Math.min(Math.max(0,px+12),Math.max(0,bw-190))+'px';tip.style.top='8px'}
+  const hide=()=>{tip.hidden=true;cross.setAttribute('opacity',0)};
+  hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();fi=Math.max(0,Math.min(n-1,idx((e.clientX-r.left)/r.width*W)));show(fi)});
+  hit.addEventListener('pointerleave',hide);hit.addEventListener('focus',()=>show(fi));hit.addEventListener('blur',hide);
+  hit.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){fi=Math.max(0,fi-1);show(fi)}if(e.key==='ArrowRight'){fi=Math.min(n-1,fi+1);show(fi)}});
+  if(S.length>1)wrap.append(h('div',{class:'legend'},S.map(se=>h('span',null,h('i',{style:'height:8px;background:'+(se.color||'var(--series)')}),se.name))));
+  wrap.append(svg,tip);
+  wrap.append(h('details',{style:'margin-top:8px;font-size:12.5px'},h('summary',{style:'cursor:pointer;color:var(--muted)'},'Show as table'),
+    h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:o.xName||'Period'}),S.map(se=>h('th',{class:'num',text:se.name||'Value'})))),
+      h('tbody',null,labels.map((lb,i)=>h('tr',null,h('td',{text:tl[i]}),S.map(se=>h('td',{class:'num',text:se.vals[i]==null?'—':fmt(se.vals[i])})))))))));
+  return wrap}
+function subtabs(list,cur,set,id){return h('div',{class:'subtabs',role:'group','aria-label':'Breakdown'},list.map(([v,t])=>h('button',{type:'button',id:id+'-'+v,'aria-pressed':cur===v?'true':'false',onclick:()=>{set(v);render()}},t)))}
+function selCtl(id,lab,cur,list,on){return h('label',{for:id},lab,h('select',{id,onchange:e=>{on(e.target.value);render()}},list.map(([v,t])=>h('option',{value:v,text:t,selected:cur===v}))))}
+function dateCtl(id,lab,cur,on){return h('label',{for:id},lab,h('input',{id,type:'date',value:cur||'',onchange:e=>{if(!e.target.value)return;on(e.target.value);render()}}))}
+
+/* ---------- Trends ---------- */
+function renderTrends(main,scope,label){
+  const ds=scope.map(r=>r.date).sort(),d0=ds[0],d1=ds[ds.length-1];
+  const ms=seqKeys(d0,d1,'month'),ws=seqKeys(d0,d1,'week');
+  const gM=new Map(ms.map(k=>[k,[]])),gW=new Map(ws.map(k=>[k,[]]));
+  scope.forEach(r=>{(gM.get(mkey(r.date))||[]).push(r);(gW.get(wkey(r.date))||[]).push(r)});
+  const M=ms.map(k=>({k,rs:gM.get(k),m:measures(gM.get(k))})),Wk=ws.map(k=>({k,rs:gW.get(k)}));
+  const lag=scope.map(r=>r.at?dayDiff(r.date,String(r.at).slice(0,10)):null).filter(v=>v!=null&&v>=0);
+  const kt=[],filled=M.filter(x=>x.rs.length);
+  if(filled.length>=2){const a=filled[filled.length-2],b=filled[filled.length-1];
+    kt.push(`${plabel(b.k)}: ${plural(b.m.n,'survey')} with an overall score of ${pct(b.m.score)}, against ${pct(a.m.score)} from ${plural(a.m.n,'survey')} in ${plabel(a.k)} (${sgn(b.m.score-a.m.score,'pts')}).`);
+    const best=filled.reduce((p,x)=>x.m.score>p.m.score?x:p),worst=filled.reduce((p,x)=>x.m.score<p.m.score?x:p);
+    if(filled.length>2)kt.push(`Highest month: ${plabel(best.k)} (${pct(best.m.score)}). Lowest: ${plabel(worst.k)} (${pct(worst.m.score)}).`);
+    kt.push(`Product quality averaged ${fmt2(b.m.pq)} and delivery performance ${fmt2(b.m.dp)} out of 5 in ${plabel(b.k)} (${sgn(b.m.pq-a.m.pq,'',2)} and ${sgn(b.m.dp-a.m.dp,'',2)} on ${plabel(a.k)}).`);
+    kt.push(`Rejection or shortage lines: ${b.m.nc} in ${plabel(b.k)} against ${a.m.nc} in ${plabel(a.k)}. Ratings of 1 or 2: ${pct(b.m.lowPct)} against ${pct(a.m.lowPct)}.`)}
+  else if(filled.length===1){const b=filled[0];kt.push(`All ${plural(b.m.n,'survey')} in this selection are from ${plabel(b.k)}, with an overall score of ${pct(b.m.score)}. Month-on-month trends appear once a second month is uploaded.`)}
+  const busy=Wk.reduce((p,x)=>x.rs.length>p.rs.length?x:p,Wk[0]);if(busy&&busy.rs.length)kt.push(`Busiest week: the week of ${dlab(busy.k)} with ${plural(busy.rs.length,'survey')} (${Wk.length>1?'average '+fmt1(scope.length/Wk.length)+' a week':'one week of deliveries'}).`);
+  if(lag.length){const so=lag.slice().sort((a,b)=>a-b),med=so[Math.floor(so.length/2)];kt.push(`Surveys are typically submitted ${med?plural(med,'day'):'the same day'} after delivery (median); ${lag.filter(v=>v>7).length} of ${lag.length} took more than a week.`)}
+  const kc=card('Key trends',label+' · '+rangeLab(d0,d1));kc.body.append(h('ul',{class:'insights'},kt.map(t=>h('li',{text:t}))));main.append(kc.el);
+  const g=h('div',{class:'grid2'}),add=(t,hint,el)=>{const c=card(t,hint);c.body.append(el);g.append(c.el)};
+  const ML=M.map(x=>mlabel(x.k)),MT=M.map(x=>plabel(x.k)),lineOrBar=ML.length>1?'line':'bar';
+  add('Score by month','Overall score by delivery month · bar colour shows the rating band',svgChart({labels:ML,tipLabels:MT,type:'bar',series:[{name:'Overall score',vals:M.map(x=>x.m.score),colorOf:bandColor}],min:0,max:100,step:20,fmt:pct,axisFmt:v=>v+'%',refs:[[85,'Satisfactory ≥85%'],[70,'Acceptable ≥70%']],xName:'Month',aria:'Overall score by month'}));
+  const gs=[{name:'Product quality',vals:M.map(x=>x.m.pq),color:'var(--series)'},{name:'Delivery performance',vals:M.map(x=>x.m.dp),color:'var(--context)'}];
+  if(M.some(x=>x.m.sc!=null))gs.push({name:'Section C (unscored)',vals:M.map(x=>x.m.sc),color:'var(--warn)'});
+  add('Product quality and delivery by month','Average rating out of 5',svgChart({labels:ML,tipLabels:MT,type:lineOrBar,series:gs,min:0,max:5,step:1,fmt:fmt2,axisFmt:String,xName:'Month',aria:'Product quality and delivery performance by month'}));
+  add('Surveys by month','Delivery surveys received, by delivery month',svgChart({labels:ML,tipLabels:MT,type:'bar',series:[{name:'Surveys',vals:M.map(x=>x.m.n)}],xName:'Month',aria:'Surveys by month'}));
+  const WL=Wk.map(x=>dshort(x.k)),WT=Wk.map(x=>bucketLong(x.k,'week'));
+  add('Surveys by week','By week of delivery, Monday to Sunday',svgChart({labels:WL,tipLabels:WT,type:'bar',series:[{name:'Surveys',vals:Wk.map(x=>x.rs.length)}],xName:'Week',aria:'Surveys by week'}));
+  let cum=0;add('Cumulative surveys','Running total by week of delivery',svgChart({labels:WL,tipLabels:WT,type:Wk.length>1?'line':'bar',series:[{name:'Total surveys',vals:Wk.map(x=>cum+=x.rs.length)}],xName:'Week',aria:'Cumulative surveys'}));
+  add('Rejections by month','Rejection or shortage lines, and deliveries with at least one',svgChart({labels:ML,tipLabels:MT,type:'bar',series:[{name:'Rejection lines',vals:M.map(x=>x.m.nc),color:'var(--bad)'},{name:'Deliveries with rejections',vals:M.map(x=>x.m.ncDel),color:'var(--context)'}],xName:'Month',aria:'Rejections by month'}));
+  add('Low ratings by month','Share of all ratings that were 1 or 2',svgChart({labels:ML,tipLabels:MT,type:lineOrBar,series:[{name:'Ratings of 1 or 2',vals:M.map(x=>x.m.lowPct),color:'var(--warn)'}],min:0,floorMax:10,fmt:pct,axisFmt:v=>v+'%',xName:'Month',aria:'Low ratings by month'}));
+  const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],dw=DOW.map(()=>[]);scope.forEach(r=>dw[(new Date(r.date+'T00:00:00Z').getUTCDay()+6)%7].push(r));
+  add('Deliveries by day of week','Surveys by the weekday of delivery',svgChart({labels:DOW,tipLabels:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],type:'bar',series:[{name:'Surveys',vals:dw.map(x=>x.length)},{name:'Score',vals:dw.map(x=>x.length?points(x):null),hide:1}].filter(x=>!x.hide),xName:'Day',aria:'Deliveries by day of week'}));
+  const BK=[['Same day',0,0],['1–3 days',1,3],['4–7 days',4,7],['8–14 days',8,14],['15–30 days',15,30],['Over 30',31,1e9]];
+  add('Days from delivery to survey','Days between the delivery date and the survey being submitted',lag.length?svgChart({labels:BK.map(b=>b[0]),type:'bar',series:[{name:'Surveys',vals:BK.map(([,a,b])=>lag.filter(v=>v>=a&&v<=b).length)}],xName:'Time to survey',aria:'Days from delivery to survey'}):h('p',{class:'muted',style:'margin:0',text:'Submission times are not recorded for these surveys.'}));
+  main.append(g)}
+
+/* ---------- Compare periods ---------- */
+const cp={a:'prevmonth',b:'latestmonth',aF:'',aT:'',bF:'',bT:'',by:'vessel',m:'score'};
+const PRESETS=[['latestmonth','Latest month in the data'],['prevmonth','Previous month'],['last4w','Last 4 weeks'],['prev4w','The 4 weeks before that'],['last12w','Last 12 weeks'],['prev12w','The 12 weeks before that'],
+  ['latestq','Latest quarter'],['prevq','Previous quarter'],['latesthalf','Latest half-year'],['ytd','Year to date'],['prevytd','Same dates last year'],['last12m','Last 12 months'],['all','All data'],['custom','Custom dates']];
+function presetRange(p,L,F){const m0=L.slice(0,7)+'-01',y=+L.slice(0,4);
+  switch(p){case 'latestmonth':return[m0,monthEnd(m0)];
+    case 'prevmonth':{const a=addMonths(m0,-1);return[a,monthEnd(a)]}
+    case 'last4w':return[addDays(L,-27),L];case 'prev4w':return[addDays(L,-55),addDays(L,-28)];
+    case 'last12w':return[addDays(L,-83),L];case 'prev12w':return[addDays(L,-167),addDays(L,-84)];
+    case 'latestq':{const q=Math.floor((+L.slice(5,7)-1)/3)*3+1,a=y+'-'+String(q).padStart(2,'0')+'-01';return[a,addDays(addMonths(a,3),-1)]}
+    case 'prevq':{const a=presetRange('latestq',L)[0];return[addMonths(a,-3),addDays(a,-1)]}
+    case 'latesthalf':{const a=y+'-'+(+L.slice(5,7)<=6?'01':'07')+'-01';return[a,addDays(addMonths(a,6),-1)]}
+    case 'ytd':return[y+'-01-01',L];case 'prevytd':return[(y-1)+'-01-01',(y-1)+L.slice(4)];
+    case 'last12m':return[addDays(L,-364),L];
+    default:return[F,L]}}
+const CMP_BY=[['vessel','Vessel'],['supplier','Supplier'],['port','Port'],['rank','Reporting rank'],['criterion','Criterion'],['band','Rating band']];
+function renderPeriods(main){
+  const base=applyFilters(all);
+  if(!base.length){main.append(emptyCard('No deliveries match these filters','Clear the Supplier, Vessel or Port filter to compare periods.',h('button',{class:'btn',type:'button',onclick:clearFilters},'Clear filters')));$('#fmeta').textContent='';return}
+  const ds=base.map(r=>r.date).sort(),F=ds[0],L=ds[ds.length-1];
+  ['a','b'].forEach(k=>{if(cp[k]!=='custom'){const[f,t]=presetRange(cp[k],L,F);cp[k+'F']=f;cp[k+'T']=t}if(cp[k+'F']>cp[k+'T']){const t=cp[k+'F'];cp[k+'F']=cp[k+'T'];cp[k+'T']=t}});
+  const ctl=card('Choose two periods','Uses the Supplier, Vessel and Port filters above · presets count back from the latest delivery in the data, '+dlab(L));
+  const fs=k=>h('fieldset',null,h('legend',{text:'Period '+k.toUpperCase()}),selCtl('cp-'+k,'Preset',cp[k],PRESETS,v=>cp[k]=v),
+    dateCtl('cp-'+k+'f','From',cp[k+'F'],v=>{cp[k+'F']=v;cp[k]='custom'}),dateCtl('cp-'+k+'t','To',cp[k+'T'],v=>{cp[k+'T']=v;cp[k]='custom'}));
+  ctl.body.append(h('div',{class:'ctl'},fs('a'),fs('b')));main.append(ctl.el);
+  const inR=(f,t)=>base.filter(r=>r.date>=f&&r.date<=t);
+  const A=inR(cp.aF,cp.aT),B=inR(cp.bF,cp.bT),mA=measures(A,cp.aF,cp.aT),mB=measures(B,cp.bF,cp.bT),la=rangeLab(cp.aF,cp.aT),lb=rangeLab(cp.bF,cp.bT);
+  $('#fmeta').textContent=`Period A: ${plural(A.length,'survey')} · Period B: ${plural(B.length,'survey')}`;
+  const sc=card('Summary','Period A: '+la+' · Period B: '+lb);
+  const ins=[];
+  if(!A.length||!B.length)ins.push(`${!A.length&&!B.length?'Neither period has':!A.length?'Period A has':'Period B has'} no deliveries for this selection. Choose other dates or presets.`);
+  else{ins.push(`Overall score ${pct(mB.score)} in ${lb} against ${pct(mA.score)} in ${la} (${sgn(mB.score-mA.score,'pts')}); ${plural(mB.n,'survey')} against ${mA.n}.`);
+    const cA=criteriaStats(A),cB=criteriaStats(B),mv=cB.map(c=>{const p=cA.find(x=>x.t===c.t);return p?{c,d:c.avg-p.avg}:null}).filter(Boolean).sort((a,b)=>a.d-b.d);
+    if(mv.length){const w=mv[0],b=mv[mv.length-1];if(w.d<=-.2)ins.push(`Biggest fall: ${w.c.n}. ${critShort(w.c.t).toLowerCase()} (${sgn(w.d,'',2)}).`);if(b.d>=.2)ins.push(`Biggest improvement: ${b.c.n}. ${critShort(b.c.t).toLowerCase()} (${sgn(b.d,'',2)}).`)}
+    ins.push(`Rejection or shortage lines: ${mB.nc} against ${mA.nc}. Deliveries below 70%: ${mB.below} against ${mA.below}.`)}
+  sc.body.append(h('ul',{class:'insights',style:'margin-bottom:12px'},ins.map(t=>h('li',{text:t}))));
+  sc.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:'Measure'}),h('th',{class:'num',text:'Period A · '+la}),h('th',{class:'num',text:'Period B · '+lb}),h('th',{class:'num',text:'Change'}),h('th',{class:'num',text:'% change'}))),
+    h('tbody',null,MEAS.filter(([k])=>k!=='sc'||mA.sc!=null||mB.sc!=null).map(([k,l,kind,neu])=>{const a=mA[k],b=mB[k],pc=(kind.startsWith('count')||kind==='rate')&&a?((b-a)/a*100):null;
+      return h('tr',null,h('td',{text:l}),h('td',{class:'num',text:mfmt(kind,a)}),h('td',{class:'num'},h('b',{text:mfmt(kind,b)})),h('td',{class:'num'},mchip(kind,neu,a,b)||h('span',{class:'fmeta',text:'—'})),h('td',{class:'num',text:pc==null?'—':sgn(pc,'',0)+'%'}))})))));
+  main.append(sc.el);
+  const bc=card('Compare by '+CMP_BY.find(x=>x[0]===cp.by)[1].toLowerCase(),'A = '+la+' · B = '+lb);
+  const mOpts=cp.by==='criterion'?[['score','Average rating']]:cp.by==='band'?[['n','Deliveries']]:[['score','Overall score'],['n','Surveys'],['nc','Rejection lines']];
+  const m=mOpts.some(x=>x[0]===cp.m)?cp.m:mOpts[0][0];
+  bc.body.append(h('div',{class:'ctl',style:'margin-bottom:8px'},selCtl('cp-by','Compare by',cp.by,CMP_BY,v=>cp.by=v),selCtl('cp-m','Measure',m,mOpts,v=>cp.m=v)));
+  const pairs=[];
+  if(cp.by==='criterion'){const cA=criteriaStats(A),cB=criteriaStats(B),ts=[...new Map([...cA,...cB].map(c=>[c.t,c])).values()].sort((a,b)=>a.n-b.n);
+    ts.forEach(c=>{const a=cA.find(x=>x.t===c.t),b=cB.find(x=>x.t===c.t);pairs.push(execPair(c.n+'. '+critShort(c.t),c.g,a?a.avg:null,b?b.avg:null,5,fmt2,.1,'',['A','B']))})}
+  else if(cp.by==='band'){const cnt=(rs,bd)=>rs.filter(r=>band(points([r]))===bd).length,mx=Math.max(1,...BANDS.flatMap(bd=>[cnt(A,bd),cnt(B,bd)]));
+    BANDS.forEach(bd=>pairs.push(execPair(bd.rating,bd.range,A.length?cnt(A,bd):null,cnt(B,bd),mx,String,.5,'',['A','B'],bd.cls==='warn'||bd.cls==='bad')))}
+  else{const kf=KF[cp.by],gs=new Map();[...A.map(r=>['A',r]),...B.map(r=>['B',r])].forEach(([p,r])=>{const[k,nm]=kf(r);if(!gs.has(k))gs.set(k,{nm,A:[],B:[]});gs.get(k)[p].push(r)});
+    const val=rs=>!rs.length?null:m==='score'?points(rs):m==='n'?rs.length:ncCount(rs);
+    const rows=[...gs.values()].map(o=>({...o,a:val(o.A),b:val(o.B)}));
+    const mx=m==='score'?100:Math.max(1,...rows.flatMap(o=>[o.a||0,o.b||0]));
+    rows.sort((x,y)=>m==='score'?((x.b??999)-(y.b??999)):((y.b||0)-(x.b||0)||(y.a||0)-(x.a||0))||String(x.nm).localeCompare(String(y.nm)));
+    rows.forEach(o=>pairs.push(execPair(o.nm,'A: '+plural(o.A.length,'survey')+' · B: '+plural(o.B.length,'survey'),o.a,o.b==null?(m==='score'?null:0):o.b,mx,m==='score'?pct:String,m==='score'?1:.5,m==='score'?'pts':'',['A','B'],m==='nc')))}
+  bc.body.append(pairs.length?h('div',null,pairs):h('p',{class:'fmeta',style:'margin:0',text:'Nothing to compare for these periods.'}));
+  main.append(bc.el)}
+
+/* ---------- Surveys by… ---------- */
+let bySub='vessel',bySort='score';
+const BY_TABS=[['vessel','Vessel'],['supplier','Supplier'],['port','Port'],['rank','Reporting rank'],['criterion','Criterion'],['sectionc','Section C'],['rejected','Rejected items'],['comments','Crew comments']];
+function groupRows(rs,kf){const m=new Map();rs.forEach(r=>{const[k,n]=kf(r);if(!m.has(k))m.set(k,{key:k,name:n,rs:[]});m.get(k).rs.push(r)});
+  return [...m.values()].map(o=>({...o,n:o.rs.length,score:points(o.rs),pq:avgOf(o.rs,i=>+i.n<=6),dp:avgOf(o.rs,i=>+i.n>=7),nc:ncCount(o.rs),last:o.rs.map(r=>r.date).sort().pop(),low:criteriaStats(o.rs)[0]||null,vessels:new Set(o.rs.map(r=>r.vesselKey)).size}))}
+function renderBy(main,scope,label){
+  main.append(subtabs(BY_TABS,bySub,v=>bySub=v,'by'));
+  const nm=BY_TABS.find(x=>x[0]===bySub)[1];
+  if(KF[bySub]){const rows=groupRows(scope,KF[bySub]);
+    rows.sort({score:(a,b)=>(a.score??999)-(b.score??999),n:(a,b)=>b.n-a.n||a.name.localeCompare(b.name),nc:(a,b)=>b.nc-a.nc||a.name.localeCompare(b.name),name:(a,b)=>String(a.name).localeCompare(String(b.name))}[bySort]);
+    const c=card('Surveys by '+nm.toLowerCase(),label+' · '+plural(rows.length,nm.toLowerCase().replace('reporting ','')));
+    c.body.append(h('div',{class:'ctl',style:'margin-bottom:8px'},selCtl('by-sort','Show and sort by',bySort,[['score','Score, lowest first'],['n','Number of surveys'],['nc','Rejection lines'],['name','Name, score shown']],v=>bySort=v)));
+    const mxN=Math.max(1,...rows.map(r=>r.n)),mxC=Math.max(1,...rows.map(r=>r.nc));
+    rows.forEach(o=>c.body.append(bySort==='n'?hbar(o.name,pct(o.score)+' · '+((band(o.score)||{}).rating||''),o.n,mxN,String(o.n),false)
+      :bySort==='nc'?hbar(o.name,plural(o.n,'survey'),o.nc,mxC,String(o.nc),o.nc>0)
+      :hbar(o.name,plural(o.n,'survey')+' · '+((band(o.score)||{}).rating||'No data'),o.score,100,pct(o.score),o.score!=null&&o.score<70)));
+    main.append(c.el);
+    const t=card(nm+' table','Average ratings out of 5 · lowest criterion is the weakest average for that '+nm.toLowerCase());t.body.style.padding='0';
+    t.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:nm}),h('th',{class:'num',text:'Surveys'}),bySub!=='vessel'?h('th',{class:'num',text:'Vessels'}):null,h('th',{class:'num',text:'Score'}),h('th',{text:'Rating'}),
+      h('th',{class:'num',text:'Product quality'}),h('th',{class:'num',text:'Delivery'}),h('th',{class:'num',text:'Rejection lines'}),h('th',{class:'num',text:'Last delivery'}),h('th',{text:'Lowest criterion'}))),
+      h('tbody',null,rows.map(o=>h('tr',null,h('td',null,h('b',{text:o.name})),h('td',{class:'num',text:o.n}),bySub!=='vessel'?h('td',{class:'num',text:o.vessels}):null,h('td',{class:'num',text:pct(o.score)}),h('td',null,pillFor(o.score)),
+        h('td',{class:'num',text:fmt2(o.pq)}),h('td',{class:'num',text:fmt2(o.dp)}),h('td',{class:'num',text:o.nc}),h('td',{class:'num',text:dfmt(o.last)}),h('td',null,o.low?h('span',{class:'wrapcell',text:o.low.n+'. '+critShort(o.low.t)+' ('+fmt2(o.low.avg)+')'}):'—')))))));
+    main.append(t.el);return}
+  if(bySub==='criterion'){const st=criteriaStats(scope).sort((a,b)=>a.n-b.n);
+    const c=card('Ratings by criterion',label+' · average out of 5 · red below 3.5');let g='';
+    st.forEach(o=>{if(o.g!==g){g=o.g;c.body.append(h('div',{class:'subhead',text:g}))}c.body.append(hbar(o.n+'. '+critShort(o.t),plural(o.cnt,'rating')+' · '+Math.round(o.lowPct)+'% rated 1–2',o.avg,5,fmt2(o.avg),o.avg<3.5))});
+    main.append(c.el);
+    const dist=t=>{const d=[0,0,0,0,0];let cm=0;scope.forEach(r=>(r.items||[]).forEach(i=>{if(i.t!==t)return;const v=+i.v;if(v>=1&&v<=5)d[v-1]++;if(i.c)cm++}));return{d,cm}};
+    const tc=card('Criterion table','How often each rating was given · comments are crew remarks on that criterion');tc.body.style.padding='0';
+    tc.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:'Criterion'}),h('th',{text:'Group'}),h('th',{class:'num',text:'Average'}),...[1,2,3,4,5].map(v=>h('th',{class:'num',text:'Rated '+v})),h('th',{class:'num',text:'Share 1–2'}),h('th',{class:'num',text:'Comments'}))),
+      h('tbody',null,st.map(o=>{const{d,cm}=dist(o.t);return h('tr',null,h('td',null,h('span',{class:'wrapcell',text:o.n+'. '+critShort(o.t)})),h('td',{text:o.g}),h('td',{class:'num'},h('b',{text:fmt2(o.avg)})),...d.map(x=>h('td',{class:'num',text:x})),h('td',{class:'num',text:pct(o.lowPct)}),h('td',{class:'num',text:cm}))})))));
+    main.append(tc.el);return}
+  if(bySub==='sectionc'){main.append(extraCard(scope,label));return}
+  if(bySub==='rejected'){const lines=[];scope.forEach(r=>(r.nc||[]).forEach(n=>lines.push({r,n})));
+    if(!lines.length){main.append(emptyCard('No rejected items','No rejected, short-landed or substituted items in this selection.'));return}
+    const norm=t=>{const x=String(t||'').replace(/^\d+!\s*/,'').replace(/\s+/g,' ').trim();return x&&!isNil(x)?x.charAt(0).toUpperCase()+x.slice(1).toLowerCase():'Item not stated'};
+    const byItem=new Map();lines.forEach(({r,n})=>{const k=norm(n.item);if(!byItem.has(k))byItem.set(k,{k,n:0,v:new Set()});const o=byItem.get(k);o.n++;o.v.add(r.vessel)});
+    const its=[...byItem.values()].sort((a,b)=>b.n-a.n||a.k.localeCompare(b.k)),mx=Math.max(...its.map(o=>o.n));
+    const g=h('div',{class:'grid2'});
+    const ic=card('Rejected items','Lines by item · '+plural(lines.length,'line')+' on '+plural(new Set(lines.map(x=>x.r)).size,'delivery'));its.slice(0,25).forEach(o=>ic.body.append(hbar(o.k,[...o.v].join(', '),o.n,mx,String(o.n),true)));g.append(ic.el);
+    const vs=groupRows(lines.map(x=>x.r).filter((r,i,a)=>a.indexOf(r)===i),KF.vessel).sort((a,b)=>b.nc-a.nc||a.name.localeCompare(b.name)),mv=Math.max(...vs.map(o=>o.nc));
+    const vc=card('Rejection lines by vessel','Vessels that logged at least one rejection');vs.forEach(o=>vc.body.append(hbar(o.name,plural(o.n,'delivery')+' with rejections',o.nc,mv,String(o.nc),true)));g.append(vc.el);
+    main.append(g,rejectionsCard(scope));return}
+  if(bySub==='comments'){main.append(commentsCard(scope))}}
+
+/* ---------- Vessel scores (month matrices) ---------- */
+let mxSub='overall';
+const MX_TABS=[['overall','Overall'],['vessel','By vessel'],['criterion','By criterion'],['band','By rating band']];
+function renderMatrix(main,scope,label){
+  main.append(subtabs(MX_TABS,mxSub,v=>mxSub=v,'mx'));
+  const ds=scope.map(r=>r.date).sort(),ms=seqKeys(ds[0],ds[ds.length-1],'month').slice(-24);
+  const byM=new Map(ms.map(k=>[k,scope.filter(r=>mkey(r.date)===k)]));
+  const heatS=v=>v==null?'':v<70?'hb':v<85?'hw':'hg',heat5=v=>v==null?'':v<3.5?'hb':v<4?'hw':'';
+  const tbl=(first,rows)=>h('div',{class:'tbl-wrap'},h('table',{class:'mx'},h('thead',null,h('tr',null,h('th',{text:first}),...ms.map(k=>h('th',{class:'num',text:mlabel(k)})),h('th',{class:'num',text:'All months'}))),h('tbody',null,rows)));
+  const cell=(txt,cls,sub)=>h('td',{class:'num '+(cls||'')},txt,sub?h('small',{class:'sub',text:sub}):null);
+  let c;
+  if(mxSub==='overall'){c=card('Overall by month',label+' · one column per delivery month');const mm=ms.map(k=>measures(byM.get(k))),tot=measures(scope);
+    c.body.append(tbl('Measure',MEAS.filter(([k])=>k!=='perWeek'&&(k!=='sc'||tot.sc!=null)).map(([k,l,kind])=>h('tr',null,h('td',{text:l}),...mm.map(m=>cell(mfmt(kind,m[k]),k==='score'?heatS(m[k]):'')),cell(mfmt(kind,tot[k]),k==='score'?heatS(tot[k]):'')))))}
+  else if(mxSub==='vessel'){c=card('Score by vessel and month','Overall score · surveys in small text · green 85%+, amber 70–84%, red below 70%');
+    const vs=groupRows(scope,KF.vessel).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+    c.body.append(tbl('Vessel',vs.map(o=>h('tr',null,h('td',null,h('b',{text:o.name})),...ms.map(k=>{const x=o.rs.filter(r=>mkey(r.date)===k);const p=x.length?points(x):null;return cell(x.length?pct(p):'',heatS(p),x.length>1?plural(x.length,'survey'):'')}),cell(pct(o.score),heatS(o.score),plural(o.n,'survey'))))))}
+  else if(mxSub==='criterion'){c=card('Average by criterion and month','Average rating out of 5 · amber below 4, red below 3.5');
+    const st=criteriaStats(scope).sort((a,b)=>a.n-b.n),cm=ms.map(k=>criteriaStats(byM.get(k)));
+    c.body.append(tbl('Criterion',st.map(o=>h('tr',null,h('td',null,h('span',{class:'wrapcell',text:o.n+'. '+critShort(o.t)})),...cm.map(cs=>{const x=cs.find(y=>y.t===o.t);return cell(x?fmt2(x.avg):'',heat5(x&&x.avg))}),cell(fmt2(o.avg),heat5(o.avg))))))}
+  else{c=card('Deliveries by rating band and month','Number of deliveries whose own score falls in each band');
+    const cnt=(rs,bd)=>rs.filter(r=>band(points([r]))===bd).length;
+    c.body.append(tbl('Rating band',[...BANDS.map(bd=>h('tr',null,h('td',null,h('span',{class:'pill '+bd.cls,text:bd.rating}),h('small',{class:'sub',text:bd.range})),...ms.map(k=>cell(String(cnt(byM.get(k),bd)))),cell(String(cnt(scope,bd))))),
+      h('tr',null,h('td',null,h('b',{text:'Total'})),...ms.map(k=>cell(String(byM.get(k).length))),cell(String(scope.length)))]))}
+  c.body.style.padding='0';main.append(c.el)}
+
+/* ---------- Custom summary ---------- */
+const cs={range:'latestmonth',from:'',to:'',cmp:'prev',sup:'',ves:'',port:'',rank:'',rej:'',applied:null};
+const CS_RANGES=[['latestmonth','Latest month in the data'],['prevmonth','Previous month'],['last4w','Last 4 weeks'],['last12w','Last 12 weeks'],['latestq','Latest quarter'],['latesthalf','Latest half-year'],['ytd','Year to date'],['last12m','Last 12 months'],['all','All data'],['custom','Custom dates']];
+const csKey=()=>JSON.stringify([cs.from,cs.to,cs.cmp,cs.sup,cs.ves,cs.port,cs.rank,cs.rej]);
+function renderCustom(main){
+  const ds=all.map(r=>r.date).sort(),F=ds[0],L=ds[ds.length-1];
+  if(cs.range!=='custom'){const[f,t]=presetRange(cs.range,L,F);cs.from=f;cs.to=t}
+  if(cs.from>cs.to){const t=cs.from;cs.from=cs.to;cs.to=t}
+  const opts=(kf,first)=>{const m=new Map();all.forEach(r=>{const[k,n]=kf(r);if(!m.has(k))m.set(k,n)});return[['',first],...[...m.entries()].sort((a,b)=>String(a[1]).localeCompare(String(b[1])))]};
+  const fc=card('Custom summary','Choose a date range and filters, then press Proceed · latest delivery in the data: '+dlab(L));
+  fc.body.append(h('div',{class:'ctl'},
+    selCtl('cs-range','Quick range',cs.range,CS_RANGES,v=>cs.range=v),dateCtl('cs-from','From',cs.from,v=>{cs.from=v;cs.range='custom'}),dateCtl('cs-to','To',cs.to,v=>{cs.to=v;cs.range='custom'}),
+    selCtl('cs-cmp','Compare with',cs.cmp,[['prev','Previous period of the same length'],['year','Same dates a year earlier'],['none','No comparison']],v=>cs.cmp=v),
+    selCtl('cs-sup','Supplier',cs.sup,opts(KF.supplier,'All suppliers'),v=>cs.sup=v),selCtl('cs-ves','Vessel',cs.ves,opts(KF.vessel,'All vessels'),v=>cs.ves=v),
+    selCtl('cs-port','Port',cs.port,opts(KF.port,'All ports'),v=>cs.port=v),selCtl('cs-rank','Reporting rank',cs.rank,opts(KF.rank,'All ranks'),v=>cs.rank=v),
+    selCtl('cs-rej','Rejections',cs.rej,[['','All deliveries'],['yes','Deliveries with rejections'],['no','Deliveries without rejections']],v=>cs.rej=v)));
+  const pending=cs.applied&&cs.applied!==csKey();
+  fc.body.append(h('div',{class:'row',style:'margin-top:14px'},
+    h('button',{class:'btn',id:'cs-go',type:'button',style:'background:var(--go);border-color:var(--go);color:#fff',onclick:()=>{cs.applied=csKey();render()}},'Proceed'),
+    h('button',{class:'btn',id:'cs-reset',type:'button',onclick:()=>{Object.assign(cs,{range:'latestmonth',cmp:'prev',sup:'',ves:'',port:'',rank:'',rej:'',applied:null});render()}},'Reset filters'),
+    pending?h('span',{class:'pending',role:'status',text:'Filters changed: press Proceed to update the summary.'}):h('span',{class:'fmeta',text:'Export PowerPoint and Copy summary text appear with the results.'})));
+  main.append(fc.el);
+  if(!cs.applied){$('#fmeta').textContent='';main.append(emptyCard('Ready to build your summary','Pick the range and filters above, then press Proceed. The summary covers the headline, score trend, product quality and delivery, vessels, lowest criteria, rejections and recommended actions.'));return}
+  const[from,to,cmp,sup,ves,port,rank,rej]=JSON.parse(cs.applied);
+  const keep=r=>(!sup||r.supplierKey===sup)&&(!ves||r.vesselKey===ves)&&(!port||KF.port(r)[0]===port)&&(!rank||rankGroup(r.rank)===rank)&&(!rej||(rej==='yes')===!!(r.nc||[]).length);
+  const base=all.filter(keep),cur=base.filter(r=>r.date>=from&&r.date<=to);
+  const nameOf=(k,kf)=>k?(kf(all.find(r=>kf(r)[0]===k)||{})||[])[1]:null;
+  const vName=ves?(all.find(r=>r.vesselKey===ves)||{}).vessel:null;
+  const who=[sup&&(all.find(r=>r.supplierKey===sup)||{}).supplier,vName,port&&(all.find(r=>KF.port(r)[0]===port)||{}).port,rank,rej==='yes'?'with rejections':rej==='no'?'without rejections':''].filter(Boolean).join(' · ')||'Fleet';
+  const curL=rangeLab(from,to);
+  if(!cur.length){$('#fmeta').textContent='No deliveries in '+curL;main.append(emptyCard('No deliveries in this range','No surveys match '+curL+' with these filters. Widen the range or clear a filter, then press Proceed.'));return}
+  const len=dayDiff(from,to)+1;let pf=null,pt=null;
+  if(cmp==='prev'){if(isMonthRange(from,to)){const nm=(+to.slice(0,4)-+from.slice(0,4))*12+(+to.slice(5,7)-+from.slice(5,7))+1;pf=addMonths(from,-nm);pt=addDays(from,-1)}else{pt=addDays(from,-1);pf=addDays(from,-len)}}
+  else if(cmp==='year'){pf=(+from.slice(0,4)-1)+from.slice(4);pt=(+to.slice(0,4)-1)+to.slice(4)}
+  const prev=pf?base.filter(r=>r.date>=pf&&r.date<=pt):[],prevL=pf?rangeLab(pf,pt):'';
+  const unit=len<=120?'week':len<=1100?'month':'quarter',cd=cur.map(r=>r.date).sort();
+  const trend=seqKeys(cd[0],cd[cd.length-1],unit).map(k=>{const x=cur.filter(r=>bucketKey(r.date,unit)===k);return{k:unit==='month'?k:bucketLong(k,unit),lab:bucketLab(k,unit),v:x.length?points(x):null}});
+  const x=summaryCore(cur,prev.length?prev:null,{mk:'__range',pk:prevL,curL,inCur:'in '+curL,inPrev:'in '+prevL,who,vName,unit,period:'period',trend,
+    title:'Provision Delivery Feedback – Custom Summary',deck:'Custom Summary',curTag:'This period',prevTag:'Comparison',
+    trendHint:'Overall score by '+unit+' within '+curL,trendTitle:'Overall score by '+unit,unitLabel:unit,fileKey:from+'_to_'+to,
+    headTitle:'Custom summary: '+who+' · '+curL,
+    headHint:!pf?'No comparison selected':prev.length?'Compared with '+prevL+(cmp==='year'?', the same dates a year earlier':', the previous period of the same length'):'No deliveries in the comparison period ('+prevL+')',
+    note:'Uses the range and filters in the Custom summary card, not the filters at the top.',kind:'custom',
+    trendNone:'The trend appears when the range has deliveries in more than one '+unit+'.',
+    onVessel:k=>{cs.ves=k;cs.applied=csKey();render();setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),0)}});
+  $('#fmeta').textContent=plural(cur.length,'delivery')+' in '+curL+(prev.length?' · compared with '+prevL:'');
+  renderSummaryBody(main,x)}
+
+/* ---------- Export report (Excel workbook) ---------- */
+function xlsxBuild(sheets){
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const z=new JSZip(),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>');
+  z.file('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>');
+  z.file('docProps/core.xml',X+'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>HLM Provision Delivery Report</dc:title><dc:creator>Hong Lam Marine · Marine Personnel Department</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">'+new Date().toISOString().replace(/\.\d+Z$/,'Z')+'</dcterms:created></cp:coreProperties>');
+  z.file('xl/workbook.xml',X+`<workbook ${NS}><sheets>`+sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>');
+  z.file('xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
+  // styles: 0 normal · 1 header · 2 title · 3 wrap · 4 0.0 · 5 0.00 · 6 bold
+  z.file('xl/styles.xml',X+`<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="0.0"/><numFmt numFmtId="165" formatCode="0.00"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF1F3864"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
+  sheets.forEach((sh,si)=>{const hr=sh.header||0,rows=sh.rows,nc=Math.max(1,...rows.map(r=>r.length));
+    const fmtCol=sh.fmt||{};
+    const xml=rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((v,ci)=>{if(v==null||v==='')return '';const ref=col(ci)+(ri+1);
+      let st=ri===hr?1:(sh.title&&ri===0)?2:(sh.bold||[]).includes(ri)?6:0;
+      if(typeof v==='number'&&isFinite(v)){if(!st)st=fmtCol[ci]==='1'?4:fmtCol[ci]==='2'?5:0;return `<c r="${ref}"${st?` s="${st}"`:''}><v>${v}</v></c>`}
+      if(!st&&(sh.wrap||[]).includes(ci))st=3;
+      return `<c r="${ref}" t="inlineStr"${st?` s="${st}"`:''}><is><t xml:space="preserve">${esc(v)}</t></is></c>`}).join('')+'</row>').join('');
+    const widths=sh.widths||[];
+    z.file(`xl/worksheets/sheet${si+1}.xml`,X+`<worksheet ${NS}><sheetViews><sheetView workbookViewId="0"${si===0?' tabSelected="1"':''}><pane ySplit="${hr+1}" topLeftCell="A${hr+2}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>`+
+      Array.from({length:nc},(_,i)=>`<col min="${i+1}" max="${i+1}" width="${widths[i]||14}" customWidth="1"/>`).join('')+`</cols><sheetData>${xml}</sheetData>`+(rows.length>hr+1?`<autoFilter ref="A${hr+1}:${col(nc-1)}${rows.length}"/>`:'')+'</worksheet>')});
+  return z.generateAsync({type:'uint8array',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const num=(v,dp)=>v==null||isNaN(v)?'':+(+v).toFixed(dp==null?1:dp);
+async function exportReport(){
+  const per=inPeriod(),rs=applyFilters(per).slice().sort((a,b)=>a.date.localeCompare(b.date));
+  if(!rs.length){toast('Nothing to export for this selection.');return}
+  if(!window.JSZip){toast('The Excel writer couldn’t load. Reload the page and try again.');return}
+  if(!dl){toast('Downloads aren’t available in this view.');return}
+  const W=execWho(),who=[W.sup,W.ves,W.port].filter(Boolean).join(' · ')||'All deliveries',d0=rs[0].date,d1=rs[rs.length-1].date,tot=measures(rs,d0,d1);
+  const ms=seqKeys(d0,d1,'month'),crit=criteriaStats(rs).sort((a,b)=>a.n-b.n);
+  const summary=[['HLM Provision Delivery Report'],['Selection',who],['Delivery dates',rangeLab(d0,d1)+' ('+$('#f-period').selectedOptions[0].text+')'],['Exported',dlab(isoD(new Date()))+' · Marine Personnel Department'],[],
+    ['Measure','Value'],...MEAS.filter(([k])=>k!=='sc'||tot.sc!=null).map(([k,l,kind])=>[l+(kind.startsWith('pct')?' (%)':''),kind.startsWith('pct')||kind==='rate'?num(tot[k]):kind==='avg'?num(tot[k],2):tot[k]]),
+    ['Rating band',(band(tot.score)||{}).rating||''],['Band action',(band(tot.score)||{}).action||'']];
+  const vs=groupRows(rs,KF.vessel).sort((a,b)=>(a.score??999)-(b.score??999));
+  const vessels=[['Vessel','Surveys','Score %','Rating','Product quality','Delivery performance','Rejection lines','Last delivery','Lowest criterion','Lowest average'],
+    ...vs.map(o=>[o.name,o.n,num(o.score),(band(o.score)||{}).rating||'',num(o.pq,2),num(o.dp,2),o.nc,o.last,o.low?o.low.n+'. '+critShort(o.low.t):'',o.low?num(o.low.avg,2):''])];
+  const criteria=[['No.','Criterion','Group','Average','Ratings','Rated 1–2','Share rated 1–2 %'],...crit.map(c=>[c.n,critShort(c.t),c.g,num(c.avg,2),c.cnt,c.low,num(c.lowPct)])];
+  const monthly=[['Month','Surveys','Vessels','Score %','Product quality','Delivery performance','Ratings 1–2 %','Rejection lines','Deliveries below 70%','MPD action recorded'],
+    ...ms.map(k=>{const m=measures(rs.filter(r=>mkey(r.date)===k));return[plabel(k),m.n,m.vessels,num(m.score),num(m.pq,2),num(m.dp,2),num(m.lowPct),m.nc,m.below,m.acted]})];
+  const cn=crit.map(c=>c.n);
+  const surveys=[['Delivery date','Supplier','Vessel','Port','Reporting rank','Delivery note','Score %','Rating','Product quality','Delivery performance',...crit.map(c=>c.n+'. '+critShort(c.t)),'Rejection lines','MPD action','Submitted'],
+    ...rs.map(r=>{const m=new Map((r.items||[]).map(i=>[i.t,+i.v]));const p=points([r]);return[r.date,r.supplier,r.vessel,r.port,r.rank||'',r.dn||'',num(p),(band(p)||{}).rating||'',num(avgOf([r],i=>+i.n<=6),2),num(avgOf([r],i=>+i.n>=7),2),
+      ...crit.map(c=>{const v=m.get(c.t);return v>=1&&v<=5?v:''}),(r.nc||[]).length,hasAct(r)?'Recorded':'',r.at?String(r.at).slice(0,10):'']})];
+  const rej=[['Delivery date','Vessel','Supplier','Item','Issue','Quantity','Action on board','MPD action'],...rs.flatMap(r=>(r.nc||[]).map(n=>[r.date,r.vessel,r.supplier,n.item||'',n.issue||'',n.qty||'',n.action||'',hasAct(r)?'Recorded':'None']))];
+  const keys=new Set(rs.map(r=>r.vesselKey+'|'+r.date));
+  const acts=[['Vessel','Delivery date','Recorded','Status','MPD action','Supplier responses'],...actions.filter(a=>a.type==='mpd'&&keys.has(a.vessel+'|'+a.ddate)).sort((a,b)=>String(a.ddate).localeCompare(String(b.ddate))).map(a=>[a.vessel,a.ddate||'',a.date||String(a.at||'').slice(0,10),a.status==='closed'?'Closed':'Open',a.text||'',repliesTo(a).map(x=>(x.date||String(x.at||'').slice(0,10))+': '+(x.text||'')).join('\n')])];
+  const sheets=[{name:'Summary',rows:summary,header:5,title:true,widths:[44,30],wrap:[1]},{name:'Monthly',rows:monthly,widths:[16,10,10,10,15,19,13,14,19,19],fmt:{3:'1',4:'2',5:'2',6:'1'}},
+    {name:'Vessels',rows:vessels,widths:[22,10,10,15,15,19,14,14,44,14],fmt:{2:'1',4:'2',5:'2',9:'2'},wrap:[8]},{name:'Criteria',rows:criteria,widths:[7,48,22,10,10,10,16],fmt:{3:'2',6:'1'},wrap:[1]},
+    {name:'Surveys',rows:surveys,widths:[13,22,18,14,16,14,9,14,14,14,...cn.map(()=>12),14,12,12],fmt:{6:'1',8:'2',9:'2'}},{name:'Rejections',rows:rej,widths:[13,18,22,30,40,12,30,12],wrap:[3,4,6]},{name:'MPD actions',rows:acts,widths:[18,14,12,10,60,60],wrap:[4,5]}];
+  try{const data=await xlsxBuild(sheets);await dl.save({filename:'HLM_Provision_Delivery_Report_'+who.replace(/\W+/g,'_')+'_'+isoD(new Date())+'.xlsx',data});toast('Excel report exported.')}
+  catch(e){if(!e||e.code!=='declined')toast('Couldn’t export the report.')}}
+
+/* ---------- Download data file (seed-data.json for the GitHub / Netlify copy) ---------- */
+let rawResp={},rawAct={};
+async function downloadData(){
+  if(!dl){toast('Downloads aren’t available in this view.');return}
+  // record who entered each action by name (as the GitHub copy shows it), not by Claude account id
+  const ids=[...new Set(Object.values(rawAct).map(x=>x.by).filter(x=>x&&!String(x).startsWith('name:')))],nm={};
+  try{if(user&&user.profiles&&ids.length){const ps=await user.profiles(ids);ids.forEach(i=>{if(ps[i]&&ps[i].name)nm[i]=ps[i].name})}}catch(e){}
+  const acts=Object.fromEntries(Object.entries(rawAct).map(([k,x])=>[k,nm[x.by]?{...x,by:'name:'+nm[x.by]}:x]));
+  const out={format:'hlm-dashboard-backup',version:1,exportedAt:new Date().toISOString(),responses:rawResp,actions:acts};
+  try{await dl.save({filename:'seed-data.json',data:JSON.stringify(out,null,1)});toast('seed-data.json saved. Put it in netlify/functions/ in the GitHub repo to update the Netlify site.')}
+  catch(e){if(!e||e.code!=='declined')toast('Couldn’t save the data file.')}}
+
+$('#xlsx-btn').addEventListener('click',async()=>{const b=$('#xlsx-btn');b.disabled=true;try{await exportReport()}finally{b.disabled=false}});
+$('#data-btn').addEventListener('click',downloadData);
+
 /* ---------- boot ---------- */
 render();
 (async()=>{
@@ -1492,8 +1901,9 @@ render();
   if(!db){loaded=true;render();return}
   try{myId=user&&user.id?await user.id():null}catch(e){}
   try{canWrite=user&&user.can?await user.can('data.write'):null}catch(e){canWrite=null}
-  db.collection('actions').orderBy('at','desc').limit(1000).onSnapshot(snap=>{actions=snap.docs.map(x=>({...(x.data()||{}),_id:x.id})).map(a=>({...a,vessel:vesselKey(a.vessel)}));resolveNames();if(loaded)render()},()=>{});
+  db.collection('actions').orderBy('at','desc').limit(1000).onSnapshot(snap=>{rawAct=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()||{}]));actions=snap.docs.map(x=>({...(x.data()||{}),_id:x.id})).map(a=>({...a,vessel:vesselKey(a.vessel)}));resolveNames();if(loaded)render()},()=>{});
   db.collection('responses').orderBy('uploadedAt','desc').limit(1000).onSnapshot(snap=>{
+    rawResp=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()||{}]));
     all=snap.docs.map(x=>{const r=x.data()||{};
       return {...r,nc:(Array.isArray(r.nc)?r.nc:[]).filter(realLine),items:(r.items||[]).map(i=>isNil(i.c)?{...i,c:''}:i),extra:(r.extra||[]).map(i=>isNil(i.c)?{...i,c:''}:i),_id:x.id,vesselKey:vesselKey(r.vessel),supplierKey:supplierKey(r.supplier),portKey:portKey(r.port),
         vessel:vesselKey(r.vessel)===NOT_STATED?'Not stated':vesselKey(r.vessel),supplier:r.supplier||'Not stated',port:r.port||'',date:(r.ddate||String(r.at||'').slice(0,10)||'')}}).filter(r=>r.date);
