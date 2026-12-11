@@ -1,0 +1,3560 @@
+{
+ "format": "hlm-dashboard-backup",
+ "version": 1,
+ "exportedAt": "2026-12-11T01:26:36.200Z",
+ "responses": {
+  "5929a2b4640b3662": {
+   "at": "2026-10-02T13:31:04.947Z",
+   "batch": "bmxi90zdy",
+   "cook": "Dody Masihor",
+   "ddate": "2026-09-25",
+   "dn": "212003 / sng-0476263",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_savvy_2026-10-02.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Juli G Saragih",
+   "nc": [
+    {
+     "action": "cook used them to make a banana cake",
+     "issue": "These bananas are overripe and cannot be used for frying.",
+     "item": "banana saba",
+     "qty": "10 kg"
+    }
+   ],
+   "photos": "",
+   "port": "singapore",
+   "prevResolved": "",
+   "rank": "chief officer",
+   "supplier": "wrist",
+   "uploadedAt": "2026-12-11T00:29:49.356Z",
+   "vessel": "savvy"
+  },
+  "4872bc2199b51b73": {
+   "at": "2026-10-02T21:11:18.335Z",
+   "batch": "bmxi90zdy",
+   "cook": "Syafruddin",
+   "ddate": "2026-10-02",
+   "dn": "Case id : 212277",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_ORACLE_2026-10-02.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Nasruddin",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "2nd officer",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:49.006Z",
+   "vessel": "ORACLE"
+  },
+  "0c665c8036b2ea16": {
+   "at": "2026-10-15T14:00:40.942Z",
+   "batch": "bmxi90zdy",
+   "cook": "Iskandar Umar",
+   "ddate": "2026-10-06",
+   "dn": "1790678610178",
+   "extra": [
+    {
+     "c": "Prices are a little higher than other country that vessel made local purchase for top up provision.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Price versus quality — value for money",
+     "v": "3"
+    },
+    {
+     "c": "Mostly found difference items in catalogue.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "4"
+    },
+    {
+     "c": "Yes, mostly It's meet vessel desire size.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "3"
+    },
+    {
+     "c": "Always label as per order name.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "4"
+    },
+    {
+     "c": "Mostly satisfiable with quality and cuts.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "4"
+    },
+    {
+     "c": "Satisfied and recommend to continue.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 20,
+     "t": "Overall satisfaction with this delivery",
+     "v": "4"
+    }
+   ],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_MT_VERITY_2026-10-15.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "fresh and free from spoilage.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "3"
+    },
+    {
+     "c": "Well frozen and packed properly. Delivered with plastic container to keep temperature and not to damege.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "Good and no damage observed so far.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "Delivered in good condition with proper time frame of expire date.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "3"
+    },
+    {
+     "c": "Delivered in good condition with proper time frame of expire date.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "3"
+    },
+    {
+     "c": "Delivered what ordered as per listed in catalogue items list with reasonable quality.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "3"
+    },
+    {
+     "c": "Always received in time when vessel arrive to Singapore.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "Yes. So far no difference delivery received from order list.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "Yes. PIC always contact to vessel and inform in well advance.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "3"
+    },
+    {
+     "c": "Received as per order. So far no shortage observed.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "3"
+    },
+    {
+     "c": "Well frozen and packed properly. Delivered with plastic container to keep temperature and not to damege.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "Observed that always packed properly.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "Always deliver by Hong Lam Boat 'BEAVER\".",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "3"
+    },
+    {
+     "c": "Always received together with deliver provision and complete in time.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Lu Min",
+   "nc": [],
+   "photos": "No rejections this delivery",
+   "port": "SINGAPORE",
+   "prevResolved": "No previous problem",
+   "rank": "CHIEF COOK",
+   "supplier": "Wrist Singapore",
+   "uploadedAt": "2026-12-11T00:29:48.658Z",
+   "vessel": "MT. VERITY"
+  },
+  "af70f5e31f28e1e1": {
+   "at": "2026-10-06T04:03:04.839Z",
+   "batch": "bmxi90zdy",
+   "cook": "UU SUHARMAN",
+   "ddate": "2026-09-16",
+   "dn": "211352 / sng-0474854",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_MT_STARGAZE_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "CAPT MIN AUNG",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF COOK",
+   "supplier": "Wrist Ship Supply",
+   "uploadedAt": "2026-12-11T00:29:48.326Z",
+   "vessel": "MT STARGAZE"
+  },
+  "0c3e4bde0c443584": {
+   "at": "2026-10-06T01:37:59.872Z",
+   "batch": "bmxi90zdy",
+   "cook": "EKA RAMELAN",
+   "ddate": "2026-09-26",
+   "dn": "212210 / sng-0476676",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_MT_DEBONAIR_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "CUCUK YUWONO",
+   "nc": [
+    {
+     "action": "-",
+     "issue": "-",
+     "item": "-",
+     "qty": "-"
+    }
+   ],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF OFFICER",
+   "supplier": "WRIST FAR EAST",
+   "uploadedAt": "2026-12-11T00:29:48.008Z",
+   "vessel": "MT. DEBONAIR"
+  },
+  "052b3e851a590c2f": {
+   "at": "2026-10-09T15:04:22.080Z",
+   "batch": "bmxi90zdy",
+   "cook": "HERI GUNAWAN",
+   "ddate": "2026-09-29",
+   "dn": "212512 sr•g-0477248",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_MT_ARTIZEN_2026-10-09.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "For consistency of grade and type, only the MANDARIN ORANGE occasionally differ from those supplied in previous deliveries.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "CAPT. LUDI SUKMA M.",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "COOK",
+   "supplier": "WRIST",
+   "uploadedAt": "2026-12-11T00:29:47.664Z",
+   "vessel": "MT. ARTIZEN"
+  },
+  "470426ca0bc7e06c": {
+   "at": "2026-10-04T04:03:58.632Z",
+   "batch": "bmxi90zdy",
+   "cook": "TUN LINN KYAW",
+   "ddate": "2026-10-01",
+   "dn": "sng-4458188 & sng-4458189",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_MENTOR_2026-10-04.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "The freshness condition of all fresh fruit and vegetables are good and acceptable.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "It would be much appreciated if you could supply high quality. (Especially for Pork chop, Lamb chop, Beef ribeye steak)",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "3"
+    },
+    {
+     "c": "Request for smooth and proper handling of the box for diary products and eggs in order to avoid any damage during delivery.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "The packaging condition of dry and canned goods are good and acceptable by vessel end.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "Yes. The shelf life/expiry dates are adequate for the intended voyage.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "Need to be more consistency of brand and grade with previously supplied provision.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "3"
+    },
+    {
+     "c": "Very accurate delivery timing within the agreed date and time window as vessel requested.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "Very accurate ordering quantities as requisition submitted by vessel end.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "If substitutions was needed, suppliers always advise the vessel in advance.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "No short landing and supplied during delivery.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "Good and proper cold chain/temperature maintained for chilled and frozen items.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "Request to keep proper separation and labelling for the delivery of RSN provision and ship crew provision.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "3"
+    },
+    {
+     "c": "Good hygiene of delivery vehicle, launch and personnel.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "Provide delivery note, Pro Forma Invoice and evaluation form only.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "KYI THAR OO",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF COOK",
+   "supplier": "WRIST SHIP SUPPLY",
+   "uploadedAt": "2026-12-11T00:29:47.331Z",
+   "vessel": "MENTOR"
+  },
+  "4c120fb657359d5c": {
+   "at": "2026-10-06T02:10:00.251Z",
+   "batch": "bmxi90zdy",
+   "cook": "Suntoro",
+   "ddate": "2026-09-30",
+   "dn": "1790247285815",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Majesty_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "Agus susanto",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Chief cook",
+   "supplier": "Wrist ship supply",
+   "uploadedAt": "2026-12-11T00:29:47.008Z",
+   "vessel": "Majesty"
+  },
+  "ca0252a6a7ec2688": {
+   "at": "2026-10-10T04:37:58.611Z",
+   "batch": "bmxi90zdy",
+   "cook": "Purna Irawan",
+   "ddate": "2026-09-30",
+   "dn": "212640/SNG-0477504",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_MAESTRO_2026-10-10.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "Please attention to the fruit sent to ship. as the fruit we received such as longan was not fresh",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "There are missing items,but WRIST is verry cooperative and communicative replaces the missing items un the next provision",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "There are missing items,but WRIST is verry cooperative and communicative replaces the missing items un the next provision",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Suardi Madeamin",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "MASTER",
+   "supplier": "WRIST",
+   "uploadedAt": "2026-12-11T00:29:46.671Z",
+   "vessel": "MAESTRO"
+  },
+  "0682b9ed407debab": {
+   "at": "2026-10-12T02:04:29.396Z",
+   "batch": "bmxi90zdy",
+   "cook": "Abdul Muis",
+   "ddate": "2026-09-30",
+   "dn": "212796",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_LOTUS_2026-10-12.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "Myint zaw oo",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Master",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:46.344Z",
+   "vessel": "LOTUS"
+  },
+  "b35c1a52b7a24998": {
+   "at": "2026-10-06T02:25:21.488Z",
+   "batch": "bmxi90zdy",
+   "cook": "Nofaroddin",
+   "ddate": "2026-10-03",
+   "dn": "212863/sng-0477961",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Laurel_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "Sometimes it is not in accordance with the order depending on the season in the market.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "3"
+    },
+    {
+     "c": "Good condition",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "Good condition",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "Goon condition",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "Still valid no expired",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "Sometime different as per shore stocks available.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "3"
+    },
+    {
+     "c": "As per agreement 5 days before delivery.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "3"
+    },
+    {
+     "c": "Some time any item short but minor.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "3"
+    },
+    {
+     "c": "During transfer depend of duration for delivery depend of ship position and operations.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "3"
+    },
+    {
+     "c": "Packing good and stowage enough space.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "Launch clean but many mix other store to carry.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "3"
+    },
+    {
+     "c": "Invoice received as per list order.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Darno",
+   "nc": [
+    {
+     "action": "Report to wrist",
+     "issue": "Short qtty 10 kg",
+     "item": "49! Onion shallot small fresh",
+     "qty": "1 kg"
+    }
+   ],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Chief officer",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:45.998Z",
+   "vessel": "Laurel"
+  },
+  "b99dcec0a8cc455a": {
+   "at": "2026-10-10T05:44:12.317Z",
+   "batch": "bmxi90zdy",
+   "cook": "BADRUL JAMIL",
+   "ddate": "2026-09-29",
+   "dn": "29 SEPT 2026",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_ISANDA_2026-10-10.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "M BAEDOWI",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "MASTER",
+   "supplier": "WRIST FAR EAST SINGAPORE",
+   "uploadedAt": "2026-12-11T00:29:45.658Z",
+   "vessel": "ISANDA"
+  },
+  "fbfbd44880adcdd2": {
+   "at": "2026-10-04T06:34:44.777Z",
+   "batch": "bmxi90zdy",
+   "cook": "Cahyono",
+   "ddate": "2026-10-03",
+   "dn": "sng-4458522",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_ESSENCE_2026-10-04.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Saiful Bahri",
+   "nc": [
+    {
+     "action": "nil",
+     "issue": "nil",
+     "item": "nil",
+     "qty": "nil"
+    }
+   ],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF COOK",
+   "supplier": "WRIST FAR EAST",
+   "uploadedAt": "2026-12-11T00:29:45.315Z",
+   "vessel": "ESSENCE"
+  },
+  "d638356b0ff0c611": {
+   "at": "2026-10-03T04:49:50.585Z",
+   "batch": "bmxi90zdy",
+   "cook": "Faisal Subli",
+   "ddate": "2026-09-13",
+   "dn": "211185 / sng0474472",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Epitome_2026-10-03.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "an item displayed as Yellow tail Fish in the catalogue may be delivered as Red Fish instead. While the delivered item may differ from the catalogue photo, the quality of the products received has remained good and acceptable.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "Achmad Bahari",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Chief Cook Faisal Subli",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:44.940Z",
+   "vessel": "Epitome"
+  },
+  "197800a058913a7e": {
+   "at": "2026-10-06T08:18:06.627Z",
+   "batch": "bmxi90zdy",
+   "cook": "M Zulfikar",
+   "ddate": "2026-09-12",
+   "dn": "Sng-4455023",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Emissary_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "M rifai",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Ch cook",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:44.614Z",
+   "vessel": "Emissary"
+  },
+  "354165792a1840e3": {
+   "at": "2026-10-06T06:10:04.979Z",
+   "batch": "bmxi90zdy",
+   "cook": "Rafi",
+   "ddate": "2026-09-30",
+   "dn": "DEM/SEPT/PROV/02",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Demure_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Bambang Kusworo",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Chief Cook",
+   "supplier": "Wrist Ship Supply Singapore",
+   "uploadedAt": "2026-12-11T00:29:44.289Z",
+   "vessel": "Demure"
+  },
+  "7471b76fa058cef1": {
+   "at": "2026-10-12T04:16:18.457Z",
+   "batch": "bmxi90zdy",
+   "cook": "Wawan setiyawan",
+   "ddate": "2026-09-30",
+   "dn": "Sng-0434268",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Delphine_2026-10-12.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Eko wahyudianto",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Master",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:43.953Z",
+   "vessel": "Delphine"
+  },
+  "edf9414bb7b84ee9": {
+   "at": "2026-10-08T21:33:23.198Z",
+   "batch": "bmxi90zdy",
+   "cook": "ANJAR CHOERUL RIZAL",
+   "ddate": "2026-10-04",
+   "dn": "213180/sng-0478502",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_CYGNET_2026-10-08.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "CAPT. MAUNG MAUNG ZAW LATT",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "THIRD OFFICER",
+   "supplier": "WRIST SHIP SUPPLY",
+   "uploadedAt": "2026-12-11T00:29:43.632Z",
+   "vessel": "CYGNET"
+  },
+  "a71c81f345d477d1": {
+   "at": "2026-10-08T08:21:11.104Z",
+   "batch": "bmxi90zdy",
+   "cook": "HTAIN LINN",
+   "ddate": "2026-09-30",
+   "dn": "211234/sng-0474581",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Castor_2026-10-08.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "KYAW MIN CHIT",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Chief cook",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:43.170Z",
+   "vessel": "Castor"
+  },
+  "b16823710f9c173f": {
+   "at": "2026-10-06T00:44:21.743Z",
+   "batch": "bmxi90zdy",
+   "cook": "ASEP SOPYAN",
+   "ddate": "2026-03-10",
+   "dn": "sng-0475539",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_CASSIOPEIA_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "KHAING ZAW",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF COOK",
+   "supplier": "WRIST SHIP SUPPLY",
+   "uploadedAt": "2026-12-11T00:29:42.829Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "e0a1d9941c4e17fa": {
+   "at": "2026-10-07T14:53:33.336Z",
+   "batch": "bmxi90zdy",
+   "cook": "MULYADI MUSTAMAR",
+   "ddate": "2026-10-02",
+   "dn": "sng-4458324",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_CAPRIOLE_2026-10-07.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "Good",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "Acceptable",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "3"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "Good",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "5"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "5"
+    },
+    {
+     "c": "Good",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "5"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "Excellent",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "Good",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "Good",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "CAPT.BAYU DWI SASONGKO",
+   "nc": [
+    {
+     "action": "IMMEDIATELY REMOVE THE RICE BROWN FROM THE CONTAINER AND MOVE IT TO A CLEAN PLACE AND DRY IT UNDER THE SUN .",
+     "issue": "RICE BROWN FOUND FLEAS IN IT",
+     "item": "RICE BROWN RECEIVED ON 02ND OCT 2026",
+     "qty": "5 KG"
+    }
+   ],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF COOK",
+   "supplier": "WRIST SHIP SUPPLY",
+   "uploadedAt": "2026-12-11T00:29:42.488Z",
+   "vessel": "CAPRIOLE"
+  },
+  "a616a5016aad3e1f": {
+   "at": "2026-10-05T15:47:59.372Z",
+   "batch": "bmxi90zdy",
+   "cook": "KELING IJAY DIDI",
+   "ddate": "2026-09-01",
+   "dn": "210203 / SNG-0472694",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_CAPELLA (SEPTEMBER SUPPLY).pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "CAPT. ASTRALIDO",
+   "nc": [
+    {
+     "action": "THROW",
+     "issue": "",
+     "item": "",
+     "qty": ""
+    }
+   ],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF COOK",
+   "supplier": "WRIST SHIP SUPPLY",
+   "uploadedAt": "2026-12-11T00:29:42.155Z",
+   "vessel": "CAPELLA"
+  },
+  "b2da91f04ee589be": {
+   "at": "2026-10-05T15:40:32.613Z",
+   "batch": "bmxi90zdy",
+   "cook": "KELING IJAY DIDI",
+   "ddate": "2026-10-04",
+   "dn": "212684 / SNG-0477850",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_CAPELLA (OCTOBER SUPPLY).pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "CAPT. ASTRALIDO",
+   "nc": [
+    {
+     "action": "THROW",
+     "issue": "",
+     "item": "",
+     "qty": ""
+    }
+   ],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "CHIEF COOK",
+   "supplier": "WRIST SHIP SUPPLY",
+   "uploadedAt": "2026-12-11T00:29:41.820Z",
+   "vessel": "CAPELLA"
+  },
+  "f7f29e697d374c07": {
+   "at": "2026-10-08T07:35:02.597Z",
+   "batch": "bmxi90zdy",
+   "cook": "Basri Muhsin",
+   "ddate": "2026-09-23",
+   "dn": "212221 / sng-0476716",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_Canopus_2026-10-08.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "Capt. Nyi Lar Win",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "Chief Cook",
+   "supplier": "Wrist",
+   "uploadedAt": "2026-12-11T00:29:41.476Z",
+   "vessel": "Canopus"
+  },
+  "1450ff5672b69920": {
+   "at": "2026-10-09T04:25:36.867Z",
+   "batch": "bmxi90zdy",
+   "cook": "ALLEN ERWIN",
+   "ddate": "2026-09-27",
+   "dn": "211202 / sng-0477350",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_BLOSSOM_2026-10-09.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "H. FERDINAND H. NUNEZ",
+   "nc": [],
+   "photos": "",
+   "port": "SINGAPORE",
+   "prevResolved": "",
+   "rank": "COOK",
+   "supplier": "WRIST SUPPLY",
+   "uploadedAt": "2026-12-11T00:29:41.133Z",
+   "vessel": "BLOSSOM"
+  },
+  "7a84a0ad51cd2e07": {
+   "at": "2026-10-06T05:02:28.599Z",
+   "batch": "bmxi90zdy",
+   "cook": "SUTRISNO",
+   "ddate": "2026-09-28",
+   "dn": "212502/sng-0477202",
+   "extra": [],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_BEYOND_2026-10-06.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed date and time window",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Hygiene of delivery vehicle / launch and of delivery personnel",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 14,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "AFRIYONI",
+   "nc": [],
+   "photos": "",
+   "port": "Singapore",
+   "prevResolved": "",
+   "rank": "COOK",
+   "supplier": "WRIST FAR EAST",
+   "uploadedAt": "2026-12-11T00:29:40.776Z",
+   "vessel": "BEYOND"
+  }
+ },
+ "actions": {
+  "1xgpz1k1988q3yx37x8z": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "DELPHINE"
+  },
+  "1yv5x1prjxk3dbjppfkn": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-04",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "CYGNET"
+  },
+  "24g1zjhoyk62pk876dxg": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-26",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "DEBONAIR"
+  },
+  "42l7zk9pps27eh473kvh": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "CAPRIOLE"
+  },
+  "5widvnsmxul4zov0wdds": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "ISANDA"
+  },
+  "6juw83wbasifeuftq9ut": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-06",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "VERITY"
+  },
+  "7awu4zmfb6n7iikiqexn": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "ARTIZEN"
+  },
+  "avk1z0kpeijgaavy8uk2": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "b728c2w08570ivquwblp": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "ORACLE"
+  },
+  "btd540bb35mn13cqtqhr": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "CAPELLA"
+  },
+  "ewu0emzj1n7msnkegjlc": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "MENTOR"
+  },
+  "fndh8rmqj7ysy7k95919": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "LOTUS"
+  },
+  "gozvb0l7oon9wh6193ba": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "EMISSARY"
+  },
+  "hhmp91ti6injebfg8vtr": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "ESSENCE"
+  },
+  "io5drubk440zzpz0su7h": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "LAUREL"
+  },
+  "ir0ceqao60z0uj6ik3ff": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "BEYOND"
+  },
+  "iyuvqjqp1p2fhdwlc2q5": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-13",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "EPITOME"
+  },
+  "iz6ceekzb8dmfxfs630v": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "MAJESTY"
+  },
+  "moozuczpwd6ti607p863": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "DEMURE"
+  },
+  "q1tq2tw1odqvxrdu82cv": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-10-04",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "CAPELLA"
+  },
+  "sheriypxpe5elyerrq70": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "STARGAZE"
+  },
+  "tm99zjxrtrm8xpj8b3tw": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-27",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "BLOSSOM"
+  },
+  "utpcocnj9pvn40033kvh": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "SAVVY"
+  },
+  "vytiaw3r1913wglkah7u": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "CASTOR"
+  },
+  "x5rtjtmbv65i9svxvv3j": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-30",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "MAESTRO"
+  },
+  "xtlo737dr4vd69kl5jlt": {
+   "at": "2026-12-11T00:51:28.204Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-11",
+   "ddate": "2026-09-23",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-11T00:51:28.204Z",
+   "vessel": "CANOPUS"
+  },
+  "82l2l9k3g3ml1d5lz3e2": {
+   "at": "2026-10-09T00:15:24.377Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-10-09",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "NO SIGNIFICANT FEEDBACK",
+   "type": "mpd",
+   "updatedAt": "2026-10-09T00:15:24.377Z",
+   "vessel": "BEYOND"
+  },
+  "horf2q7kew7rt0jhbujh": {
+   "at": "2026-10-08T09:16:27.377Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-10-08",
+   "ddate": "2026-10-02",
+   "status": "closed",
+   "text": "Informed supplier. Vessel has disposed of the rice to be on the safe side.",
+   "type": "mpd",
+   "updatedAt": "2026-10-08T10:00:00.000Z",
+   "vessel": "CAPRIOLE"
+  },
+  "sr-capriole-20261002": {
+   "at": "2026-10-08T09:16:27.377Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-10-08",
+   "ddate": "2026-10-02",
+   "parentId": "horf2q7kew7rt0jhbujh",
+   "text": "Supplier has informed their own supplier to do further checks, and will re-supply at no extra cost.",
+   "type": "supplier",
+   "updatedAt": "2026-10-08T10:00:00.000Z",
+   "vessel": "CAPRIOLE",
+   "via": ""
+  },
+  "8whyb259cwdockmoymbm": {
+   "at": "2026-10-08T09:14:49.286Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-10-08",
+   "ddate": "2026-10-03",
+   "status": "closed",
+   "text": "Supplier was informed about the short landing.",
+   "type": "mpd",
+   "updatedAt": "2026-10-08T10:00:00.000Z",
+   "vessel": "LAUREL"
+  },
+  "sr-laurel-20261003": {
+   "at": "2026-10-08T09:14:49.286Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-10-08",
+   "ddate": "2026-10-03",
+   "parentId": "8whyb259cwdockmoymbm",
+   "text": "Supplier has given a stern warning about short landing.",
+   "type": "supplier",
+   "updatedAt": "2026-10-08T10:00:00.000Z",
+   "vessel": "LAUREL",
+   "via": ""
+  },
+  "xy4tvffda5fvf0llnn1t": {
+   "at": "2026-10-08T09:13:40.360Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-10-08",
+   "ddate": "2026-10-02",
+   "status": "closed",
+   "text": "no action taken.",
+   "type": "mpd",
+   "updatedAt": "2026-10-08T09:13:44.544Z",
+   "vessel": "ORACLE"
+  },
+  "kt2mi0gak9xktefmkt0r": {
+   "at": "2026-10-08T09:12:35.779Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-10-08",
+   "ddate": "2026-09-25",
+   "status": "closed",
+   "text": "already informed supplier about this incident.",
+   "type": "mpd",
+   "updatedAt": "2026-10-08T09:12:48.728Z",
+   "vessel": "SAVVY"
+  }
+ }
+}
