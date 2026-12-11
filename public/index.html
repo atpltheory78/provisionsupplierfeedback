@@ -229,7 +229,6 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
     <button class="hbtn" id="xlsx-btn" type="button" hidden title="Excel workbook of the current selection: summary, months, vessels, criteria, surveys, rejections and MPD actions">Export report</button>
     <button class="hbtn" id="export-btn" type="button" hidden>Export CSV</button>
     <button class="hbtn" id="pdf-btn" type="button" hidden>Export PDF</button>
-    <button class="hbtn" id="data-btn" type="button" hidden title="seed-data.json for the GitHub / Netlify copy of this dashboard">Download data file</button>
     <button class="hbtn danger" id="clear-btn" type="button" hidden>Clear all data</button>
   </div>
 </header>
@@ -391,8 +390,15 @@ function criteriaStats(rs){const m=new Map();
   return [...m.values()].map(o=>({...o,avg:o.sum/o.cnt,lowPct:o.low/o.cnt*100})).sort((a,b)=>a.avg-b.avg||a.n-b.n)}
 
 /* ---------- Section C additional feedback (unscored; from form surveys submitted after the Section C update) ---------- */
-const EXTRA_Q=[[15,'Price versus quality — value for money'],[16,'Range and availability (catalogue items, national / dietary preferences)'],[17,'Pack sizes and minimum order quantities'],
-  [18,'Labelling and separation of orders and frozen / non-frozen items'],[19,'Fresh / chilled meat, poultry and fish — quality and cuts'],[20,'Overall satisfaction with the delivery']];
+const EXTRA_Q=[[14,'Price versus quality — value for money'],[15,'Range and availability (catalogue items, national / dietary preferences)'],[16,'Pack sizes and minimum order quantities'],
+  [17,'Labelling and separation of orders and frozen / non-frozen items'],[18,'Fresh / chilled meat, poultry and fish — quality and cuts'],[19,'Overall satisfaction with the delivery']];
+/* Question 13 (hygiene of delivery vehicle / launch and personnel) was removed from the form in December 2026: documentation became 13 and Section C became 14–19.
+   Older surveys are renumbered here by question text so old and new surveys line up. Hygiene ratings on older surveys still count in those surveys' own scores. */
+const EXTRA_KEYS=[[14,/^price versus quality/],[15,/^range and availability/],[16,/^pack sizes/],[17,/^labell?ing and separation/],[18,/^fresh \/ chilled meat/],[19,/^overall satisfaction/]];
+const HYGIENE_T='Hygiene of delivery vehicle / launch and of delivery personnel (removed from the form in Dec 2026)';
+const Q7_T='Delivery made within the agreed final delivery date';
+function normItem(i){const t=String(i.t||'').toLowerCase();if(/^delivery made within the agreed/.test(t))return{...i,n:7,t:Q7_T};if(/^documentation complete/.test(t))return{...i,n:13};if(/^hygiene of delivery/.test(t))return{...i,n:14,t:HYGIENE_T};return i}
+function normExtra(i){const t=String(i.t||'').toLowerCase().trim(),k=EXTRA_KEYS.find(([,re])=>re.test(t));return k?{...i,n:k[0]}:i}
 const EXTRA_CHOICES=[['prevResolved','Problems from the previous delivery resolved?',['Yes','No','No previous problem']],['photos','Photos of rejected items attached?',['Yes','No','No rejections this delivery']]];
 const hasExtra=r=>(r.extra||[]).some(i=>+i.v>=1&&+i.v<=5)||!!r.prevResolved||!!r.photos;
 function eAvg(rs,n){let t=0,c=0;rs.forEach(r=>(r.extra||[]).forEach(i=>{const v=+i.v;if(+i.n===n&&v>=1&&v<=5){t+=v;c++}}));return c?t/c:null}
@@ -422,7 +428,7 @@ const PREV={label:'Jun–Aug 2026',form:'FRM-MPD-VIC-011',reportDate:'2026-08-11
   /* current criterion number -> earlier criterion number, title and fleet average */
   map:{1:[1,'Fresh fruit & vegetables',3.86],2:[3,'Frozen provisions',4.11],3:[4,'Dairy & eggs',4.14],4:[5,'Dry & canned goods',4.21],5:[6,'Shelf life / expiry adequacy',4.07],
     6:[7,'Consistency of brand/grade',3.93],7:[8,'On-time delivery',4.39],8:[9,'Order accuracy',4.07],9:[10,'Substitutions advised in advance',3.89],10:[11,'Quantities/weights correct',4.14],
-    11:[12,'Cold chain maintained',4.07],12:[13,'Packaging suitable for launch/stowage',4.25],13:[14,'Hygiene of delivery vehicle/personnel',4.25],14:[15,'Documentation complete',4.25]},
+    11:[12,'Cold chain maintained',4.07],12:[13,'Packaging suitable for launch/stowage',4.25],13:[15,'Documentation complete',4.25],14:[14,'Hygiene of delivery vehicle/personnel (removed from the current form in Dec 2026)',4.25]},
   groups:[['Product quality',4.04],['Delivery performance',4.17],['Suitability for the crew',4.18],['Service & commercial',3.91]],
   /* criteria on the earlier form with no equivalent on the current form */
   dropped:[[2,'Fresh/chilled meat, poultry, fish','Product quality',3.93],[16,'Suited to nationality/dietary habits','Suitability for the crew',4.11],[17,'Religious/cultural requirements (halal)','Suitability for the crew',4.32],
@@ -715,7 +721,7 @@ function renderCompare(main,scope,label){
   const actOn=scope.filter(r=>hasAct(r)).length;
 
   main.append(h('div',{class:'cmp-intro card'},h('div',{class:'card-body'},
-    h('p',null,h('b',{text:'How to read this view. '}),`The earlier Provision Supplier Evaluation Survey (${PREV.form}) collected ${PREV.responses} responses from ${PREV.vesselCount} vessels on Wrist Far East between June and August 2026 (report dated ${dfmt(PREV.reportDate)}). It rated 24 criteria. The current Provision Delivery Feedback Survey rates 14 criteria per delivery, and every one of them has a direct match on the earlier form, so they are compared one to one. Both use a 1 to 5 scale.`),
+    h('p',null,h('b',{text:'How to read this view. '}),`The earlier Provision Supplier Evaluation Survey (${PREV.form}) collected ${PREV.responses} responses from ${PREV.vesselCount} vessels on Wrist Far East between June and August 2026 (report dated ${dfmt(PREV.reportDate)}). It rated 24 criteria. The current Provision Delivery Feedback Survey rates 13 criteria per delivery (14 until hygiene of the delivery vehicle and personnel was removed in December 2026), and every one of them has a direct match on the earlier form, so they are compared one to one. Both use a 1 to 5 scale.`),
     h('p',{class:'muted'},`Current side: ${label} · ${plural(nR,'delivery')}${dates.length?' from '+dfmt(dates[0])+' to '+dfmt(dates[dates.length-1]):''}. The filters above apply to the current surveys only; the ${PREV.label} figures are fixed fleet-wide results from the report. The earlier overall score also included crew-suitability and commercial criteria (including price, its weakest), so the like-for-like score below uses only the 14 matched criteria.`))));
 
   main.append(h('div',{class:'kpis'},
@@ -969,7 +975,7 @@ function renderSummaryBody(main,x){
   tc.body.append(bl(x.trendText));g.append(tc.el);
   // groups
   const gc=card('Product quality and delivery',A?'Average out of 5 · '+x.when+' vs '+prevL:'Average out of 5');
-  const gp=[['Product quality','criteria 1–6',A&&A.pq,B.pq],['Delivery performance','criteria 7–14',A&&A.dp,B.dp]];
+  const gp=[['Product quality','criteria 1–6',A&&A.pq,B.pq],['Delivery performance','criteria 7–13',A&&A.dp,B.dp]];
   if(B.sc!=null)gp.push(['Section C additional feedback','unscored · '+plural(B.scN,'survey'),A&&A.sc,B.sc]);
   gp.forEach(([n,s,a,bb])=>gc.body.append(execPair(n,s,A?a:null,bb,5,fmt2,.1,'',[x.prevTag,x.curTag])));
   gc.body.append(bl(x.grpText));g.append(gc.el);
@@ -1101,7 +1107,7 @@ function _render(){
   const fs=$('#f-supplier').value,fv=$('#f-vessel').value,fp=$('#f-port').value;
   $('#f-clear').hidden=!(fs||fv||fp||$('#f-period').value!=='all');
   $('#exec-btn').hidden=true;$('#e-month-l').hidden=view!=='exec';$('#f-period-l').hidden=view==='exec'||view==='periods'||view==='custom';
-  $('#xlsx-btn').hidden=!all.length;$('#data-btn').hidden=!all.length;
+  $('#xlsx-btn').hidden=!all.length;
   ['#f-supplier','#f-vessel','#f-port'].forEach(id=>{$(id).closest('label').hidden=view==='custom'});if(view==='custom')$('#f-clear').hidden=true;
   if(!loaded){main.append(emptyCard('Loading survey results…','Supplier scores, criteria averages, trends, rejected items and crew comments appear here once survey PDFs are uploaded.'));return}
   if(db===null){main.append(emptyCard('Results can’t be loaded in this view','Open this dashboard while signed in to Claude with your HLM account.'));return}
@@ -1888,7 +1894,7 @@ async function downloadData(){
   catch(e){if(!e||e.code!=='declined')toast('Couldn’t save the data file.')}}
 
 $('#xlsx-btn').addEventListener('click',async()=>{const b=$('#xlsx-btn');b.disabled=true;try{await exportReport()}finally{b.disabled=false}});
-$('#data-btn').addEventListener('click',downloadData);
+
 
 /* ---------- boot ---------- */
 render();
@@ -1905,7 +1911,7 @@ render();
   db.collection('responses').orderBy('uploadedAt','desc').limit(1000).onSnapshot(snap=>{
     rawResp=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()||{}]));
     all=snap.docs.map(x=>{const r=x.data()||{};
-      return {...r,nc:(Array.isArray(r.nc)?r.nc:[]).filter(realLine),items:(r.items||[]).map(i=>isNil(i.c)?{...i,c:''}:i),extra:(r.extra||[]).map(i=>isNil(i.c)?{...i,c:''}:i),_id:x.id,vesselKey:vesselKey(r.vessel),supplierKey:supplierKey(r.supplier),portKey:portKey(r.port),
+      return {...r,nc:(Array.isArray(r.nc)?r.nc:[]).filter(realLine),items:(r.items||[]).map(i=>normItem(isNil(i.c)?{...i,c:''}:i)),extra:(r.extra||[]).map(i=>normExtra(isNil(i.c)?{...i,c:''}:i)),_id:x.id,vesselKey:vesselKey(r.vessel),supplierKey:supplierKey(r.supplier),portKey:portKey(r.port),
         vessel:vesselKey(r.vessel)===NOT_STATED?'Not stated':vesselKey(r.vessel),supplier:r.supplier||'Not stated',port:r.port||'',date:(r.ddate||String(r.at||'').slice(0,10)||'')}}).filter(r=>r.date);
     // show one consistent spelling per supplier
     const names=new Map();all.forEach(r=>{if(!names.has(r.supplierKey))names.set(r.supplierKey,r.supplier)});all.forEach(r=>r.supplier=r.supplierKey===NOT_STATED?'Not stated':(groupDisplay(r.supplierKey)||names.get(r.supplierKey)));

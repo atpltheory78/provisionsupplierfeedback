@@ -1,6 +1,7 @@
 // HLM Provision Delivery Dashboard — data API (Netlify Function + Netlify Blobs)
 //
-// No setup needed: by default anyone with the link can view and edit.
+// View-only: anyone with the link can view; nothing can be uploaded, changed or cleared here.
+// Surveys and MPD actions come from seed-data.json (downloaded from the Claude dashboard).
 // Optional locks: set EDIT_PASSCODE to require a passcode for changes, VIEW_PASSCODE for viewing.
 //
 // Routes (all under /api):
@@ -63,7 +64,7 @@ function checkDoc(data) {
   if (JSON.stringify(data).length > MAX_DOC_BYTES) throw Object.assign(new Error("Record too large"), { status: 413 });
 }
 
-const READ_ONLY = new Set(["actions"]);
+const READ_ONLY = new Set(["responses", "actions"]);
 const seedDocs = (c) => Object.entries((seed && seed[c]) || {}).map(([id, data]) => ({ id, data }));
 
 async function listCollection(store, collection) {
@@ -115,7 +116,7 @@ export async function handle(req, store) {
         return json({ docs: await listCollection(store, collection) });
       }
       if (READ_ONLY.has(collection))
-        return json({ error: "MPD actions and supplier responses are recorded on the Claude dashboard." }, 403);
+        return json({ error: "This dashboard is view-only. Surveys and MPD actions are managed on the Claude dashboard." }, 403);
       if (!id || !ID_RE.test(id)) return json({ error: "Invalid record id" }, 400);
       if (!a.edit) return json({ error: a.view ? "Edit passcode required" : "View passcode required" }, 401);
       const key = `${collection}/${id}`;
@@ -139,6 +140,9 @@ export async function handle(req, store) {
       }
       return json({ error: "Method not allowed" }, 405);
     }
+
+    if (parts[0] === "backup" || parts[0] === "restore")
+      return json({ error: "This dashboard is view-only. Surveys and MPD actions are managed on the Claude dashboard." }, 403);
 
     if (parts[0] === "backup" && req.method === "GET") {
       if (!a.edit) return json({ error: "Edit passcode required" }, 401);

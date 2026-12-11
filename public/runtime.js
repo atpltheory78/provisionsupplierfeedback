@@ -109,7 +109,8 @@
 
   /* ---------- user ---------- */
   const user = {
-    async canEdit() { return !!auth.edit; },
+    // View-only copy: no uploads, data file downloads or clearing here.
+    async canEdit() { return false; },
     // MPD actions are recorded on the Claude dashboard only, so the actions log is read-only here.
     async can(perm) { return false; },
     async id() { return auth.edit ? "name:" + (LS.get(K_NAME) || "MPD") : null; },
@@ -264,7 +265,7 @@
     document.head.append(el("style", {}, css));
     try { await checkAuth(); } catch (e) { console.error("Auth check failed", e); }
     if (auth.viewRequired && !auth.view) await viewGate();
-    mountMenu();
+    // Data menu (backup / restore) removed: this copy is view-only.
   })();
 
   window.claude = {
