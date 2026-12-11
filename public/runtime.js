@@ -15,7 +15,7 @@
     get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
     set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} },
   };
-  const K_EDIT = "hlm.editPasscode", K_VIEW = "hlm.viewPasscode", K_NAME = "hlm.name";
+  const K_EDIT = "hlm.editPasscode", K_VIEW = "hlm.viewPasscode", K_NAME = "hlm.name", K_SUP = "hlm.supplierToken", K_SUPNAME = "hlm.supplierName";
   const POLL_MS = 30000;
 
   const headers = (extra) => {
@@ -258,6 +258,32 @@
       },
     });
   }
+
+  /* ---------- supplier entry (Remedial action taken by supplier tab) ---------- */
+  window.hlmSupplier = {
+    // No passcode: the supplier just gives a name. A random token kept in this browser
+    // lets the same browser remove its own entries.
+    get enabled() { return true; },
+    get signedIn() { return !!LS.get(K_SUPNAME); },
+    name() { return LS.get(K_SUPNAME); },
+    async signIn(_pass, name) { if (!name) throw new Error("Enter your name and company."); LS.set(K_SUPNAME, name); },
+    signOut() { LS.set(K_SUPNAME, ""); },
+    token() {
+      let t = LS.get(K_SUP);
+      if (!t) { const a = new Uint8Array(24); crypto.getRandomValues(a); t = Array.from(a, (b) => b.toString(16).padStart(2, "0")).join(""); LS.set(K_SUP, t); }
+      return t;
+    },
+    async add(rec) {
+      const res = await fetch("/api/remedial", { method: "POST", headers: headers({ "x-supplier-token": this.token() }), body: JSON.stringify(Object.assign({}, rec, { name: LS.get(K_SUPNAME) })), cache: "no-store" });
+      const d = await res.json().catch(() => null); if (!res.ok) { const e = new Error((d && d.error) || "Request failed (" + res.status + ")"); e.status = res.status; throw e; }
+      refresh("remedial"); return d;
+    },
+    async remove(id) {
+      const res = await fetch("/api/remedial/" + encodeURIComponent(id), { method: "DELETE", headers: headers({ "x-supplier-token": this.token() }), cache: "no-store" });
+      const d = await res.json().catch(() => null); if (!res.ok) throw new Error((d && d.error) || "Request failed (" + res.status + ")");
+      refresh("remedial");
+    },
+  };
 
   /* ---------- boot ---------- */
   const ready = (async () => {

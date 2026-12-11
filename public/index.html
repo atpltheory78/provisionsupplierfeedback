@@ -215,6 +215,11 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
 .mx td,.mx th{white-space:nowrap}.mx td.num{min-width:70px}.mx td .sub{display:block;font-size:11px;color:var(--muted)}
 .mx td.hb{background:var(--bad-bg)}.mx td.hw{background:var(--warn-bg)}.mx td.hg{background:var(--good-bg)}
 .mx th:first-child,.mx td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;white-space:normal;min-width:150px}
+.rem-in{padding:14px 0;border-top:1px solid var(--line)}.rem-in:first-child{border-top:0;padding-top:0}.rem-in .fmeta{margin:3px 0 0}
+.rem-lab{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}.rem-in textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;background:var(--surface);color:var(--text);resize:vertical}
+.rem-msg{color:var(--bad);font-size:13px;margin:6px 0 0}
+.rem-item{padding:12px 0;border-top:1px solid var(--line)}.rem-item:first-child{border-top:0;padding-top:0}
+.rem-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.rem-text{margin:6px 0 4px;font-size:14px}.rem-item .fmeta{margin:2px 0 0}
 .delta.up{color:var(--good);background:var(--good-bg)}.delta.down{color:var(--bad);background:var(--bad-bg)}.delta.flat{color:var(--muted);background:var(--soft)}
 </style>
 
@@ -250,7 +255,8 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
     <button type="button" role="tab" data-view="by" aria-selected="false" tabindex="-1">Surveys by…</button>
     <button type="button" role="tab" data-view="matrix" aria-selected="false" tabindex="-1">Vessel scores</button>
     <button type="button" role="tab" data-view="analysis" aria-selected="false" tabindex="-1">Analysis</button>
-    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">Action taken</button>
+    <button type="button" role="tab" data-view="remedial" aria-selected="false" tabindex="-1">Remedial action taken by supplier</button>
+    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">Previous remedial action taken</button>
     <button type="button" role="tab" data-view="compare" aria-selected="false" tabindex="-1">Jun–Aug evaluation</button>
     <button type="button" role="tab" data-view="exec" aria-selected="false" tabindex="-1">Executive summary</button>
     <button type="button" role="tab" data-view="custom" aria-selected="false" tabindex="-1">Custom summary</button>
@@ -482,7 +488,7 @@ function flagsFor(r){const f=[];const sc=itemScore(r);const low=(r.items||[]).fi
   if(vlow.length)f.push({p:3,t:`${vlow.length} criteria rated 1–2 (${vlow.map(i=>i.n).join(', ')})`});
   if(sc!=null&&sc<70)f.push({p:3,t:`Score ${pct(sc)}, below the Acceptable band`});
   else if(sc!=null&&sc<75)f.push({p:2,t:`Score ${pct(sc)}, near the bottom of the Acceptable band`});
-  if(low.length>=5)f.push({p:2,t:`${low.length} of 14 criteria rated 3 or below`});
+  if(low.length>=5)f.push({p:2,t:`${low.length} of ${(r.items||[]).length} criteria rated 3 or below`});
   const silent=low.filter(i=>!i.c).length;if(silent>=3)f.push({p:2,t:`${silent} low ratings with no comment`});
   const lag=r.at?daysBetween(r.date,String(r.at).slice(0,10)):null;if(lag!=null&&lag>7)f.push({p:1,t:`Survey completed ${lag} days after delivery`});
   if(lag!=null&&lag<-1)f.push({p:1,t:`Delivery date is after the survey date; check it`});
@@ -1128,6 +1134,7 @@ function _render(){
   if(view==='compare'){renderCompare(main,scope,label);return}
   if(view==='analysis'){renderAnalysis(main,scope,label);return}
   if(view==='actions'){renderActions(main,scope,label);return}
+  if(view==='remedial'){renderRemedial(main,scope,label);return}
   if(view==='trends'){renderTrends(main,scope,label);return}
   if(view==='by'){renderBy(main,scope,label);return}
   if(view==='matrix'){renderMatrix(main,scope,label);return}
@@ -1827,6 +1834,80 @@ function renderCustom(main){
   $('#fmeta').textContent=plural(cur.length,'delivery')+' in '+curL+(prev.length?' · compared with '+prevL:'');
   renderSummaryBody(main,x)}
 
+/* ---------- Remedial action taken by supplier ---------- */
+let baseActs=[],supActs=[];function mergeActs(){actions=baseActs.concat(supActs)}
+const SUP=()=>window.hlmSupplier||null;
+const supDraft={};let supBusy=false,supSign={name:'',pass:'',msg:''};
+function supplierBlock(main,waiting){const S=SUP();if(!S||!S.enabled)return;
+  if(!S.signedIn){const c=card('Supplier entry','For the supplier · enter your name to record the remedial action taken for each delivery');
+    const nm=h('input',{id:'sup-name',type:'text',maxlength:80,autocomplete:'name',placeholder:'e.g. Tan Wei Ming, Wrist Far East',oninput:e=>{supSign.name=e.target.value},onkeydown:e=>{if(e.key==='Enter')go()}});nm.value=supSign.name||S.name()||'';
+    async function go(){try{await S.signIn('',(supSign.name||S.name()||'').trim());supSign={name:'',pass:'',msg:''}}catch(e){supSign.msg=e.message||'Could not start.'}render()}
+    c.body.append(h('div',{class:'ctl'},h('label',{for:'sup-name'},'Your name and company',nm),h('button',{class:'btn solid',id:'sup-go',type:'button',onclick:go},'Continue')),
+      supSign.msg?h('p',{class:'rem-msg',role:'status',text:supSign.msg}):h('p',{class:'fmeta',style:'margin:8px 0 0',text:'Your name is shown with each remedial action you submit.'}));
+    main.append(c.el);return}
+  const wc=card('Enter your remedial action',(waiting.length?plural(waiting.length,'delivery')+' waiting for your response':'Nothing waiting')+' · entering as '+(S.name()||'Supplier'));
+  wc.body.append(h('div',{class:'row',style:'margin-bottom:10px'},h('button',{class:'btn small',id:'sup-out',type:'button',onclick:()=>{S.signOut();render()}},'Change name'),h('span',{class:'fmeta',text:'Describe what was done to put each issue right. Entries appear straight away for HLM to review.'})));
+  if(!waiting.length)wc.body.append(h('p',{class:'fmeta',style:'margin:0',text:'There are no deliveries waiting for a remedial action. Thank you.'}));
+  waiting.forEach((r,ix)=>{const k=r.vesselKey+'|'+r.date,d=supDraft[k]||(supDraft[k]={text:'',date:todayIso(),msg:''}),m=actsFor(r,'mpd')[0];
+    const iss=(r.nc||[]).length?r.nc.map(n=>[n.item,n.issue,n.qty].filter(Boolean).join(' – ')).join('; '):flagsFor(r).filter(f=>f.p>=2).map(f=>f.t).join('; ')||'Low ratings';
+    const ta=h('textarea',{id:'sup-t-'+ix,rows:3,maxlength:2000,placeholder:'e.g. Re-supplied 10 kg shallots on 8 Oct at no cost; reminded the packing team to check quantities.',oninput:e=>{d.text=e.target.value}});ta.value=d.text;
+    wc.body.append(h('div',{class:'rem-in'},
+      h('div',{class:'rem-head'},h('b',{text:r.vessel+' · delivery '+dfmt(r.date)}),pillFor(points([r])),h('span',{class:'fmeta',text:pct(points([r]))})),
+      h('p',{class:'fmeta',text:'Issue: '+iss}),m?h('p',{class:'fmeta',text:'HLM action: '+(m.text||'')}):null,
+      h('label',{class:'rem-lab',for:'sup-t-'+ix},'Remedial action taken'),ta,
+      h('div',{class:'ctl',style:'margin-top:8px'},h('label',{for:'sup-d-'+ix},'Date of the action',h('input',{id:'sup-d-'+ix,type:'date',value:d.date,onchange:e=>{d.date=e.target.value}})),
+        h('button',{class:'btn solid',id:'sup-s-'+ix,type:'button',disabled:supBusy,onclick:()=>saveSupplier(r,d)},'Submit remedial action')),
+      d.msg?h('p',{class:'rem-msg',role:'status',text:d.msg}):null))});
+  main.append(wc.el)}
+async function saveSupplier(r,d){const S=SUP();if(supBusy||!S)return;const t=d.text.trim();if(!t){d.msg='Describe the remedial action before submitting.';render();return}
+  supBusy=true;d.msg='';render();
+  try{const res=await S.add({respId:r._id,vessel:r.vesselKey,ddate:r.date,date:d.date||todayIso(),text:t});if(res&&res.id)supMineSet(supMine().concat(res.id));delete supDraft[r.vesselKey+'|'+r.date];toast('Remedial action submitted for '+r.vessel+'.')}
+  catch(e){d.msg='Could not submit: '+(e.message||e)}
+  supBusy=false;render()}
+function supMine(){try{return JSON.parse(localStorage.getItem('hlm.supplierEntries')||'[]')}catch(e){return[]}}
+function supMineSet(l){try{localStorage.setItem('hlm.supplierEntries',JSON.stringify(l.slice(-500)))}catch(e){}}
+async function removeSupplier(a){const S=SUP();if(!S||!a._remId)return;if(!confirm('Remove this remedial action for '+a.vessel+'?'))return;
+  try{await S.remove(a._remId);supMineSet(supMine().filter(x=>x!==a._remId));toast('Entry removed.')}catch(e){toast('Could not remove: '+(e.message||e))}}
+function renderRemedial(main,scope,label){
+  const can=canWrite!==false&&!!db;
+  const keyOf=r=>r.vesselKey+'|'+r.date,inScope=new Map(scope.map(r=>[keyOf(r),r]));
+  const issue=r=>(r.nc||[]).length>0||flagsFor(r).some(f=>f.p>=2);
+  const flagged=scope.filter(r=>issue(r)||hasAct(r));
+  const sup=actions.filter(a=>a.type==='supplier'&&inScope.has(a.vessel+'|'+a.ddate)).sort((a,b)=>String(b.date||b.at).localeCompare(String(a.date||a.at)));
+  const done=flagged.filter(hasResp),waiting=flagged.filter(r=>!hasResp(r)).sort((a,b)=>b.date.localeCompare(a.date));
+  const pr=scope.map(r=>String(r.prevResolved||'').trim()),pYes=pr.filter(v=>/^yes/i.test(v)).length,pNo=scope.filter(r=>/^no$/i.test(String(r.prevResolved||'').trim()));
+  $('#fmeta').textContent=plural(sup.length,'supplier remedial action')+' recorded · '+label;
+  main.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi hero'+(waiting.length?' alert':'')},h('span',{class:'lbl',text:'Awaiting supplier action'}),h('span',{class:'val',text:waiting.length}),h('span',{class:'note',text:'Deliveries with an issue or MPD action and no supplier response yet'})),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Supplier actions recorded'}),h('span',{class:'val',text:sup.length}),h('span',{class:'note',text:'on '+plural(done.length,'delivery')})),
+    h('div',{class:'kpi'},h('span',{class:'lbl',text:'Deliveries needing a remedy'}),h('span',{class:'val',text:flagged.length}),h('span',{class:'note',text:'Rejections, low ratings or an MPD action'})),
+    h('div',{class:'kpi'+(pNo.length?' alert':'')},h('span',{class:'lbl',text:'Crew: previous problem resolved?'}),h('span',{class:'val',text:pYes+' yes · '+pNo.length+' no'}),h('span',{class:'note',text:'Question 20 on the next delivery’s survey'}))));
+  supplierBlock(main,waiting);
+  const rc=card('Remedial actions taken by the supplier',label+' · newest first');
+  if(!sup.length)rc.body.append(h('p',{class:'fmeta',style:'margin:0',text:'No supplier remedial actions recorded for this selection yet.'}));
+  sup.forEach(a=>{const r=inScope.get(a.vessel+'|'+a.ddate),p=actions.find(x=>x._id===a.parentId);
+    rc.body.append(h('div',{class:'rem-item'},
+      h('div',{class:'rem-head'},h('b',{text:(r?r.vessel:a.vessel)+' · delivery '+dfmt(a.ddate)}),r?pillFor(points([r])):null,h('span',{class:'fmeta',text:(a.fromSupplier?'Entered by '+String(a.by||'').replace(/^name:/,'')+' · ':'Recorded ')+dfmt(a.date||String(a.at||'').slice(0,10))+(!a.fromSupplier&&a.via?' · via '+a.via:'')}),
+        a.fromSupplier&&SUP()&&supMine().includes(a._remId)?h('button',{class:'btn small danger',type:'button',onclick:()=>removeSupplier(a)},'Remove'):null),
+      h('p',{class:'rem-text',text:a.text||''}),
+      r&&(r.nc||[]).length?h('p',{class:'fmeta',text:'Issue: '+r.nc.map(n=>[n.item,n.issue].filter(Boolean).join(' – ')).join('; ')}):null,
+      p?h('p',{class:'fmeta',text:'MPD action ('+(p.status==='closed'?'closed':'open')+'): '+(p.text||'')}):null))});
+  main.append(rc.el);
+  const wc=card('Awaiting supplier remedial action',waiting.length?'Deliveries with rejections, low ratings or an MPD action but no supplier response':'Every flagged delivery has a supplier response');
+  if(waiting.length){wc.body.style.padding='0';
+    wc.body.append(h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',{text:'Delivery'}),h('th',{text:'Vessel'}),h('th',{class:'num',text:'Score'}),h('th',{text:'Issue'}),h('th',{text:'MPD action'}))),
+      h('tbody',null,waiting.map(r=>{const m=actsFor(r,'mpd')[0];return h('tr',null,h('td',{text:dfmt(r.date)}),h('td',null,h('b',{text:r.vessel})),h('td',{class:'num',text:pct(points([r]))}),
+        h('td',null,h('span',{class:'wrapcell',text:(r.nc||[]).length?r.nc.map(n=>n.item).filter(Boolean).join(', ')||plural(r.nc.length,'rejection line'):flagsFor(r).filter(f=>f.p>=2).map(f=>f.t||f.label||'').filter(Boolean).join('; ')||'Low ratings'})),
+        h('td',null,m?h('span',{class:'wrapcell',text:(m.status==='closed'?'Closed: ':'Open: ')+(m.text||'')}):h('span',{class:'fmeta',text:'None yet'})))})))));
+    if(can)wc.body.append(h('div',{class:'row',style:'padding:12px 16px'},h('button',{class:'btn',type:'button',onclick:()=>{setView('actions');window.scrollTo({top:0,behavior:'smooth'})}},'Record a supplier response'),h('span',{class:'fmeta',text:'Supplier responses are added to an MPD action on the Previous remedial action taken tab.'})))}
+  else wc.body.append(h('p',{class:'fmeta',style:'margin:0',text:'Nothing outstanding.'}));
+  main.append(wc.el);
+  const cc=card('Crew confirmation on the next delivery','Question 20: were problems from the previous delivery resolved?');
+  const cnt=[['Yes',pYes],['No',pNo.length],['No previous problem',pr.filter(v=>/^no previous/i.test(v)).length],['Not answered',pr.filter(v=>!v).length]],mx=Math.max(1,...cnt.map(c=>c[1]));
+  cnt.forEach(([l,n])=>cc.body.append(hbar(l,'',n,mx,String(n),l==='No'&&n>0)));
+  if(pNo.length)cc.body.append(h('p',{class:'fmeta',style:'margin:10px 0 0',text:'Answered No: '+pNo.map(r=>r.vessel+' ('+dfmt(r.date)+')').join(', ')}));
+  main.append(cc.el)}
+
 /* ---------- Export report (Excel workbook) ---------- */
 function xlsxBuild(sheets){
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
@@ -1907,7 +1988,8 @@ render();
   if(!db){loaded=true;render();return}
   try{myId=user&&user.id?await user.id():null}catch(e){}
   try{canWrite=user&&user.can?await user.can('data.write'):null}catch(e){canWrite=null}
-  db.collection('actions').orderBy('at','desc').limit(1000).onSnapshot(snap=>{rawAct=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()||{}]));actions=snap.docs.map(x=>({...(x.data()||{}),_id:x.id})).map(a=>({...a,vessel:vesselKey(a.vessel)}));resolveNames();if(loaded)render()},()=>{});
+  db.collection('actions').orderBy('at','desc').limit(1000).onSnapshot(snap=>{rawAct=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()||{}]));baseActs=snap.docs.map(x=>({...(x.data()||{}),_id:x.id})).map(a=>({...a,vessel:vesselKey(a.vessel)}));mergeActs();resolveNames();if(loaded)render()},()=>{});
+  db.collection('remedial').orderBy('at','desc').limit(3000).onSnapshot(snap=>{supActs=snap.docs.map(x=>({...(x.data()||{}),_id:'rem-'+x.id,_remId:x.id,parentId:''})).map(a=>({...a,vessel:vesselKey(a.vessel)}));mergeActs();if(loaded)render()},()=>{});
   db.collection('responses').orderBy('uploadedAt','desc').limit(1000).onSnapshot(snap=>{
     rawResp=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()||{}]));
     all=snap.docs.map(x=>{const r=x.data()||{};

@@ -1,11 +1,15 @@
 // HLM Provision Delivery Dashboard — data API (Netlify Function + Netlify Blobs)
 //
 // View-only: anyone with the link can view; nothing can be uploaded, changed or cleared here.
+// The one exception: the supplier can enter remedial actions on the "Remedial action taken by supplier" tab.
+// No passcode is needed; an entry can only be removed from the browser that made it.
 // Surveys and MPD actions come from seed-data.json (downloaded from the Claude dashboard).
 // Optional locks: set EDIT_PASSCODE to require a passcode for changes, VIEW_PASSCODE for viewing.
 //
 // Routes (all under /api):
-//   GET    /api/auth                    -> { viewRequired, view, edit }  (checks passcode headers)
+//   GET    /api/auth                    -> { viewRequired, view, supplierEnabled, supplier }
+//   POST   /api/remedial                -> supplier adds a remedial action      (x-supplier-token identifies the browser)
+//   DELETE /api/remedial/:id            -> removes an entry made with the same x-supplier-token
 //   GET    /api/data/:collection        -> { docs: [{ id, data }] }      (view passcode if set)
 //   PUT    /api/data/:collection/:id    -> replace a record              (edit passcode)
 //   PATCH  /api/data/:collection/:id    -> merge fields into a record    (edit passcode)
@@ -21,10 +25,11 @@
 //   VIEW_PASSCODE  optional. If set, the dashboard can only be opened with this passcode.
 
 import { getStore } from "@netlify/blobs";
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual, randomBytes } from "node:crypto";
 import seed from "./seed-data.json" with { type: "json" };
 
-const COLLECTIONS = new Set(["responses", "actions"]);
+const COLLECTIONS = new Set(["responses", "actions", "remedial"]);
+const MAX_REMEDIAL = 3000;
 const ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
 const MAX_DOC_BYTES = 200_000;
 const MAX_RESTORE_DOCS = 5000;
@@ -49,7 +54,9 @@ function access(req) {
   const view = !viewRequired || editPass || same(req.headers.get("x-view-passcode") || "", process.env.VIEW_PASSCODE);
   // With no EDIT_PASSCODE, anyone who can view can also edit.
   const edit = view && (!editRequired || editPass);
-  return { viewRequired, view, editRequired, edit };
+  const supplierEnabled = true;
+  const supplier = view;
+  return { viewRequired, view, editRequired, edit, supplierEnabled, supplier };
 }
 
 async function readBody(req) {
@@ -113,9 +120,11 @@ export async function handle(req, store) {
 
       if (req.method === "GET" && !id) {
         if (!a.view) return json({ error: "View passcode required" }, 401);
-        return json({ docs: await listCollection(store, collection) });
+        const docs = await listCollection(store, collection);
+      if (collection === "remedial") docs.forEach((d) => { if (d.data) delete d.data.tokenHash; });
+      return json({ docs });
       }
-      if (READ_ONLY.has(collection))
+      if (READ_ONLY.has(collection) || collection === "remedial")
         return json({ error: "This dashboard is view-only. Surveys and MPD actions are managed on the Claude dashboard." }, 403);
       if (!id || !ID_RE.test(id)) return json({ error: "Invalid record id" }, 400);
       if (!a.edit) return json({ error: a.view ? "Edit passcode required" : "View passcode required" }, 401);
@@ -137,6 +146,37 @@ export async function handle(req, store) {
       if (req.method === "DELETE") {
         await store.delete(key);
         return json({ ok: true, id });
+      }
+      return json({ error: "Method not allowed" }, 405);
+    }
+
+    if (parts[0] === "remedial") {
+      if (!a.supplier) return json({ error: "View passcode required" }, 401);
+      const token = String(req.headers.get("x-supplier-token") || "");
+      if (!/^[A-Za-z0-9_-]{20,80}$/.test(token)) return json({ error: "Missing browser token" }, 400);
+      const tokenHash = createHash("sha256").update(token).digest("hex");
+      if (req.method === "POST" && !parts[1]) {
+        const b = await readBody(req) || {};
+        const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
+        const vessel = str(b.vessel, 60), ddate = str(b.ddate, 10), date = str(b.date, 10), text = str(b.text, 2000), name = str(b.name, 80);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(ddate) || (date && !/^\d{4}-\d{2}-\d{2}$/.test(date))) return json({ error: "Invalid date" }, 400);
+        if (!vessel || !text) return json({ error: "Vessel and remedial action are required" }, 400);
+        // the entry must belong to a survey on this site
+        const resp = seedDocs("responses").find((d) => d.id === str(b.respId, 80));
+        if (!resp || !resp.data || resp.data.ddate !== ddate) return json({ error: "No survey for that vessel and delivery date" }, 400);
+        const { blobs } = await store.list({ prefix: "remedial/" });
+        if (blobs.length >= MAX_REMEDIAL) return json({ error: "Too many entries" }, 413);
+        const id = randomBytes(10).toString("hex"), now = new Date().toISOString();
+        const rec = { type: "supplier", parentId: "", respId: resp.id, vessel, ddate, date: date || now.slice(0, 10), via: "Entered by the supplier", text, by: "name:" + (name || "Supplier"), at: now, updatedAt: now, fromSupplier: true, tokenHash };
+        await store.setJSON("remedial/" + id, rec);
+        return json({ ok: true, id });
+      }
+      if (req.method === "DELETE" && parts[1] && ID_RE.test(parts[1]) && !parts[2]) {
+        const cur = await store.get("remedial/" + parts[1], { type: "json" });
+        if (!cur) return json({ error: "Entry not found" }, 404);
+        if (cur.tokenHash !== tokenHash) return json({ error: "Only the browser that made this entry can remove it." }, 403);
+        await store.delete("remedial/" + parts[1]);
+        return json({ ok: true });
       }
       return json({ error: "Method not allowed" }, 405);
     }
