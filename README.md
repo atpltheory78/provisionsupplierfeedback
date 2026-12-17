@@ -1,6 +1,6 @@
 # HLM Provision Delivery Dashboard
 
-Marine Personnel Department dashboard for the **Provision Delivery Feedback Survey**. This is the **view-only** copy for sharing: it shows supplier scores, criteria, trends, rejections and crew comments, with tabs for **Overview**, **Trends**, **Compare periods**, **Surveys by…**, **Vessel scores**, **Analysis**, **Remedial action taken by supplier**, **Previous remedial action taken** (MPD actions and supplier responses), a monthly **Executive summary** and a **Custom summary** for any date range (both export to PowerPoint). **Export report** downloads an Excel workbook of the current selection.
+Marine Personnel Department dashboard for the **Provision Delivery Feedback Survey**. This is the **view-only** copy for sharing: it shows supplier scores, criteria, trends, rejections and crew comments, with tabs for **Overview**, **Trends**, **Compare periods**, **Surveys by…**, **Vessel scores**, **Analysis**, **Remedial action taken by supplier**, a monthly **Executive summary** and a **Custom summary** for any date range (both export to PowerPoint). **Export report** downloads an Excel workbook of the current selection.
 
 It runs on Netlify as one static page plus one small serverless function. Data is kept in **Netlify Blobs**, so everyone who opens the site sees the same records.
 
@@ -12,7 +12,7 @@ It runs on Netlify as one static page plus one small serverless function. Data i
 | `public/runtime.js` | Connects the page to the API (read-only data) and handles file downloads |
 | `public/404.html`, `favicon.svg`, `robots.txt` | Supporting files (the site asks search engines not to index it) |
 | `netlify/functions/api.mjs` | The data API, stored in Netlify Blobs |
-| `seed-data.json` | Data exported from the Claude dashboard: 26 surveys (added to the site when the file changes) and the MPD actions and supplier responses shown on the **Previous remedial action taken** tab |
+| `seed-data.json` | Data exported from the Claude dashboard (surveys and supplier remedial actions). Replace it with a new **Download data file** to update the site. |
 | `netlify.toml` | Netlify settings: publish folder, Node version, security headers |
 | `package.json`, `package-lock.json`, `.nvmrc` | Dependencies for the API (`@netlify/blobs`, Node 22) |
 

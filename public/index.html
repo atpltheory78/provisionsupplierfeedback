@@ -256,7 +256,6 @@ tr.grp td{background:var(--soft);font-weight:700;font-size:12px;color:var(--mute
     <button type="button" role="tab" data-view="matrix" aria-selected="false" tabindex="-1">Vessel scores</button>
     <button type="button" role="tab" data-view="analysis" aria-selected="false" tabindex="-1">Analysis</button>
     <button type="button" role="tab" data-view="remedial" aria-selected="false" tabindex="-1">Remedial action taken by supplier</button>
-    <button type="button" role="tab" data-view="actions" aria-selected="false" tabindex="-1">Previous remedial action taken</button>
     <button type="button" role="tab" data-view="exec" aria-selected="false" tabindex="-1">Executive summary</button>
     <button type="button" role="tab" data-view="custom" aria-selected="false" tabindex="-1">Custom summary</button>
   </nav>
@@ -1898,7 +1897,7 @@ function renderRemedial(main,scope,label){
       h('tbody',null,waiting.map(r=>{const m=actsFor(r,'mpd')[0];return h('tr',null,h('td',{text:dfmt(r.date)}),h('td',null,h('b',{text:r.vessel})),h('td',{class:'num',text:pct(points([r]))}),
         h('td',null,h('span',{class:'wrapcell',text:(r.nc||[]).length?r.nc.map(n=>n.item).filter(Boolean).join(', ')||plural(r.nc.length,'rejection line'):flagsFor(r).filter(f=>f.p>=2).map(f=>f.t||f.label||'').filter(Boolean).join('; ')||'Low ratings'})),
         h('td',null,m?h('span',{class:'wrapcell',text:(m.status==='closed'?'Closed: ':'Open: ')+(m.text||'')}):h('span',{class:'fmeta',text:'None yet'})))})))));
-    if(can)wc.body.append(h('div',{class:'row',style:'padding:12px 16px'},h('button',{class:'btn',type:'button',onclick:()=>{setView('actions');window.scrollTo({top:0,behavior:'smooth'})}},'Record a supplier response'),h('span',{class:'fmeta',text:'Supplier responses are added to an MPD action on the Previous remedial action taken tab.'})))}
+    }
   else wc.body.append(h('p',{class:'fmeta',style:'margin:0',text:'Nothing outstanding.'}));
   main.append(wc.el);
   const cc=card('Crew confirmation on the next delivery','Question 20: were problems from the previous delivery resolved?');
