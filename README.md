@@ -1,6 +1,6 @@
 # HLM Provision Delivery Dashboard
 
-Marine Personnel Department dashboard for the **Provision Delivery Feedback Survey**. This is the **view-only** copy for sharing: it shows supplier scores, criteria, trends, rejections and crew comments, with tabs for **Overview**, **Trends**, **Compare periods**, **Surveys by…**, **Vessel scores**, **Analysis**, **Remedial action taken by supplier**, **Previous remedial action taken** (MPD actions and supplier responses), the **Jun–Aug evaluation** comparison, a monthly **Executive summary** and a **Custom summary** for any date range (both export to PowerPoint). **Export report** downloads an Excel workbook of the current selection.
+Marine Personnel Department dashboard for the **Provision Delivery Feedback Survey**. This is the **view-only** copy for sharing: it shows supplier scores, criteria, trends, rejections and crew comments, with tabs for **Overview**, **Trends**, **Compare periods**, **Surveys by…**, **Vessel scores**, **Analysis**, **Remedial action taken by supplier**, **Previous remedial action taken** (MPD actions and supplier responses), a monthly **Executive summary** and a **Custom summary** for any date range (both export to PowerPoint). **Export report** downloads an Excel workbook of the current selection.
 
 It runs on Netlify as one static page plus one small serverless function. Data is kept in **Netlify Blobs**, so everyone who opens the site sees the same records.
 
