@@ -1,8 +1,163 @@
 {
  "format": "hlm-dashboard-backup",
  "version": 1,
- "exportedAt": "2026-12-16T01:41:21.636Z",
+ "exportedAt": "2026-12-17T04:03:44.270Z",
  "responses": {
+  "fb6e248d02a5e1b3": {
+   "at": "2026-12-16T22:01:40.656Z",
+   "batch": "bmxr1ablk",
+   "cook": "",
+   "ddate": "2026-12-13",
+   "dn": "218881 / sng-0490198",
+   "extra": [
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 14,
+     "t": "Price versus quality — value for money",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Overall satisfaction with this delivery",
+     "v": "5"
+    }
+   ],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_SAVVY_2026-12-16.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed final delivery date",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Juli G Saragih",
+   "nc": [],
+   "photos": "No rejections this delivery",
+   "port": "Singapore",
+   "prevResolved": "No previous problem",
+   "rank": "Chief Cook",
+   "supplier": "Wrist Far East",
+   "uploadedAt": "2026-12-17T04:02:55.160Z",
+   "vessel": "SAVVY"
+  },
   "a6b1743edd9cd03c": {
    "at": "2026-12-16T01:09:22.153Z",
    "batch": "bmxpgqjzw",
