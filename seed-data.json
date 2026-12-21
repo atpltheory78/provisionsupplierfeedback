@@ -1,8 +1,473 @@
 {
  "format": "hlm-dashboard-backup",
  "version": 1,
- "exportedAt": "2026-12-17T04:03:44.270Z",
+ "exportedAt": "2026-12-21T00:16:17.183Z",
  "responses": {
+  "a4ef555801aacd6a": {
+   "at": "2026-12-18T08:49:27.866Z",
+   "batch": "bmxwis5ua",
+   "cook": "",
+   "ddate": "2026-12-12",
+   "dn": "Sng0490600",
+   "extra": [
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 14,
+     "t": "Price versus quality — value for money",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Overall satisfaction with this delivery",
+     "v": "4"
+    }
+   ],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_EMISSARY_2026-12-18.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed final delivery date",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "Muhamad rifai",
+   "nc": [],
+   "photos": "No",
+   "port": "Singapore",
+   "prevResolved": "No",
+   "rank": "2nd Officer",
+   "supplier": "Wrist Far East",
+   "uploadedAt": "2026-12-21T00:11:32.532Z",
+   "vessel": "EMISSARY"
+  },
+  "4c736589509343b3": {
+   "at": "2026-12-20T00:45:03.699Z",
+   "batch": "bmxwis5ua",
+   "cook": "",
+   "ddate": "2026-12-15",
+   "dn": "218212/sng-0489987",
+   "extra": [
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 14,
+     "t": "Price versus quality — value for money",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Overall satisfaction with this delivery",
+     "v": "4"
+    }
+   ],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_DEBONAIR_2026-12-15.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed final delivery date",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "3"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "5"
+    }
+   ],
+   "master": "Cucuk Yuwono",
+   "nc": [],
+   "photos": "No rejections this delivery",
+   "port": "Singapore",
+   "prevResolved": "No previous problem",
+   "rank": "Chief Cook",
+   "supplier": "Wrist Far East",
+   "uploadedAt": "2026-12-21T00:11:32.216Z",
+   "vessel": "DEBONAIR"
+  },
+  "a3970a34dbc3bb52": {
+   "at": "2026-12-20T08:04:02.717Z",
+   "batch": "bmxwis5ua",
+   "cook": "",
+   "ddate": "2026-12-18",
+   "dn": "219229 / SNG-0491236",
+   "extra": [
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 14,
+     "t": "Price versus quality — value for money",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Overall satisfaction with this delivery",
+     "v": "5"
+    }
+   ],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_CAPELLA (SUPPLY DECEMBER 2026).pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed final delivery date",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "5"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "CAPT. ASTRALIDO",
+   "nc": [],
+   "photos": "No rejections this delivery",
+   "port": "Singapore",
+   "prevResolved": "No previous problem",
+   "rank": "Chief Cook",
+   "supplier": "Wrist Far East",
+   "uploadedAt": "2026-12-21T00:11:31.859Z",
+   "vessel": "CAPELLA"
+  },
   "fb6e248d02a5e1b3": {
    "at": "2026-12-16T22:01:40.656Z",
    "batch": "bmxr1ablk",
@@ -3656,6 +4121,2085 @@
   }
  },
  "actions": {
+  "70y0ozlfcjsfgspf4w0n": {
+   "at": "2026-12-17T04:59:20.087Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:59:20.087Z",
+   "vessel": "STARGAZE"
+  },
+  "bdy3nlo0wt9q8qtocyoe": {
+   "at": "2026-12-17T04:59:06.617Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-06",
+   "status": "closed",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:59:06.617Z",
+   "vessel": "VERITY"
+  },
+  "zawjzohilaz1frg3yug8": {
+   "at": "2026-12-17T04:58:54.660Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:58:54.660Z",
+   "vessel": "CASTOR"
+  },
+  "chczklaib1bxn0n1in84": {
+   "at": "2026-12-17T04:58:25.588Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:58:25.588Z",
+   "vessel": "ORACLE"
+  },
+  "tlx6sn3dzahwy31d1vc8": {
+   "at": "2026-12-17T04:58:15.654Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-13",
+   "status": "open",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:58:15.654Z",
+   "vessel": "SAVVY"
+  },
+  "6xyhg29djvgtxwijsvyu": {
+   "at": "2026-12-17T04:58:08.978Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "no isssues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:58:08.978Z",
+   "vessel": "SAVVY"
+  },
+  "dbo3877sglbag4ep0q99": {
+   "at": "2026-12-17T04:57:42.765Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "open",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:57:42.764Z",
+   "vessel": "STARGAZE"
+  },
+  "tglrz3ku7n7fi35u177k": {
+   "at": "2026-12-17T04:57:32.429Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-06",
+   "status": "open",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:57:32.429Z",
+   "vessel": "VERITY"
+  },
+  "03k10trqg1xjooei7bmm": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "ORACLE"
+  },
+  "04qkgn2pq442deg90ust": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "DELPHINE"
+  },
+  "0cfwc8lhrdhrh9cxrgnv": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "LOTUS"
+  },
+  "0urywo7ulkydpod3zu6y": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "CAPRIOLE"
+  },
+  "1404635qjxtoq0xdvy9f": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "CAPELLA"
+  },
+  "1ch4gx9g9fh0qd7cn8a5": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-13",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "SAVVY"
+  },
+  "7xcgjswi5bcw1a2sxszy": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "BEYOND"
+  },
+  "917gystv3ldzv1abz8wh": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "9ugl3f641h74f3ehzrq3": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-23",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "CANOPUS"
+  },
+  "af8jvxqx5ehnsk7e4qd2": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-13",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "EPITOME"
+  },
+  "agxv7cvi15nul4ctf0a8": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "DEMURE"
+  },
+  "haut43u1bisazckei13t": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "MAESTRO"
+  },
+  "hwvnxw36jklio31t96jz": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-27",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "BLOSSOM"
+  },
+  "kdrb560pkapb2fy123uc": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "CAPELLA"
+  },
+  "kr9r8q8epdrm3rkfw462": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "DEMURE"
+  },
+  "lyz087h84lbuyf7k2ui7": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "ESSENCE"
+  },
+  "mj45kdn4d0c62du2r1xl": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "CASTOR"
+  },
+  "mrr46uda316jsqlgazsv": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "CYGNET"
+  },
+  "n9chtygqjbl53m8wtukr": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "STARGAZE"
+  },
+  "op4ixs4ick8g414id6bo": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "ISANDA"
+  },
+  "qb9dgfh6kmkeslaugvow": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "ARTIZEN"
+  },
+  "r7tabsuiaherqjwrsmzi": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-06",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "VERITY"
+  },
+  "rj9y275y7d0qxcht0tnw": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "MAJESTY"
+  },
+  "s0xmzfh02tzs65xcobf2": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "EMISSARY"
+  },
+  "ujsqipxe181nyx8fhr6g": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "SAVVY"
+  },
+  "vq70gghlqy8caa3wtdlh": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "LAUREL"
+  },
+  "w65xvzcl6bzmriedvd7f": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "MENTOR"
+  },
+  "xkyxmu85e4ya8tkzi8qt": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-03",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "MENTOR"
+  },
+  "zu4zy2boprzoc3mgvg2e": {
+   "at": "2026-12-17T04:55:07.057Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-26",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:55:07.057Z",
+   "vessel": "DEBONAIR"
+  },
+  "06p4hb3r60vsxw2d93d8": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "17xcj07f5slw9phnk94b": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "ORACLE"
+  },
+  "1zwsh4508lcahghq7n5t": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "DEMURE"
+  },
+  "2fezkdw0ic83i81t65wf": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "CAPELLA"
+  },
+  "2mkbncm6n1kzesk89aoy": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "STARGAZE"
+  },
+  "3q6hnrqd26u52o3i66k9": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-13",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "EPITOME"
+  },
+  "5a0g5cjwedrxxwioagqs": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "MENTOR"
+  },
+  "6zbf2gdxj0nvwd36mbih": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "SAVVY"
+  },
+  "8d2g293l5q7ps9794jvx": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "LOTUS"
+  },
+  "9zwrc4fh4tokor7ojrsc": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "CAPRIOLE"
+  },
+  "anww8m7yjq5kycdjosn6": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-06",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "VERITY"
+  },
+  "cc3f9h9z3jrg9q7g0nlg": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "DEMURE"
+  },
+  "cdoaa9kb4obbdsukleci": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-26",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "DEBONAIR"
+  },
+  "d3akys1iestnawbgmdo2": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "EMISSARY"
+  },
+  "earh2s91y1szc2ay4idy": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "LAUREL"
+  },
+  "egazxqkzgta20b5xpl93": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "CAPELLA"
+  },
+  "fv8c7j5jfsf1z5a2gtst": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "MAESTRO"
+  },
+  "igptrck271cxxynwo93l": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "ISANDA"
+  },
+  "kzgp2yix4qktzya7f2mx": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-13",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "SAVVY"
+  },
+  "lr1y9bo6qyk6p09uvzsl": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-03",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "MENTOR"
+  },
+  "n8s1kmf5yaa8dbpek5pr": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "CYGNET"
+  },
+  "nbyfch3k26wwq88xpi4e": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "ESSENCE"
+  },
+  "rnd10wpsy8mzs0j7g0tl": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "DELPHINE"
+  },
+  "sedqut92sphp7qvjymjk": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "MAJESTY"
+  },
+  "vf4m7n0a9e1a2hcda3zh": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "CASTOR"
+  },
+  "wodbzgxlopsl8dzh8pda": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-27",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "BLOSSOM"
+  },
+  "yw1ag8pb1aiz6r36rebi": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "BEYOND"
+  },
+  "z8t2xr0pd90vmv1fedmm": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "ARTIZEN"
+  },
+  "zjnd8jj4w9otohhd9bh6": {
+   "at": "2026-12-17T04:54:15.494Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-23",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:15.494Z",
+   "vessel": "CANOPUS"
+  },
+  "0dhrxjkhvpenh22fk93b": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "CAPELLA"
+  },
+  "0l5wchinrascmkxdpb9f": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-26",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "DEBONAIR"
+  },
+  "115de7zrusnjdcp3noip": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "ESSENCE"
+  },
+  "3hg6r6q3yoa9wlpfr2yw": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "ARTIZEN"
+  },
+  "3pflhpfn77bh1a9ckju4": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-06",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "VERITY"
+  },
+  "5ewqm10a8c30mqejxrwt": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "MENTOR"
+  },
+  "645l0uhtp369p3p4p0dw": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-23",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "CANOPUS"
+  },
+  "6fup8nafzn5x0hpj9a05": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "ORACLE"
+  },
+  "9fa288hk5q8te1yfmw4i": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "BEYOND"
+  },
+  "bvmncj3l174soqrz601a": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "DEMURE"
+  },
+  "c84c431sjw6gpqbut025": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "ISANDA"
+  },
+  "e0x7rhwngcj68cqssoew": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "EMISSARY"
+  },
+  "eqjhuvy069qvuj9r3b91": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "CAPELLA"
+  },
+  "fuqufbt2v2lj346q1mxa": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "CYGNET"
+  },
+  "gawdy28hhqs5jq8zqzc1": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "SAVVY"
+  },
+  "hc2bptbll5a7suhj8i2x": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "STARGAZE"
+  },
+  "ic1bisaah9hrxmhlh79b": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "CASTOR"
+  },
+  "imbb0tvri26cpb6urb9l": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "kc9e8971unzvnaxxab6b": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "LAUREL"
+  },
+  "l30ne7tap5gaiav423jv": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-27",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "BLOSSOM"
+  },
+  "loes11opitkk4icusp44": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "DEMURE"
+  },
+  "n6uj3mm2hfa7ai2h896e": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "LOTUS"
+  },
+  "sefftsc8nilkaqrn3ye2": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-03",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "MENTOR"
+  },
+  "u7vovg30r0y6apjqad5y": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "MAJESTY"
+  },
+  "v4sztcblcznuxlzq3lbz": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "CAPRIOLE"
+  },
+  "vicfaqgzvp2i9bdrzr2k": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "DELPHINE"
+  },
+  "w51ygbjo5cc5d4daab2y": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-13",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "SAVVY"
+  },
+  "yt40coz4ed2qj1a8lapn": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-13",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "EPITOME"
+  },
+  "yy2wzos74e02xvael9wb": {
+   "at": "2026-12-17T04:54:11.766Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:54:11.766Z",
+   "vessel": "MAESTRO"
+  },
+  "0y7tu2b1dncewqg3xicb": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "BEYOND"
+  },
+  "2fig5rgyen1pgsp5xud1": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "DEMURE"
+  },
+  "454ai4jl06dk3arylwqp": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "DELPHINE"
+  },
+  "5uljcq24r0gtc445i6ho": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-26",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "DEBONAIR"
+  },
+  "61udnpidq22q9og333zt": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "ORACLE"
+  },
+  "6rhhf34gc12d7pr7f4n7": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "ARTIZEN"
+  },
+  "9orcmw3agmtxplcg42ks": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "MENTOR"
+  },
+  "a0ubs1jsk4ro00t9tlte": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "CAPELLA"
+  },
+  "e568ctvbdi8t4thgbe65": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "gv1gznxm1oqr8irioyhg": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "SAVVY"
+  },
+  "huiahmcdy4xhlif6autv": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "CASTOR"
+  },
+  "js9nci4o42kqpx1cqh7i": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "CAPELLA"
+  },
+  "m7y5ymtpqgwnljy15vfr": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-23",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "CANOPUS"
+  },
+  "o8ozdx07itkz00csexqu": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "CAPRIOLE"
+  },
+  "oz8koxmnpskcgge78p02": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "MAJESTY"
+  },
+  "qkm2wmwztk51kvdth6zy": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-06",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "VERITY"
+  },
+  "r6is90d5nzzq8ubvbuc0": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-03",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "MENTOR"
+  },
+  "rd6er5gkrnbwmoy8bc3m": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "CYGNET"
+  },
+  "uryvd9oirtk2mteyt883": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "DEMURE"
+  },
+  "vdg7byw1iwhnovg6dhor": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "ISANDA"
+  },
+  "vmzgyyi54ub06lq6rtkh": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "ESSENCE"
+  },
+  "vyq22fuxv0ervgwfoc11": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "LAUREL"
+  },
+  "wng45563qlo6n3qhxmxa": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-27",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "BLOSSOM"
+  },
+  "wokr0a6v122vejpvag0b": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "EMISSARY"
+  },
+  "wrz7u0u3nju5v8adl77v": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "STARGAZE"
+  },
+  "xrr0lcc02bzl8rqje8aw": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "MAESTRO"
+  },
+  "xxsi5dlnx1yccxoj03ou": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-13",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "SAVVY"
+  },
+  "xzox395xpymg8uqw8ncl": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "LOTUS"
+  },
+  "ziaf2cctgrx8afro0hiv": {
+   "at": "2026-12-17T04:40:33.235Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-13",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:33.235Z",
+   "vessel": "EPITOME"
+  },
+  "175m2x8ml9i58bjafrzq": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "MAESTRO"
+  },
+  "1c2ztr1k3jabd6bn57rh": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-23",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "CANOPUS"
+  },
+  "1retyz2cztfrzt212m5n": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-26",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "DEBONAIR"
+  },
+  "2qk0fvd104azx7gbjv7p": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "LAUREL"
+  },
+  "2xjplotmmdoupjkglfel": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "CASTOR"
+  },
+  "3c4z40w086n91fwmofur": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-13",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "SAVVY"
+  },
+  "4s732jbgdphmd0a90wdl": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "56uls37zhgzh6v4prd80": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "SAVVY"
+  },
+  "70tcip8nssyenvnulg9c": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "BEYOND"
+  },
+  "a6iai9dmr29yzgnp3ngw": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "MAJESTY"
+  },
+  "aak17hbfiomvw5zay7iu": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "ARTIZEN"
+  },
+  "as89jx2rbjq2a9mgn0lo": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "ORACLE"
+  },
+  "cq15iy248et14r4ar3x1": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "STARGAZE"
+  },
+  "edpskxtvg9cafoksawih": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-27",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "BLOSSOM"
+  },
+  "hhpf2dqpmyyuisq9emwf": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-13",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "EPITOME"
+  },
+  "iwzwa03c6kexd21x02rq": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "DEMURE"
+  },
+  "l4gw33nfc665mcgtzz3r": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "DEMURE"
+  },
+  "lecs8gjsuwdctrpkskas": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-03",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "MENTOR"
+  },
+  "ly5ud2i74rb8s0dhnnyd": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "CAPELLA"
+  },
+  "mxnrm85zntznedbxhjnp": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-06",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "VERITY"
+  },
+  "p5qb9x082dkm8adgskdz": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "DELPHINE"
+  },
+  "pqx28jgyepff9yq9qg7p": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "MENTOR"
+  },
+  "qb58huiyvu22ehty9qaq": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "ESSENCE"
+  },
+  "u1x034lhsc7fvd5x56ud": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "CYGNET"
+  },
+  "usolna5qpc2p0ujie18q": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "ISANDA"
+  },
+  "v4uv9chu9m41r9guz21o": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "EMISSARY"
+  },
+  "xwu93nu42o79w423ayfd": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "LOTUS"
+  },
+  "yqu7yxsg9wnthpkh6mos": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "CAPRIOLE"
+  },
+  "zownw3ysfihqkbo88pm9": {
+   "at": "2026-12-17T04:40:22.225Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:40:22.225Z",
+   "vessel": "CAPELLA"
+  },
+  "dw2dmltkbrlob5a412rl": {
+   "at": "2026-12-17T04:36:48.918Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "no issues",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:36:48.918Z",
+   "vessel": "BEYOND"
+  },
+  "q0cvkdp7rycv7a0q6k66": {
+   "at": "2026-12-17T04:36:39.790Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "resolved",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:36:39.790Z",
+   "vessel": "BEYOND"
+  },
+  "wy44on324qe1ywaic83m": {
+   "at": "2026-12-17T04:36:06.641Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:36:06.641Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "1yskd8gf5cces4w1ylht": {
+   "at": "2026-12-17T04:36:04.362Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:36:04.362Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "97gczxka7uog56ha1yb1": {
+   "at": "2026-12-17T04:36:04.362Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:36:04.362Z",
+   "vessel": "CAPELLA"
+  },
+  "kztj5xa5gdh3khndphts": {
+   "at": "2026-12-17T04:36:04.362Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:36:04.362Z",
+   "vessel": "EMISSARY"
+  },
+  "2p7d6emosrp81g5ptwhb": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "LOTUS"
+  },
+  "41qxbv2sj04jacrtkjp3": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "CYGNET"
+  },
+  "4jsjltiwtqitb0yfg06n": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-23",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "CANOPUS"
+  },
+  "4xfhptkvkx1rhj51bpo9": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "ARTIZEN"
+  },
+  "6k43td1v3qsbplxquidu": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "DELPHINE"
+  },
+  "7981zmu0tupi8ymy69jk": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "ESSENCE"
+  },
+  "7omsvglkq7awhl9m13re": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-03",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "LAUREL"
+  },
+  "81hjk45g8cqte5tvu8ei": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "CASTOR"
+  },
+  "a35b79doyqucl3l4gyaz": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "MAESTRO"
+  },
+  "ax06pb7ljpaijho15b3n": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-04",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "CAPELLA"
+  },
+  "burin34yx6m4cv1ltq60": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "ORACLE"
+  },
+  "d2yvtm1gl9s5e4qrhfs6": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "DEMURE"
+  },
+  "g95nr320zgz6itilty6o": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "MENTOR"
+  },
+  "gauw8ix9wxophkob1sld": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-10-02",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "CAPRIOLE"
+  },
+  "gbde0e67bvyakkw94dax": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "ISANDA"
+  },
+  "iff8hojut94ql6d33e16": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-03-10",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "CASSIOPEIA"
+  },
+  "jgn88ttyo3350dvpu6th": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-26",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "DEBONAIR"
+  },
+  "jnz0bzxj898tcocyqzt1": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "BEYOND"
+  },
+  "mr3gbozsffxx2pfca0ko": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-30",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "MAJESTY"
+  },
+  "ns30cvew2nzo2ohaarax": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-25",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "SAVVY"
+  },
+  "qbx7pt9577zlx7qigw7o": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-27",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "BLOSSOM"
+  },
+  "rh1qz1drzrsz759n7du9": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-12",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "EMISSARY"
+  },
+  "wbm2dfqsivc6t5sqdu42": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-01",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "CAPELLA"
+  },
+  "y96k68bvsiqo7u2lm0y4": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "STARGAZE"
+  },
+  "ze9dp3a4rb2vlcj47jaz": {
+   "at": "2026-12-17T04:35:49.346Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-13",
+   "status": "open",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). Awaiting supplier response on the points raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:49.346Z",
+   "vessel": "EPITOME"
+  },
+  "8m8opa2fqvvkzi9udh09": {
+   "at": "2026-12-17T04:35:20.163Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-03",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:20.163Z",
+   "vessel": "MENTOR"
+  },
+  "9xfglxqbdg3pgo2pksqe": {
+   "at": "2026-12-17T04:35:20.163Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-13",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:20.163Z",
+   "vessel": "SAVVY"
+  },
+  "ab3nkijz7i20t8ktths1": {
+   "at": "2026-12-17T04:35:20.163Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-12-16",
+   "status": "closed",
+   "text": "Survey feedback emailed to Wrist (jaxi@wrist.com, mias@wrist.com, jahe@wrist.com, llzh@wrist.com). No issues raised.",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:35:20.163Z",
+   "vessel": "DEMURE"
+  },
+  "wk1zm75jwdgw9o1brkxe": {
+   "at": "2026-12-17T04:07:38.652Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-28",
+   "status": "closed",
+   "text": "resolved",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:07:38.652Z",
+   "vessel": "BEYOND"
+  },
+  "hn1hbbo6eaa95mdqo1rz": {
+   "at": "2026-12-17T04:07:21.496Z",
+   "by": "name:Jonathan Mark Eng",
+   "date": "2026-12-17",
+   "ddate": "2026-09-29",
+   "status": "closed",
+   "text": "resolved",
+   "type": "mpd",
+   "updatedAt": "2026-12-17T04:07:21.495Z",
+   "vessel": "ARTIZEN"
+  },
   "1xgpz1k1988q3yx37x8z": {
    "at": "2026-12-11T00:51:28.204Z",
    "by": "name:Jonathan Mark Eng",
