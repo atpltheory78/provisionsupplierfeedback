@@ -1,8 +1,170 @@
 {
  "format": "hlm-dashboard-backup",
  "version": 1,
- "exportedAt": "2026-12-21T06:06:39.054Z",
+ "exportedAt": "2026-12-23T00:49:19.864Z",
  "responses": {
+  "c42a066d4cddc757": {
+   "at": "2026-12-19T03:13:18.059Z",
+   "batch": "bmxzez9va",
+   "cook": "",
+   "ddate": "2026-12-15",
+   "dn": "213576",
+   "extra": [
+    {
+     "c": "Prices are generally reasonable in relation to the quality of provisions supllied.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 14,
+     "t": "Price versus quality — value for money",
+     "v": "3"
+    },
+    {
+     "c": "Most ordered items are available, but a wider selection of product would be appreciated.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "3"
+    },
+    {
+     "c": "Pack sizes are generally suitable but more flexibility in quantities would be appreciated.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "3"
+    },
+    {
+     "c": "Labelling and separation are generally acceptable but clearer identification and packing would be appreciated.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "4"
+    },
+    {
+     "c": "Fresh and chilled meat, poultry and fish are generally acceptable but consistency in quality and cuts could be improved.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "3"
+    },
+    {
+     "c": "Overall, the delivery is acceptable with some areas requiring improvement.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Overall satisfaction with this delivery",
+     "v": "3"
+    }
+   ],
+   "file": "laurel  M.BAEDOWI.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "Some bananas are delivered too unripe and need more time to become suitable for consumption.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "3"
+    },
+    {
+     "c": "Frozen provisions are generally acceptable and properly packed.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "Dairy products and eggs are generally received in acceptable condition.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "Dry and canned goods are generally received in acceptable condition, with packaging properly maintained.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "Expiry dates are generally accepatble but longer shelf life would be preferable.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "brand and quality are generally acceptable, but consistency should be improved.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "3"
+    },
+    {
+     "c": "Delivery is generally made within the agreed schedule.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed final delivery date",
+     "v": "4"
+    },
+    {
+     "c": "Most items are supplied according to the approved order, with some room for improvement.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "3"
+    },
+    {
+     "c": "Substitutions should be communicated in advance and approved before delivery.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "Quantities and weights are generally correct, but accuracy should be maintained.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "Chilled in frozen items are generally delivered in acceptable condtion with proper temperature control.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "Packaging is generally acceptable for handling, transfer and stowage at sea.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "Delivery documents are generally completed but should be mainained.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "MUHAMMAD BAEDOWI",
+   "nc": [
+    {
+     "action": "Kept separately to allow ripening before consumption.",
+     "issue": "Delivered too green and unripe, not ready for consumption.",
+     "item": "Bananas",
+     "qty": "1 carton"
+    }
+   ],
+   "photos": "No rejections this delivery",
+   "port": "Singapore",
+   "prevResolved": "No previous problem",
+   "rank": "Master",
+   "supplier": "Wrist Far East",
+   "uploadedAt": "2026-12-23T00:48:23.735Z",
+   "vessel": "LAUREL"
+  },
   "96a4809e654ab1c4": {
    "at": "2026-12-21T01:05:31.723Z",
    "batch": "bmxwpl76j",
