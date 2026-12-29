@@ -1,8 +1,318 @@
 {
  "format": "hlm-dashboard-backup",
  "version": 1,
- "exportedAt": "2026-12-28T06:06:11.188Z",
+ "exportedAt": "2026-12-29T02:15:38.658Z",
  "responses": {
+  "7d99a3e9682c3a33": {
+   "at": "2026-12-28T12:12:04.478Z",
+   "batch": "bmy82o4je",
+   "cook": "",
+   "ddate": "2026-12-28",
+   "dn": "sng-0493129",
+   "extra": [
+    {
+     "c": "The price-to-quality ratio was generally acceptable, although further improvement in overall value is recommended.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 14,
+     "t": "Price versus quality — value for money",
+     "v": "3"
+    },
+    {
+     "c": "The range and availability of provisions were generally satisfactory, with room for improvement in meeting specific dietary and national preferences",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "3"
+    },
+    {
+     "c": "Pack sizes and minimum order quantities were appropriate and met the vessel's operational requirements",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "4"
+    },
+    {
+     "c": "All provisions were properly labelled and packed separately according to order type and storage requirements.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "4"
+    },
+    {
+     "c": "Fresh / chilled meat, poultry and fish received in good condition. Quality and cuts generally as ordered.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "4"
+    },
+    {
+     "c": "Overall satisfied with this delivery. Provisions properly labelled and packed separately according to storage requirements",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Overall satisfaction with this delivery",
+     "v": "4"
+    }
+   ],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_ARTIZEN_2026-12-28.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "Fresh fruits and vegetables were received in good condition, with satisfactory freshness and no significant signs of bruising or spoilage.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "The quality and condition of frozen provisions were good and met expectations, with no apparent packaging defects.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "Dairy products and eggs were received in good condition, with satisfactory freshness and overall quality.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "The overall condition and packaging quality of dry and canned goods were good and met expectations",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "The remaining shelf life and expiry dates were satisfactory and adequate for the intended voyage",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "The brands and grades of supplied provisions were consistent with previous deliveries and met expectations.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "Delivery was completed within the agreed timeframe and met the scheduled delivery requirements",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed final delivery date",
+     "v": "4"
+    },
+    {
+     "c": "Order accuracy was generally satisfactory, with some minor discrepancies requiring improvement",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "3"
+    },
+    {
+     "c": "Any proposed substitutions were communicated and approved in advance, meeting expectations.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "Quantities and weights were generally satisfactory, with room for improvement in delivery accuracy.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "3"
+    },
+    {
+     "c": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "Packaging suitable for launch transfer and stowage at sea",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "The delivery notes, invoices, temperature records, and relevant certificates were provided in good order.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "IMRAN BIN MAPPAODANG",
+   "nc": [],
+   "photos": "No rejections this delivery",
+   "port": "Singapore",
+   "prevResolved": "No previous problem",
+   "rank": "Chief Officer",
+   "supplier": "Wrist Far East",
+   "uploadedAt": "2026-12-29T02:13:44.179Z",
+   "vessel": "ARTIZEN"
+  },
+  "f8ad0cc24cff7b88": {
+   "at": "2026-12-26T10:02:51.536Z",
+   "batch": "bmy82o4je",
+   "cook": "",
+   "ddate": "2026-12-14",
+   "dn": "sng-0490939",
+   "extra": [
+    {
+     "c": "The quality of provisions supplied was satisfactory and offered good value for money",
+     "g": "ADDITIONAL RATINGS",
+     "n": 14,
+     "t": "Price versus quality — value for money",
+     "v": "4"
+    },
+    {
+     "c": "The range and availability of provisions were generally satisfactory, although some preferred items were not available",
+     "g": "ADDITIONAL RATINGS",
+     "n": 15,
+     "t": "Range and availability — items ordered were available, including catalogue items and national or dietary preferences (e.g. Indonesian, Myanmar, halal)",
+     "v": "3"
+    },
+    {
+     "c": "Pack sizes and minimum order quantities were appropriate and met the vessel's operational requirements",
+     "g": "ADDITIONAL RATINGS",
+     "n": 16,
+     "t": "Pack sizes and minimum order quantities suitable for the vessel’s needs",
+     "v": "4"
+    },
+    {
+     "c": "All provisions were properly labelled and packed separately according to order type and storage requirements.",
+     "g": "ADDITIONAL RATINGS",
+     "n": 17,
+     "t": "Labelling and separation — ship, personal and other orders, and frozen / non-frozen items, labelled and packed separately",
+     "v": "4"
+    },
+    {
+     "c": "Fresh and chilled meat, poultry, and fish were received in good condition, with satisfactory quality and cuts as ordered",
+     "g": "ADDITIONAL RATINGS",
+     "n": 18,
+     "t": "Fresh / chilled meat, poultry and fish — quality and cuts as ordered",
+     "v": "4"
+    },
+    {
+     "c": "Overall delivery performance was good, with satisfactory quality, quantity, and timely delivery",
+     "g": "ADDITIONAL RATINGS",
+     "n": 19,
+     "t": "Overall satisfaction with this delivery",
+     "v": "4"
+    }
+   ],
+   "file": "HLM_Provision_Delivery_Feedback_Survey_ARTIZEN_2026-12-14.pdf",
+   "formVer": "1",
+   "items": [
+    {
+     "c": "Fresh fruits and vegetables are in good condition, with satisfactory freshness and no significant bruising or spoilage observed.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 1,
+     "t": "Fresh fruit and vegetables — freshness, condition, free from bruising or spoilage",
+     "v": "4"
+    },
+    {
+     "c": "Frozen provisions are in good condition, with intact packaging and no evidence of thawing or refreezing.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 2,
+     "t": "Frozen provisions like meat, poultry and fish — no evidence of thawing or refreezing, packaging intact",
+     "v": "4"
+    },
+    {
+     "c": "Dairy products and eggs — condition and freshness on receipt",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 3,
+     "t": "Dairy products and eggs — condition and freshness on receipt",
+     "v": "4"
+    },
+    {
+     "c": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 4,
+     "t": "Dry and canned goods — no dents, rust, swelling or damaged packaging",
+     "v": "4"
+    },
+    {
+     "c": "All provisions have adequate remaining shelf life and expiry dates suitable for the intended voyage.",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 5,
+     "t": "Remaining shelf life / expiry dates adequate for the intended voyage",
+     "v": "4"
+    },
+    {
+     "c": "The brand and grade of provisions supplied are consistent with previous deliveries and meet the expected standards",
+     "g": "GROUP 1 — PRODUCT QUALITY",
+     "n": 6,
+     "t": "Consistency of brand and grade with previously supplied provisions",
+     "v": "4"
+    },
+    {
+     "c": "Delivery made within the agreed final delivery date",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 7,
+     "t": "Delivery made within the agreed final delivery date",
+     "v": "4"
+    },
+    {
+     "c": "All items supplied were in accordance with the approved order, with satisfactory order accuracy",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 8,
+     "t": "Order accuracy — items supplied as per the approved order",
+     "v": "4"
+    },
+    {
+     "c": "All substitutions were communicated and approved in advance, with no unapproved changes at delivery.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 9,
+     "t": "Substitutions advised and approved in advance (not imposed at delivery)",
+     "v": "4"
+    },
+    {
+     "c": "Quantities and weights supplied were accurate and in accordance with the approved order, with no shortages noted",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 10,
+     "t": "Quantities and weights correct — no short-landing",
+     "v": "4"
+    },
+    {
+     "c": "Cold chain was properly maintained, with chilled and frozen items received at appropriate temperatures.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 11,
+     "t": "Cold chain maintained — chilled and frozen items at correct temperature on arrival",
+     "v": "4"
+    },
+    {
+     "c": "Packaging was in good condition and suitable for safe launch transfer and onboard stowage.",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 12,
+     "t": "Packaging suitable for launch transfer and stowage at sea",
+     "v": "4"
+    },
+    {
+     "c": "All required documentation was provided and found complete and satisfactory",
+     "g": "GROUP 2 — DELIVERY PERFORMANCE",
+     "n": 13,
+     "t": "Documentation complete (delivery note, invoice, temperature record, certificates)",
+     "v": "4"
+    }
+   ],
+   "master": "IMRAN BIN MAPPAODANG",
+   "nc": [],
+   "photos": "No rejections this delivery",
+   "port": "Singapore",
+   "prevResolved": "No previous problem",
+   "rank": "Master",
+   "supplier": "Wrist Far East",
+   "uploadedAt": "2026-12-29T02:13:43.803Z",
+   "vessel": "ARTIZEN"
+  },
   "148eb6466e0d2ad0": {
    "at": "2026-12-28T00:55:51.138Z",
    "batch": "bmy6vhfmi",
